@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="customer_register_success">
+        <observer name="smcstylus_blog_create_author" instance="SMCstylus\Blog\Observer\CreateAuthor"/>
+    </event>
+</config>

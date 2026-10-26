@@ -1,0 +1,513 @@
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * Licensed under the Academic Free License 3.0 (AFL-3.0); Magento's sources
+ * are offered under OSL-3.0 or AFL-3.0, and these rules are used under
+ * AFL-3.0. See https://opensource.org/licenses/AFL-3.0
+ *
+ * The rules of Magento's admin theme (Magento/backend) that style its
+ * Magento_Ui `ui-select` element, so the same element looks the same in the
+ * storefront's post form for authors, where the admin theme's stylesheet is
+ * not loaded.
+ *
+ * Only the rules that reach the blog's own elements are kept, and each is
+ * scoped to them: the post form, its popup, the Add button, the post list and
+ * the author information form.
+ * The scope sits inside :where(), which adds no specificity, so the cascade
+ * inside the blog is exactly what it was, and nothing outside it is touched -
+ * the theme's buttons, inputs and lists elsewhere on the page included.
+ */
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__control-text {
+    -webkit-appearance: none;
+    background-color: #ffffff;
+    border: 1px solid #adadad;
+    border-radius: 1px;
+    box-shadow: none;
+    color: #303030;
+    font-size: 1.4rem;
+    font-weight: 400;
+    height: auto;
+    line-height: 1.36;
+    padding: 0.6rem 1rem 0.6rem;
+    transition: border-color 0.1s linear;
+    vertical-align: baseline;
+    width: auto;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .action-menu {
+    min-width: 34.7rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .action-menu .action-menu-item {
+    margin-top: .1rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-menu .action-menu-item {
+    cursor: pointer;
+    display: block;
+    padding: .6875em 1em;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .action-menu-item {
+    margin-left: 4.2rem;
+    position: relative;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .action-menu-item._expended:before {
+    border-left: 1px dashed #a79d95;
+    bottom: 0;
+    content: '';
+    left: -1rem;
+    position: absolute;
+    top: 1rem;
+    width: 1px;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-dropdown {
+    border-radius: 50%;
+    height: 2.2rem;
+    left: -2.2rem;
+    position: absolute;
+    top: 1rem;
+    width: 2.2rem;
+    z-index: 1;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-wrap .action-menu-item {
+    transition: background-color 0.1s linear;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) [class*='admin__'] + label,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) [class*='admin__'] + label:after,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) [class*='admin__'] + label:before,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) [class*='admin__']:before,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) [class*='admin__']:after {
+    box-sizing: border-box;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .action-menu-item._with-checkbox .admin__action-multiselect-label {
+    padding-left: 2.6rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner {
+    position: relative;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner .admin__action-multiselect-menu-inner {
+    padding-left: 3.2rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner .admin__action-multiselect-menu-inner:before {
+    left: 4.3rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item {
+    position: relative;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item:last-child:before {
+    height: 2.1rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item:after,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item:before {
+    content: '';
+    left: 0;
+    position: absolute;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item:after {
+    border-top: 1px dashed #a79d95;
+    height: 1px;
+    top: 2.1rem;
+    width: 4.2rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item:before {
+    border-left: 1px dashed #a79d95;
+    height: 100%;
+    top: 0;
+    width: 1px;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item._parent:after {
+    width: 4.2rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item._root {
+    margin-left: -1rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item._root:after {
+    left: 3.2rem;
+    width: 2.2rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item._root:before {
+    left: 3.2rem;
+    top: 1rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item._root._parent:after {
+    display: none;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item._root:first-child:before {
+    top: 2.1rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-menu-inner-item._root:last-child:before {
+    height: 1rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .admin__action-multiselect-label {
+    line-height: 2.2rem;
+    vertical-align: middle;
+    word-break: break-all;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap {
+    display: inline-block;
+    position: relative;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select {
+    padding-right: 3.2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background-color: #ffffff;
+    font-weight: 400;
+    text-align: left;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select._active:after,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select.active:after {
+    transform: rotate(180deg);
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select:after {
+    border-color: #000000 transparent transparent transparent;
+    border-style: solid;
+    border-width: 0.5rem 0.4rem 0 0.4rem;
+    content: '';
+    height: 0;
+    margin-top: -0.2rem;
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transition: all .2s linear;
+    width: 0;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) ._active .action-select-wrap .action-select:after,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .active .action-select-wrap .action-select:after {
+    transform: rotate(180deg);
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select:hover:after {
+    border-color: #000000 transparent transparent transparent;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select:hover {
+    border-color: #878787;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select:hover:before {
+    border-color: #878787;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select:before {
+    background-color: #e3e3e3;
+    border: 1px solid #adadad;
+    bottom: 0;
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 3.2rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select._active {
+    border-color: #007bdb;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select._active:before {
+    border-color: #007bdb;
+    border-left-color: #adadad;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select[disabled] {
+    color: #41362f;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-select[disabled]:after {
+    border-color: #41362f transparent transparent transparent;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap._active {
+    z-index: 500;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap._active .action-select {
+    border-color: #007bdb;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap._active .action-select:before {
+    border-color: #007bdb;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap._active .action-select:after {
+    transform: rotate(180deg);
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-menu {
+    max-height: 45rem;
+    overflow-y: auto;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-menu ._disabled:hover {
+    background: #ffffff;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-select-wrap .action-menu ._disabled .action-menu-item {
+    cursor: default;
+    opacity: .5;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-crumb .action-close {
+    bottom: 0;
+    font-size: .5em;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 2rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-wrap {
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -webkit-user-select: none;
+    display: block;
+    user-select: none;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-wrap .admin__action-multiselect {
+    border: 1px solid #adadad;
+    cursor: pointer;
+    display: block;
+    min-height: 3.2rem;
+    padding-right: 3.6rem;
+    white-space: normal;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-text {
+    padding: .6rem 1rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-search-wrap {
+    border-bottom: 1px solid #e3e3e3;
+    margin: 0 1rem;
+    padding: 1rem 0;
+    position: relative;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-search {
+    padding-right: 3rem;
+    width: 100%;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__control-text {
+    min-width: 4rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) button,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) input,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) select,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) textarea {
+    color: inherit;
+    font: inherit;
+    margin: 0;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) input[type='checkbox'].admin__control-checkbox {
+    margin: 0;
+    position: absolute;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) input[type='checkbox'] {
+    box-sizing: border-box;
+    padding: 0;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-search-label {
+    display: block;
+    font-size: 1.5rem;
+    height: 1.3em;
+    overflow: hidden;
+    position: absolute;
+    right: 2.2rem;
+    top: 1.7rem;
+    width: 1em;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) [class*='admin__'] + label,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) [class*='admin__'] + label:after,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) [class*='admin__'] + label:before,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) [class*='admin__']:before,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) [class*='admin__']:after {
+    box-sizing: border-box;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__control-checkbox + label:before {
+    border-radius: 1px;
+    content: '';
+    font-size: 0;
+    transition: font-size 0.1s ease-out, color 0.1s ease-out, border-color 0.1s linear;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__control-checkbox + label:before {
+    background-color: #ffffff;
+    border: 1px solid #adadad;
+    color: transparent;
+    float: left;
+    height: 1.6rem;
+    text-align: center;
+    vertical-align: top;
+    width: 1.6rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-crumb:hover {
+    border-color: #908379;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-crumb {
+    background-color: #f5f5f5;
+    border: 1px solid #a79d95;
+    border-radius: 1px;
+    display: inline-block;
+    font-size: 1.2rem;
+    margin: 0.3rem -4px 0.3rem 0.3rem;
+    padding: 0.3rem 2.4rem 0.4rem 1rem;
+    position: relative;
+    transition: border-color 0.1s linear;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-menu-inner {
+    margin-bottom: 0;
+    max-height: 46rem;
+    overflow-y: auto;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-menu-inner .admin__action-multiselect-menu-inner {
+    list-style: none;
+    max-height: none;
+    overflow: hidden;
+    padding-left: 2.2rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-menu-inner ._hidden {
+    display: none;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-actions-wrap {
+    border-top: 1px solid #e3e3e3;
+    margin: 0 1rem;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-actions-wrap .action-default {
+    font-size: 1.3rem;
+    min-width: 13rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-default,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) button {
+    background: #e3e3e3;
+    border-color: #adadad;
+    color: #514943;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-default,
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) button {
+    border: 1px solid;
+    border-radius: 0;
+    display: inline-block;
+    font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.36;
+    padding: 0.6rem 1em 0.6rem;
+    text-align: center;
+    vertical-align: baseline;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) button {
+    -webkit-appearance: button;
+    appearance: button;
+    cursor: pointer;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) ul {
+    margin-top: 0;
+    padding-left: 0;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-menu._active {
+    display: block;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__action-multiselect-tree .action-menu {
+    min-width: 34.7rem;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-menu {
+    background-color: #ffffff;
+    border: 1px solid #007bdb;
+    border-radius: 1px;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+    color: #41362f;
+    display: none;
+    font-weight: 400;
+    left: 0;
+    list-style: none;
+    margin: 2px 0 0;
+    min-width: 0;
+    padding: 0;
+    position: absolute;
+    right: 0;
+    top: 100%;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-menu {
+    left: 0;
+    margin-top: 2px;
+    right: auto;
+    text-align: left;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .admin__control-checkbox {
+    cursor: pointer;
+    opacity: .01;
+    overflow: hidden;
+    position: absolute;
+    vertical-align: top;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-close {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+}
+
+:where(#smcstylus_blog-new-post-popup, .smcstylus_blog-post-modal, .smcstylus_blog-new-post, #smcstylus_blog-list-container, form[name="smcstylus_blog_author_form"]) .action-close > span {
+    clip: rect(0, 0, 0, 0);
+    overflow: hidden;
+    position: absolute;
+    display: none;
+    visibility: hidden;
+}

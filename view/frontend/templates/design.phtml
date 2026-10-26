@@ -1,0 +1,299 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend HTML Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Design;
+use Magento\Framework\Escaper;
+
+/** @var Design $block */
+/** @var Escaper $escaper */
+
+?>
+<script type="text/javascript">
+    require(['jquery'], function ($) {
+        $(window).on('load',function () {
+            var body = $('body');
+
+            if (body.hasClass('page-layout-1column')) {
+                $('.columns').find('.sidebar.sidebar-main').remove();
+            }
+            <?php if ($block->getCurrentTheme() === "Etheme/yourstore") : ?>
+            body.addClass('smcstylus_blog-etheme-yourstore');
+            <?php endif; ?>
+        });
+    });
+</script>
+<?php
+// Both go straight into CSS, so only a colour and a plain font name get through.
+$color = (string)$block->getHelper()->getDisplayConfig('font_color');
+$color = preg_match('/^#[0-9a-fA-F]{3,8}$/', $color) ? $color : '#1abc9c';
+$googleFont = trim((string)preg_replace('/[^A-Za-z0-9 ]/', '', (string)$block->getHelper()->getDisplayConfig('google_font')));
+?>
+<?php if ($googleFont) : ?>
+<?php /* A stylesheet link element: the @import this replaces sat after other rules, where browsers ignore it. */ ?>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=<?= /* @noEscape */ str_replace(' ', '+', $googleFont) ?>:wght@400;600;700&amp;display=swap">
+<?php endif; ?>
+<style type="text/css">
+    .smcstylus_blog-review-title {
+        text-align: center;
+    }
+
+    /* Side by side and centred; each button as wide as its label, both the same height. */
+    #smcstylus_blog-review {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 10px;
+    }
+
+    #smcstylus_blog-review div {
+        padding: 10px 20px;
+        color: #ffffff;
+        cursor: pointer;
+        min-width: 120px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .smcstylus_blog-like {
+        background-color: #6AA84F;
+    }
+
+    .smcstylus_blog-dislike {
+        background-color: #EC3A3C;
+    }
+
+    @media (max-width: 768px) {
+        main#maincontent {
+            position: relative;
+            padding-top: 41px;
+        }
+        .sidebar-main .block-collapsible-nav .title {
+            padding: 30px 40px 10px 15px;
+        }
+    }
+
+    .smcstylus_blog-new-post {
+        height: 60px;
+    }
+
+    .smcstylus_blog-new-post button {
+        float: right;
+        margin: 10px;
+        padding: 10px 30px
+    }
+
+    .post-item-wraper {
+        position: relative;
+    }
+
+    .post-info-action {
+        display: flex;
+        position: absolute;
+        float: right;
+        right: 10px;
+        top: 10px;
+    }
+
+    .post-info-action div {
+        margin: 0 10px;
+        width: 25px;
+        cursor: pointer;
+    }
+
+    #smcstylus_blog-list-container a {
+        text-decoration: none;
+    }
+
+    .post-view-image {
+        text-align: center;
+    }
+
+    /*Post List Content Css*/
+    .post-info-wraper h2.smcstylus-post-title a,
+    .about-admin h4.admin-title a,
+    .smcstylus-post-meta-info a.smcstylus-read-more,
+    .smcstylus-post-info a.smcstylus-info,
+    ul.menu-categories a.list-categories:hover,
+    .products-same-post a.product-item-link:hover,
+    a.smcstylus-relate-link,
+    .smcstylus_blog-product-name {
+        color: <?= /** @noEscape */ $color ?> !important;
+    }
+
+    a.label.label-default.tags-list:hover,
+    a.label.label-default.tags-list:focus {
+        background: <?= /** @noEscape */ $color ?>;
+        color: #fff !important;
+    }
+
+    .smcblog-list-filter__button:hover,
+    .smcblog-list-filter__button:focus {
+        border-color: <?= /** @noEscape */ $color ?>;
+        color: <?= /** @noEscape */ $color ?>;
+    }
+
+    .smcblog-list-filter__button.active {
+        border-color: <?= /** @noEscape */ $color ?>;
+        background: <?= /** @noEscape */ $color ?>;
+        color: #fff;
+    }
+
+    /* Sidebar items hover effects */
+    .smcstylus-sidebar .list-post-tabs {
+        padding: 8px 10px;
+        margin-bottom: 6px;
+        border-radius: 3px;
+        transition: background-color 0.2s ease;
+        cursor: pointer;
+    }
+    .smcstylus-sidebar .list-post-tabs:hover {
+        background-color: rgba(0, 0, 0, 0.04);
+    }
+    .smcstylus-sidebar .list-post-tabs .post-right a span {
+        color: #333;
+        transition: color 0.2s ease;
+    }
+    .smcstylus-sidebar .list-post-tabs:hover .post-right a span {
+        color: <?= /** @noEscape */ $color ?>;
+    }
+    .smcstylus-sidebar .list-post-tabs .create-at {
+        color: #999;
+        font-size: 0.8rem;
+    }
+
+    /* Categories & Topics hover */
+    ul.menu-categories a.list-categories {
+        transition: color 0.2s ease, padding-left 0.2s ease, background-color 0.2s ease;
+        display: block;
+        padding: 6px 10px 6px 0;
+        margin-bottom: 3px;
+        border-radius: 3px;
+    }
+    ul.menu-categories a.list-categories:hover {
+        color: <?= /** @noEscape */ $color ?> !important;
+        padding-left: 6px;
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+
+    /* Tags hover - like buttons with animation */
+    a.label.label-default.tags-list {
+        transition: all 0.2s ease;
+        border-radius: 4px;
+        display: inline-block;
+        padding: 4px 8px;
+        margin: 2px;
+    }
+    a.label.label-default.tags-list:hover,
+    a.label.label-default.tags-list:focus {
+        background: <?= /** @noEscape */ $color ?>;
+        color: #fff !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+    .smcstylus-sidebar a.sitemap-link,
+    .menu-archives a.list-archives:hover {
+        text-decoration: none !important;
+        color: <?= /** @noEscape */ $color ?> !important;
+    }
+
+    .smcstylus-sidebar .row div {
+        width: 100%;
+    }
+
+    /*Comment CSS*/
+    button.default-cmt__content__cmt-block__cmt-box__cmt-btn__btn-submit {
+        background: <?= /** @noEscape */ $color ?> !important;
+        color: #fff;
+        border-color: #999 !important;
+    }
+
+    span.cmt-row__cmt-username {
+        font-weight: 600;
+        color: <?= /** @noEscape */ $color ?>;
+    }
+
+    a.interactions__btn-actions.smcstylus_blog-like {
+        color: #333333
+    }
+
+    a.interactions__btn-actions.smcstylus_blog-liked {
+        color: <?= /** @noEscape */ $color ?>;
+    }
+
+    a.interactions__btn-actions {
+        color: <?= /** @noEscape */ $color ?>;
+
+    }
+
+    /*Widget CSS*/
+    .widget-title a {
+        color: <?= /** @noEscape */ $color ?>;
+        font-size: 26px;
+    }
+
+    /*Author CSS*/
+    .author-name h3 {
+        color: <?= /** @noEscape */ $color ?>;
+        text-align: center;
+    }
+
+    <?php if ($googleFont) : ?>
+    /* The blog's font, on the blog's part of the page: its content and
+       sidebar. It was set on body, every heading and every paragraph, so the
+       store's header, menu and footer changed font on blog pages too. */
+    .page-main,
+    .smcstylus_css,
+    .smcstylus_blog,
+    .smcstylus_blog-content,
+    .smcstylus-post-list,
+    .smcstylus-post-grid,
+    .smcstylus_blog-sidebar,
+    .smcstylus_blog-widget,
+    .smc-posts-grid,
+    .smc-posts-carousel,
+    .smc-post-title,
+    .smcstylus-post-title,
+    .post-item-wraper,
+    .block-blog-related,
+    .smcstylus_blog-owl-carousel,
+    .recent-list,
+    .topic-list,
+    .blog-breadcrumb,
+    .smcstylus_blog-pagination,
+    .smcstylus-post-category,
+    .smcstylus-post-tag,
+    .smcstylus-post-author,
+    .smcstylus-post-date,
+    .smcstylus-comment-form,
+    .smcstylus-comment-item,
+    .smcstylus-comment-list,
+    .page-main h1, .page-main h2, .page-main h3, .page-main h4, .page-main h5, .page-main h6,
+    .smcstylus-post-content,
+    .smcstylus-post-body,
+    .post-content,
+    .page-main p {
+        font-family: '<?= $googleFont ?>' !important;
+    }
+    <?php endif; ?>
+</style>
+
+<?php if ($block->getCustomCss()) : ?>
+    <style>
+        <?= /* @noEscape */ $block->getCustomCss() ?>
+    </style>
+<?php endif; ?>
+
+<?php if ($block->getCustomJs()) : ?>
+    <script>
+        <?= /* @noEscape */ $block->getCustomJs() ?>
+    </script>
+<?php endif; ?>

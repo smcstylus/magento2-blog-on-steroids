@@ -1,0 +1,28 @@
+<?php
+/**
+ * SMCstylus_Blog – Template: how a post looks when it is shared.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/** @var \SMCstylus\Blog\Block\Post\View $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$post = $block->getPost();
+$tags = [
+    'og:type' => 'article',
+    'og:url' => $escaper->escapeUrl($post->getUrl()),
+    'og:title' => $escaper->escapeHtml($post->getName()),
+    'og:description' => $escaper->escapeHtml($post->getShortDescription()),
+    'og:image' => $escaper->escapeUrl($block->getImageUrl($post->getImage())),
+    'article:published_time' => $post->getPublishDate() ? date(DATE_ATOM, strtotime((string)$post->getPublishDate())) : '',
+];
+?>
+<?php foreach ($tags as $property => $content) : ?>
+    <?php if ($content !== '') : ?>
+<meta property="<?= /* @noEscape */ $property ?>" content="<?= /* @noEscape */ $content ?>" />
+    <?php endif; ?>
+<?php endforeach; ?>

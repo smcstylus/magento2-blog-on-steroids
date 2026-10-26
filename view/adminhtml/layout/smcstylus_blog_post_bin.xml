@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog – Bin page layout.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Backend\Block\Template"
+                   name="smcstylus_blog_post_bin_actions"
+                   template="SMCstylus_Blog::post/bin/empty-button.phtml"/>
+            <uiComponent name="smcstylus_blog_post_bin_listing"/>
+        </referenceContainer>
+    </body>
+</page>

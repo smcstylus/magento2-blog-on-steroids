@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog – Frontend Layout.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="smcstylus_blog_design"/>
+    <body>
+        <referenceContainer name="content">
+            <block class="SMCstylus\Blog\Block\Author\Listpost" name="smcstylus_blog.post.list" template="SMCstylus_Blog::post/list.phtml"/>
+        </referenceContainer>
+        <referenceContainer name="blog.sidebar.main">
+            <block class="SMCstylus\Blog\Block\Author\Widget" after="smcstylus_blog.sidebar.mostview" name="smcstylus_blog.view.sidebar.author" template="SMCstylus_Blog::author/widget.phtml"/>
+        </referenceContainer>
+        <referenceBlock name="smcstylus_blog.sidebar.category" remove="true"/>
+        <referenceBlock name="smcstylus_blog.sidebar.monthly" remove="true"/>
+        <referenceBlock name="smcstylus_blog.sidebar.topic" remove="true"/>
+        <referenceBlock name="smcstylus_blog.sidebar.tag" remove="true"/>
+    </body>
+</page>

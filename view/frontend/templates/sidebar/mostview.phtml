@@ -1,0 +1,56 @@
+<?php
+/**
+ * SMCstylus_Blog – Template: popular and latest posts, in two tabs.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/**
+ * The tabs widget switches the two lists. A script here bound clicks to
+ * #popular-tab and #recent-tab, which the page never had.
+ *
+ * @var \SMCstylus\Blog\Block\Sidebar\MostView $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$tabs = [
+    'popular' => [
+        $block->helperData->getBlogConfig('sidebar/recent_post/title_popular') ?: __('Popular'),
+        $block->getMostViewPosts(),
+    ],
+    'mostview' => [
+        $block->helperData->getBlogConfig('sidebar/recent_post/title_recent') ?: __('Latest'),
+        $block->getRecentPost(),
+    ],
+];
+?>
+<div class="smcstylus-sidebar product info detailed">
+    <div class="product data items" data-mage-init='{"tabs":{"openedState":"active"}}'>
+        <?php foreach ($tabs as $id => [$title, $posts]) : ?>
+            <div class="data item title" data-role="collapsible" id="tab-label-<?= /* @noEscape */ $id ?>">
+                <a class="data switch" tabindex="-1" data-toggle="switch" id="tab-label-<?= /* @noEscape */ $id ?>-title">
+                    <div><?= $escaper->escapeHtml($title) ?></div>
+                </a>
+            </div>
+            <div class="data item content" id="tab-content-<?= /* @noEscape */ $id ?>" data-role="content">
+                <?php if (!$posts->getSize()) : ?>
+                    <div class="mostview-nopost"><?= $escaper->escapeHtml(__('No Posts')) ?></div>
+                <?php endif; ?>
+                <?php foreach ($posts as $post) : ?>
+                    <div class="list-post-tabs">
+                        <div class="post-right">
+                            <a href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                <span><?= $escaper->escapeHtml($post->getName()) ?></span>
+                            </a>
+                            <span class="create-at">
+                                <?= $post->getPublishDate() ? $escaper->escapeHtml($block->getDateFormat($post->getPublishDate())) : '' ?>
+                            </span>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>

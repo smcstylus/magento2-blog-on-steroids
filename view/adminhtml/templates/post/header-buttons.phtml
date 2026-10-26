@@ -1,0 +1,169 @@
+<?php
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+$exportUrl = $block->getUrl('smcstylus_blog/post/exportAllJson');
+$importJsonUrl = $block->getUrl('smcstylus_blog/post/importAllJson');
+$importCsvUrl  = $block->getUrl('smcstylus_blog/post/importAllCsv');
+?>
+
+<style>
+.smc-dropdown-wrap { position: relative; display: inline-block; }
+.smc-dropdown-wrap .admin__action-dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 200;
+    min-width: 200px;
+    display: none;
+}
+.smc-dropdown-wrap.smc-open .admin__action-dropdown-menu { display: block; }
+.admin__data-grid-action-import .admin__action-dropdown:before {
+    font-family: 'Admin Icons';
+    content: '\e636';
+    font-size: 1.7rem;
+    left: .3rem;
+    margin-right: .5rem;
+    vertical-align: top;
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+</style>
+
+<!-- Content Export dropdown -->
+<div class="admin__action-dropdown-wrap admin__data-grid-action-export smc-dropdown-wrap" id="smc-post-export-wrap">
+    <button class="admin__action-dropdown" type="button" id="smc-post-export-toggle">
+        <span class="admin__action-dropdown-text"><?= $block->escapeHtml(__('Content Export')) ?></span>
+    </button>
+    <div class="admin__action-dropdown-menu">
+        <div style="padding: 10px 15px; font-size: 13px; color: #555;">
+            <?= $block->escapeHtml(__('Export all posts with tags, topics, categories and products as JSON.')) ?>
+        </div>
+        <div class="admin__action-dropdown-footer-main-actions">
+            <button class="action-tertiary" type="button" id="smc-post-export-cancel"><?= $block->escapeHtml(__('Cancel')) ?></button>
+            <button class="action-secondary" type="button" id="smc-post-export-submit"><?= $block->escapeHtml(__('Export')) ?></button>
+        </div>
+    </div>
+</div>
+
+<!-- Content Import dropdown -->
+<div class="admin__action-dropdown-wrap admin__data-grid-action-import smc-dropdown-wrap" id="smc-post-import-wrap">
+    <button class="admin__action-dropdown" type="button" id="smc-post-import-toggle">
+        <span class="admin__action-dropdown-text"><?= $block->escapeHtml(__('Content Import')) ?></span>
+    </button>
+    <div class="admin__action-dropdown-menu" style="min-width:280px;">
+        <div class="admin__field" style="padding:10px 15px 0;">
+            <label class="admin__field-label"><?= $block->escapeHtml(__('Select File (JSON or CSV)')) ?></label>
+            <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+                <label class="action-default scalable" style="cursor:pointer; margin:0; padding:7px 15px;"
+                       onclick="event.stopPropagation();">
+                    <span><?= $block->escapeHtml(__('Browse...')) ?></span>
+                    <input type="file" id="smc-post-import-file" accept=".json,.csv"
+                           style="display:none;" onclick="event.stopPropagation();"/>
+                </label>
+                <span id="smc-post-import-filename"
+                      style="font-size:12px;color:#666;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            </div>
+            <div style="margin-top:6px; font-size:11px; color:#888;">
+                <?= $block->escapeHtml(__('CSV: relations use url_key (pipe-separated). JSON: relations use numeric IDs.')) ?>
+            </div>
+        </div>
+        <div class="admin__action-dropdown-footer-main-actions">
+            <button class="action-tertiary" type="button" id="smc-post-import-cancel"><?= $block->escapeHtml(__('Cancel')) ?></button>
+            <button class="action-secondary" type="button" id="smc-post-import-submit"><?= $block->escapeHtml(__('Import')) ?></button>
+        </div>
+    </div>
+</div>
+
+<script>
+require(['jquery'], function ($) {
+    'use strict';
+
+    function closeAll() {
+        $('#smc-post-export-wrap, #smc-post-import-wrap').removeClass('smc-open _active');
+    }
+
+    $('#smc-post-export-toggle').on('click', function (e) {
+        e.stopPropagation();
+        var isOpen = $('#smc-post-export-wrap').hasClass('smc-open');
+        closeAll();
+        if (!isOpen) { $('#smc-post-export-wrap').addClass('smc-open _active'); }
+    });
+
+    $('#smc-post-import-toggle').on('click', function (e) {
+        e.stopPropagation();
+        var isOpen = $('#smc-post-import-wrap').hasClass('smc-open');
+        closeAll();
+        if (!isOpen) { $('#smc-post-import-wrap').addClass('smc-open _active'); }
+    });
+
+    $('.smc-dropdown-wrap .admin__action-dropdown-menu').on('click', function (e) {
+        e.stopPropagation();
+    });
+
+    $(document).on('click', function () { closeAll(); });
+
+    $('#smc-post-export-cancel').on('click', function () { closeAll(); });
+    $('#smc-post-import-cancel').on('click', function () { closeAll(); });
+
+    $('#smc-post-import-file').on('change', function () {
+        $('#smc-post-import-filename').text(this.files && this.files[0] ? this.files[0].name : '');
+    });
+
+    $('#smc-post-export-submit').on('click', function () {
+        closeAll();
+        window.location.href = '<?= $block->escapeJs($exportUrl) ?>';
+    });
+
+    $('#smc-post-import-submit').on('click', function () {
+        var fileInput = document.getElementById('smc-post-import-file');
+        if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+            alert('<?= $block->escapeJs(__('Please select a JSON or CSV file.')) ?>');
+            return;
+        }
+        var fileName = fileInput.files[0].name.toLowerCase();
+        var isCsv = fileName.endsWith('.csv');
+        var importUrl = isCsv
+            ? '<?= $block->escapeJs($importCsvUrl) ?>'
+            : '<?= $block->escapeJs($importJsonUrl) ?>';
+        var formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+        formData.append('form_key', $('input[name="form_key"]').val());
+        $.ajax({
+            url: importUrl,
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            dataType: 'json',
+            success: function (response) {
+                closeAll();
+                if (response && response.message) {
+                    alert(response.message);
+                }
+                window.location.reload();
+            },
+            error: function (xhr) {
+                var msg = '<?= $block->escapeJs(__('Import failed. Please check your file.')) ?>';
+                try {
+                    var r = JSON.parse(xhr.responseText);
+                    if (r && r.message) msg = r.message;
+                } catch(e) {}
+                alert(msg);
+            }
+        });
+    });
+});
+</script>

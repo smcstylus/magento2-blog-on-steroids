@@ -1,0 +1,39 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Sidebar Wishlist Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Sidebar\Wishlist;
+use Magento\Framework\Escaper;
+
+/** @var Wishlist $block */
+/** @var Escaper $escaper */
+?>
+<?php if ($block->isEnabled()) : ?>
+<?php // The shopper's own wishlist, from Magento's customer data, so it is
+      // right on cached pages too. This showed the empty message always. ?>
+<div class="smcstylus-sidebar-wishlist" data-bind="scope: 'smcstylusBlogWishlist'">
+    <h4><?= $escaper->escapeHtml($block->getTitle()) ?></h4>
+    <!-- ko if: wishlist().counter -->
+    <ol class="smcstylus-sidebar-wishlist-items">
+        <!-- ko foreach: wishlist().items -->
+        <li><a data-bind="attr: {href: product_url}, text: product_name"></a></li>
+        <!-- /ko -->
+    </ol>
+    <!-- /ko -->
+    <!-- ko ifnot: wishlist().counter -->
+    <p><?= $escaper->escapeHtml($block->getEmptyText()) ?></p>
+    <!-- /ko -->
+    <a href="<?= $escaper->escapeUrl($block->getWishlistUrl()) ?>" class="btn-wishlist">
+        <?= $escaper->escapeHtml($block->getButtonText()) ?>
+    </a>
+</div>
+<script type="text/x-magento-init">
+    {"*": {"Magento_Ui/js/core/app": {"components": {"smcstylusBlogWishlist": {"component": "Magento_Wishlist/js/view/wishlist"}}}}}
+</script>
+<?php endif; ?>

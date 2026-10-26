@@ -1,0 +1,202 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Post Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Frontend;
+use SMCstylus\Blog\Model\Post;
+use Magento\Framework\Escaper;
+
+/** @var Frontend $block */
+/** @var Escaper $escaper */
+?>
+<div class="post-list-content" id="smcstylus_blog-list-container">
+    <?php $postCollection = $block->getPostCollection(); ?>
+    <?php if ($postCollection && $postCollection->getSize()) : ?>
+        <?php if ($block->isPostFilterVisible()) : ?>
+            <?php $pager = $block->getChildBlock('pager'); ?>
+            <div class="smcblog-list-filter">
+                <div class="smcblog-list-filter__summary">
+                    <?php if ($block->isPostCountVisible()) : ?>
+                        <span class="smcblog-list-filter__count"><?= $escaper->escapeHtml(__('%1 articles since %2', $postCollection->getSize(), $block->getFirstPostDate())) ?></span>
+                    <?php endif; ?>
+                    <nav class="smcblog-list-filter__actions" aria-label="<?= $escaper->escapeHtmlAttr(__('Sort articles')) ?>">
+                        <a class="smcblog-list-filter__button<?= $block->getPostSort() === 'recent' ? ' active' : '' ?>"
+                           href="<?= $escaper->escapeUrl($block->getPostSortUrl('recent')) ?>"
+                           <?= $block->getPostSort() === 'recent' ? 'aria-current="page"' : '' ?>>
+                            <?= $escaper->escapeHtml(__('Recent Articles')) ?>
+                        </a>
+                        <a class="smcblog-list-filter__button<?= $block->getPostSort() === 'popular' ? ' active' : '' ?>"
+                           href="<?= $escaper->escapeUrl($block->getPostSortUrl('popular')) ?>"
+                           <?= $block->getPostSort() === 'popular' ? 'aria-current="page"' : '' ?>>
+                            <?= $escaper->escapeHtml(__('Popular Articles')) ?>
+                        </a>
+                    </nav>
+                </div>
+                <?php if ($pager && $pager->getAvailableLimit()) : ?>
+                    <label class="smcblog-list-filter__limit" for="smcblog-list-limit">
+                        <span><?= $escaper->escapeHtml(__('Show')) ?></span>
+                        <select id="smcblog-list-limit" data-mage-init='{"redirectUrl":{"event":"change"}}'>
+                            <?php foreach ($pager->getAvailableLimit() as $key => $limit) : ?>
+                                <option value="<?= $escaper->escapeUrl($pager->getLimitUrl($key)) ?>"
+                                    <?= $pager->isLimitCurrent($key) ? 'selected="selected"' : '' ?>>
+                                    <?= $escaper->escapeHtml($limit) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <span><?= $escaper->escapeHtml(__('articles')) ?></span>
+                    </label>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
+        <div class="post-list-body <?= $block->isGridView() ? /* @noEscape */ 'grid products-grid' : '' ?>">
+            <?php /** @var Post $post */
+            foreach ($postCollection as $post) : ?>
+                <div class="item product product-item post-list-item <?= $block->isGridView()
+                    ? ' post-item-grid  ' : ' post-item-list  '; ?>">
+                    <div class="post-item-wraper">
+                        <div class="post-image">
+                            <a href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                <img class="img-responsive<?= $post->getImage() ? '' : ' smcblog-post-image-placeholder' ?>"
+                                     src="<?= $escaper->escapeUrl($block->resizeImage($post->getImage())) ?>"
+                                     alt="<?= $escaper->escapeHtml($post->getName()) ?>"/>
+                            </a>
+                        </div>
+                        <div class="post-info-wraper">
+                            <h2 class="smcstylus-post-title">
+                                <a class="post-link-title" title="<?= $escaper->escapeHtml($post->getName()); ?>"
+                                   href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                    <?= $escaper->escapeHtml($post->getName()) ?>
+                                </a>
+                            </h2>
+                            <div class="smcstylus-post-info">
+                                <?= /** @noEscape */ $block->getPostInfo($post) ?>
+                            </div>
+                            <div class="post-short-description">
+                                <p><?= /** @noEscape */ $block->maxShortDescription($post->getShortDescription()) ?></p>
+                            </div>
+                            <div class="smcstylus-clearfix"></div>
+                            <div class="smcstylus-post-meta-info smcstylus-alignright">
+                                <div class="actions">
+                                    <a class="smcstylus-read-more" href="<?= $escaper->escapeUrl($post->getUrl()) ?>"
+                                       title="<?= $escaper->escapeHtmlAttr($block->helperData->getBlogConfig('list_post_content/list_post/read_more_text') ?: __('Read More')) ?>">
+                                        <?= $escaper->escapeHtml($block->helperData->getBlogConfig('list_post_content/list_post/read_more_text') ?: __('Read More')) ?>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <?= $block->getPagerHtml() ?>
+        <?php if ($block->helperData->getDisplayConfig('show_rss')) : ?>
+            <div class="smcstylus_blog-rss">
+                <a href="<?= $escaper->escapeUrl($block->getRssUrl('post/rss')) ?>" class="bb-rss-icon">
+                    <i class="ri-rss-line" role="img" aria-label="<?= $escaper->escapeHtmlAttr(__('RSS Feed')) ?>"></i>
+                </a>
+            </div>
+        <?php endif; ?>
+    <?php else : ?>
+        <?= $escaper->escapeHtml($block->helperData->getBlogConfig('list_post_content/list_post/no_posts_text') ?: __('There are no posts at this moment')) ?>
+    <?php endif; ?>
+    <?= $block->getChildHtml('additional'); ?>
+</div>
+<style>
+    .limiter {
+        float: right;
+    }
+
+    /* Grid view equal height styling */
+    .post-list-body.products-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .post-list-body.products-grid .post-item-grid {
+        display: flex;
+        flex-direction: column;
+        flex-basis: calc(48% - 10px);
+        min-height: 100%;
+    }
+
+    .post-item-grid .post-item-wraper {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .post-item-grid .post-image {
+        flex-shrink: 0;
+    }
+
+    .post-item-grid .post-info-wraper {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .post-item-grid .post-short-description {
+        flex-grow: 1;
+    }
+
+    .post-item-grid .smcstylus-post-meta-info {
+        flex-shrink: 0;
+        margin-top: auto;
+    }
+
+    /* Responsive grid for tablets */
+    @media (max-width: 1024px) {
+        .post-list-body.products-grid .post-item-grid {
+            flex-basis: calc(50% - 10px);
+        }
+    }
+
+    /* Responsive grid for mobile */
+    @media (max-width: 768px) {
+        .post-list-body.products-grid .post-item-grid {
+            flex-basis: calc(50% - 10px);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .post-list-body.products-grid .post-item-grid {
+            flex-basis: 100%;
+        }
+    }
+
+    /* RSS Icon styling */
+    .smcstylus_blog-rss {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid #e5e5e5;
+        text-align: center;
+    }
+
+    .smcstylus_blog-rss a {
+        display: inline-block;
+        padding: 10px 15px;
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .smcstylus_blog-rss a:hover {
+        background: #fff;
+        border-color: #1abc9c;
+    }
+
+    .smcstylus_blog-rss i {
+        vertical-align: middle;
+        margin-right: 5px;
+    }
+
+</style>

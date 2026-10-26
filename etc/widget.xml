@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="smcstylus_blog_posts" class="SMCstylus\Blog\Block\Widget\Posts">
+        <label>SMCstylus Blog</label>
+        <description>SMCstylus Blog Widget</description>
+        <parameters>
+            <parameter name="title" xsi:type="text" required="false" visible="true">
+                <label>Title</label>
+            </parameter>
+            <parameter name="post_count" xsi:type="block" required="true" visible="true">
+                <label>Numbers of Posts Display</label>
+                <block class="SMCstylus\Blog\Block\Adminhtml\Widget\Number"/>
+            </parameter>
+            <parameter name="show_type" xsi:type="select" required="false" visible="true"
+                       source_model="SMCstylus\Blog\Model\Config\Source\WidgetShowType">
+                <label>Show Type</label>
+            </parameter>
+            <parameter name="category_id" xsi:type="select" required="true" visible="true"
+                       source_model="SMCstylus\Blog\Model\Config\Source\WidgetCategory">
+                <label>Category</label>
+                <depends>
+                    <parameter name="show_type" value="category"/>
+                </depends>
+            </parameter>
+            <parameter name="template" xsi:type="select" required="true" visible="true">
+                <label>Template</label>
+                <options>
+                    <option name="posts" value="SMCstylus_Blog::widget/posts.phtml" selected="true">
+                        <label>Default Posts Template</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+        <containers>
+            <container name="content">
+                <template name="posts" value="posts"/>
+            </container>
+        </containers>
+    </widget>
+    <widget id="smcstylus_blog_product_posts" class="SMCstylus\Blog\Block\Widget\ProductPosts">
+        <label>SMCstylus Blog: Articles About This Product</label>
+        <description>On a product page, the published blog posts that list that product in their Products tab. Place it in a product tab, under related products or in any block shown on product pages. Shows nothing elsewhere, or when no post lists the product.</description>
+        <parameters>
+            <parameter name="title" xsi:type="text" required="false" visible="true">
+                <label>Title</label>
+            </parameter>
+            <parameter name="post_count" xsi:type="block" required="true" visible="true">
+                <label>Numbers of Posts Display</label>
+                <block class="SMCstylus\Blog\Block\Adminhtml\Widget\Number"/>
+            </parameter>
+            <parameter name="display" xsi:type="select" required="false" visible="true">
+                <label>Display</label>
+                <description>List: the titles, one under another. List with Thumbnails: each title beside a 120x120 image. Carousel: image and title, like the similar products.</description>
+                <options>
+                    <option name="list" value="list" selected="true">
+                        <label>List</label>
+                    </option>
+                    <option name="thumbs" value="thumbs">
+                        <label>List with Thumbnails</label>
+                    </option>
+                    <option name="carousel" value="carousel">
+                        <label>Carousel</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="articles_count" xsi:type="select" required="false" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label>Show Number of Articles</label>
+                <description>When more than one post is about the product. The text is set under Blog > Articles About a Product.</description>
+            </parameter>
+            <parameter name="show_all" xsi:type="select" required="false" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label>Show "See All" Link</label>
+                <description>A link to the page with every post about the product, when more than one is about it.</description>
+            </parameter>
+            <parameter name="no_article_text" xsi:type="select" required="false" visible="true" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label>Show Text When There Are None</label>
+                <description>Instead of showing nothing when no post is about the product.</description>
+            </parameter>
+            <parameter name="template" xsi:type="select" required="true" visible="true">
+                <label>Template</label>
+                <options>
+                    <option name="product_posts" value="SMCstylus_Blog::widget/product_posts.phtml" selected="true">
+                        <label>Articles About This Product</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+        <containers>
+            <container name="content">
+                <template name="product_posts" value="product_posts"/>
+            </container>
+            <container name="content.aside">
+                <template name="product_posts" value="product_posts"/>
+            </container>
+            <container name="smcstylus.blog.product.posts">
+                <template name="product_posts" value="product_posts"/>
+            </container>
+            <container name="product.info.main">
+                <template name="product_posts" value="product_posts"/>
+            </container>
+        </containers>
+    </widget>
+</widgets>

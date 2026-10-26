@@ -1,0 +1,145 @@
+<?php
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+$postId       = $block->getRequest()->getParam('id');
+$exportUrl    = $block->getUrl('smcstylus_blog/post/exportJson', ['id' => $postId]);
+$importUrl    = $block->getUrl('smcstylus_blog/post/importJson', ['id' => $postId]);
+?>
+<?php if ($postId): ?>
+<style>
+.smc-edit-dropdown-wrap { position: relative; display: inline-block; }
+.smc-edit-dropdown-wrap .admin__action-dropdown-menu {
+    position: absolute; right: 0; top: 100%; z-index: 200; min-width: 200px; display: none;
+}
+.smc-edit-dropdown-wrap.smc-open .admin__action-dropdown-menu { display: block; }
+.smc-edit-import .admin__action-dropdown:before {
+    font-family: 'Admin Icons'; content: '\e636'; font-size: 1.7rem;
+    left: .3rem; margin-right: .5rem; vertical-align: top; speak: none;
+    font-style: normal; font-weight: normal; font-variant: normal;
+    text-transform: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+</style>
+
+<!-- Export JSON -->
+<div class="admin__action-dropdown-wrap admin__data-grid-action-export smc-edit-dropdown-wrap" id="smc-post-edit-export-wrap">
+    <button class="admin__action-dropdown" type="button" id="smc-post-edit-export-toggle">
+        <span class="admin__action-dropdown-text"><?= $block->escapeHtml(__('Export JSON')) ?></span>
+    </button>
+    <div class="admin__action-dropdown-menu">
+        <div style="padding: 10px 15px; font-size: 13px; color: #555;">
+            <?= $block->escapeHtml(__('Export this post with all its relations (tags, topics, categories, products) as JSON.')) ?>
+        </div>
+        <div class="admin__action-dropdown-footer-main-actions">
+            <button class="action-tertiary" type="button" id="smc-post-edit-export-cancel"><?= $block->escapeHtml(__('Cancel')) ?></button>
+            <button class="action-secondary" type="button" id="smc-post-edit-export-submit"><?= $block->escapeHtml(__('Export')) ?></button>
+        </div>
+    </div>
+</div>
+
+<!-- Import JSON -->
+<div class="admin__action-dropdown-wrap admin__data-grid-action-export smc-edit-import smc-edit-dropdown-wrap" id="smc-post-edit-import-wrap">
+    <button class="admin__action-dropdown" type="button" id="smc-post-edit-import-toggle">
+        <span class="admin__action-dropdown-text"><?= $block->escapeHtml(__('Import JSON')) ?></span>
+    </button>
+    <div class="admin__action-dropdown-menu" style="min-width:280px;">
+        <div class="admin__field" style="padding:10px 15px 0;">
+            <label class="admin__field-label"><?= $block->escapeHtml(__('Select JSON File')) ?></label>
+            <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+                <label class="action-default scalable" style="cursor:pointer; margin:0; padding:7px 15px;"
+                       onclick="event.stopPropagation();">
+                    <span><?= $block->escapeHtml(__('Browse...')) ?></span>
+                    <input type="file" id="smc-post-edit-import-file" accept=".json"
+                           style="display:none;" onclick="event.stopPropagation();"/>
+                </label>
+                <span id="smc-post-edit-import-filename"
+                      style="font-size:12px;color:#666;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            </div>
+            <p style="font-size:11px;color:#e22626;margin:8px 0 0;">
+                <?= $block->escapeHtml(__('Warning: this will overwrite the current post data.')) ?>
+            </p>
+        </div>
+        <div class="admin__action-dropdown-footer-main-actions">
+            <button class="action-tertiary" type="button" id="smc-post-edit-import-cancel"><?= $block->escapeHtml(__('Cancel')) ?></button>
+            <button class="action-secondary" type="button" id="smc-post-edit-import-submit"><?= $block->escapeHtml(__('Import')) ?></button>
+        </div>
+    </div>
+</div>
+
+<script>
+require(['jquery'], function ($) {
+    'use strict';
+
+    function closeAll() {
+        $('#smc-post-edit-export-wrap, #smc-post-edit-import-wrap').removeClass('smc-open _active');
+    }
+
+    $('#smc-post-edit-export-toggle').on('click', function (e) {
+        e.stopPropagation();
+        var isOpen = $('#smc-post-edit-export-wrap').hasClass('smc-open');
+        closeAll();
+        if (!isOpen) { $('#smc-post-edit-export-wrap').addClass('smc-open _active'); }
+    });
+
+    $('#smc-post-edit-import-toggle').on('click', function (e) {
+        e.stopPropagation();
+        var isOpen = $('#smc-post-edit-import-wrap').hasClass('smc-open');
+        closeAll();
+        if (!isOpen) { $('#smc-post-edit-import-wrap').addClass('smc-open _active'); }
+    });
+
+    $('.smc-edit-dropdown-wrap .admin__action-dropdown-menu').on('click', function (e) {
+        e.stopPropagation();
+    });
+
+    $(document).on('click', function () { closeAll(); });
+
+    $('#smc-post-edit-export-cancel').on('click', function () { closeAll(); });
+    $('#smc-post-edit-import-cancel').on('click', function () { closeAll(); });
+
+    $('#smc-post-edit-import-file').on('change', function () {
+        $('#smc-post-edit-import-filename').text(this.files && this.files[0] ? this.files[0].name : '');
+    });
+
+    $('#smc-post-edit-export-submit').on('click', function () {
+        closeAll();
+        window.location.href = '<?= $block->escapeJs($exportUrl) ?>';
+    });
+
+    $('#smc-post-edit-import-submit').on('click', function () {
+        var fileInput = document.getElementById('smc-post-edit-import-file');
+        if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+            alert('<?= $block->escapeJs(__('Please select a JSON file.')) ?>');
+            return;
+        }
+        if (!confirm('<?= $block->escapeJs(__('This will overwrite the current post. Continue?')) ?>')) {
+            return;
+        }
+        var formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+        formData.append('form_key', $('input[name="form_key"]').val());
+        $.ajax({
+            url: '<?= $block->escapeJs($importUrl) ?>',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function () {
+                closeAll();
+                window.location.reload();
+            },
+            error: function () {
+                alert('<?= $block->escapeJs(__('Import failed. Please check your file.')) ?>');
+            }
+        });
+    });
+});
+</script>
+<?php endif; ?>

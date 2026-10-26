@@ -1,0 +1,26 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Post Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Post\View;
+use SMCstylus\Blog\Helper\Image;
+use SMCstylus\Blog\Model\Config\Source\Comments\Type;
+use Magento\Framework\Escaper;
+
+/** @var View $block */
+/** @var Escaper $escaper */
+$_post = $block->getPost();
+?>
+<?php if ($block->helperData->getPostViewPageConfig('display_tags') && ($tagHtml = $block->getTagList($_post))) : ?>
+    |
+    <span><i class="smcstylus_blog-icon smcstylus_blog-tag" aria-hidden="true"></i>
+        <?= $escaper->escapeHtml($block->helperData->getBlogConfig('post_view_content/post_view/title_tags') ?: __('Tags:')) ?>
+        <?= /* @noEscape */ $tagHtml ?>
+    </span>
+<?php endif; ?>

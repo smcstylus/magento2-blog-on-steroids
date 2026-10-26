@@ -1,0 +1,61 @@
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+.admin__menu #menu-magento-backend-content .item-blog.parent.level-1 > strong:before {
+  content: '';
+  display: inline-block;
+  width: 1.8rem;
+  height: 1.8rem;
+  background: url('@{baseDir}SMCstylus_Blog/media/images/smcstylus-blog-on-steroids-logo-mini.svg') center / contain no-repeat;
+  margin-right: .8rem;
+  vertical-align: middle;
+}
+.smcblog-bulk-guide-fieldset {
+  padding-bottom: 0;
+}
+.smcblog-bulk-guide {
+  margin: 0;
+  padding: 1.2rem 4rem 1.2rem 5.5rem;
+}
+.smcblog-bulk-guide strong,
+.smcblog-bulk-guide span {
+  display: block;
+}
+.smcblog-bulk-guide span {
+  margin-top: .5rem;
+}
+.smcblog-bulk-convert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  order: -1;
+}
+.smcblog-bulk-convert strong {
+  margin-right: .4rem;
+}
+.smcblog-bulk-convert__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+}
+.field-names .admin__field {
+  display: flex;
+  flex-direction: column;
+}
+[data-role='modal'] ._required>.admin__field-label>label:after {
+  content: unset !important;
+}
+#post_grid_table .admin__grid-control .admin__grid-control-value {
+  display: none;
+}
+#menu-magento-backend-content .submenu-group-title {
+  display: block;
+}

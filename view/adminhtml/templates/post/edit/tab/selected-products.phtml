@@ -1,0 +1,156 @@
+<?php
+/**
+ * SMCstylus_Blog – Related products panel, post form sidebar.
+ *
+ * Sits in the left column under the tab navigation, so the selection
+ * stays in sight on every tab: pick products on the Products tab and
+ * watch them land here, drag to reorder, remove with a click.
+ *
+ * The value itself travels in the form's hidden
+ * "selected_products_positions" input, which lives inside the Post tab;
+ * this panel is the visible face of it. See js/post/product-panel.js.
+ *
+ * @var $block \SMCstylus\Blog\Block\Adminhtml\Post\Edit\Tab\SelectedProducts
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+$selectedProducts = $block->getSelectedProductsCollection();
+?>
+<div id="post-selected-products-container"
+     class="smc-related-panel"
+     data-mage-init='{"SMCstylus_Blog/js/post/product-panel": {}}'>
+    <div class="smc-related-panel__head">
+        <span class="smc-related-panel__title"><?= $block->escapeHtml(__('Related Products')) ?></span>
+        <span class="smc-related-panel__count"
+              id="selected-products-count"
+              aria-live="polite"><?= count($selectedProducts) ?></span>
+    </div>
+    <p class="smc-related-panel__hint"><?= $block->escapeHtml(__('Drag to reorder. Changes are kept when you save the post.')) ?></p>
+    <ul class="selected-products-list" id="selected-products-list">
+        <?php foreach ($selectedProducts as $product): ?>
+            <li class="selected-product-item" data-id="<?= $block->escapeHtmlAttr($product->getId()) ?>">
+                <img class="thumbnail" src="<?= $block->escapeUrl($block->getImageUrl($product)) ?>" alt=""/>
+                <div class="product-info">
+                    <span class="product-name"><?= $block->escapeHtml($product->getName()) ?></span>
+                    <span class="product-sku"><?= $block->escapeHtml(__('SKU: %1', $product->getSku())) ?></span>
+                </div>
+                <span class="remove-action" title="<?= $block->escapeHtmlAttr(__('Remove')) ?>">&times;</span>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <p class="smc-related-panel__empty" id="selected-products-empty"><?= $block->escapeHtml(__('No products selected yet. Pick them on the Products tab.')) ?></p>
+</div>
+
+<style>
+    .smc-related-panel {
+        margin: 20px 0 0;
+        padding: 15px;
+        background: #fff;
+        border: 1px solid #d6d6d6;
+        border-radius: 4px;
+        /* stays in sight while scrolling, like the Publish column */
+        position: sticky;
+        top: 20px;
+    }
+    .smc-related-panel__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-bottom: 1px solid #e3e3e3;
+        padding-bottom: 8px;
+    }
+    .smc-related-panel__title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #303030;
+    }
+    .smc-related-panel__count {
+        font-size: 12px;
+        color: #666;
+    }
+    .smc-related-panel__hint {
+        margin: 8px 0;
+        font-size: 11.5px;
+        color: #888;
+    }
+    .smc-related-panel .selected-products-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        /* constant height, as in the mockup, so the panel does not grow
+           and shrink with the selection */
+        height: 420px;
+        overflow-y: auto;
+    }
+    .smc-related-panel .selected-product-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px;
+        border: 1px solid #e3e3e3;
+        margin-bottom: 6px;
+        background: #fff;
+        border-radius: 3px;
+        cursor: move;
+    }
+    .smc-related-panel .selected-product-item:hover {
+        border-color: #aaa;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+    }
+    .smc-related-panel .selected-product-item .thumbnail {
+        border: 1px solid #eee;
+        width: 36px;
+        height: 36px;
+        object-fit: cover;
+        flex: 0 0 auto;
+    }
+    .smc-related-panel .selected-product-item .product-info {
+        flex: 1;
+        min-width: 0;
+    }
+    .smc-related-panel .selected-product-item .product-name {
+        display: block;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 1.3;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .smc-related-panel .selected-product-item .product-sku {
+        color: #666;
+        font-size: 10.5px;
+    }
+    .smc-related-panel .selected-product-item .remove-action {
+        cursor: pointer;
+        color: #e02b27;
+        font-size: 20px;
+        font-weight: bold;
+        line-height: 1;
+        padding: 0 4px;
+        flex: 0 0 auto;
+    }
+    .smc-related-panel .selected-product-item .remove-action:hover {
+        color: #b10000;
+    }
+    .smc-related-panel__empty {
+        display: none;
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: #888;
+    }
+    .smc-related-panel .selected-products-list:empty + .smc-related-panel__empty {
+        display: block;
+    }
+    .smc-related-panel .ui-sortable-placeholder {
+        height: 50px;
+        border: 2px dashed #007bdb;
+        background: #f0f7ff;
+        visibility: visible !important;
+        margin-bottom: 6px;
+    }
+</style>

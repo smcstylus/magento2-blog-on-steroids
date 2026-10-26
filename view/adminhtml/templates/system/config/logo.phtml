@@ -1,0 +1,20 @@
+<?php
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+if ($block->getRequest()->getParam('section') !== 'smcblog') {
+    return;
+}
+?>
+<div style="display:flex;justify-content:center;height:126px;margin:0 0 24px">
+    <img src="<?= $block->escapeUrl($block->getViewFileUrl('SMCstylus_Blog::media/images/smcstylus-blog-on-steroids-logo.svg')) ?>"
+         alt="<?= $block->escapeHtmlAttr(__('SMCstylus Blog on Steroids')) ?>"
+         style="width:180px;height:126px;object-fit:contain" />
+</div>

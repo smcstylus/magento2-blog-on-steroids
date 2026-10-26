@@ -1,0 +1,189 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Product Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Post\RelatedProduct;
+use Magento\Framework\Escaper;
+use Magento\Framework\App\ObjectManager;
+
+/** @var RelatedProduct $block */
+/** @var Escaper $escaper */
+$products = $block->getLoadedProductCollection();
+
+$objectManager = ObjectManager::getInstance();
+$imageHelper = $objectManager->get(\Magento\Catalog\Helper\Image::class);
+$storeManager = $objectManager->get(\Magento\Store\Model\StoreManagerInterface::class);
+$priceCurrency = $objectManager->get(\Magento\Framework\Pricing\PriceCurrencyInterface::class);
+$productRepository = $objectManager->get(\Magento\Catalog\Api\ProductRepositoryInterface::class);
+
+$getCustomPrice = function ($product) use ($priceCurrency, $block, $productRepository, $storeManager) {
+
+
+    $special = $product->getData('pret_special_m2');
+    $regular = $product->getData('pret_m_2');
+
+    // Dacă atributele custom nu sunt în colecție, încearcă să încarci produsul complet
+    if ($special === null && $regular === null) {
+        try {
+            $storeId = $storeManager->getStore()->getId();
+            $loaded = $productRepository->getById($product->getId(), false, $storeId, true);
+            $special = $loaded->getData('pret_special_m2');
+            $regular = $loaded->getData('pret_m_2');
+        } catch (\Exception $e) {
+            // ignore
+        }
+    }
+
+    $special = is_numeric($special) ? (float)$special : null;
+    $regular = is_numeric($regular) ? (float)$regular : null;
+
+    $hasSpecial = $special !== null && $special > 0;
+    $hasRegular = $regular !== null && $regular > 0;
+
+    // Fallback la prețul standard Magento dacă atributele custom lipsesc
+    if (!$hasSpecial && !$hasRegular) {
+        return $block->getProductPrice($product);
+    }
+
+    $suffix = ' /m²';
+
+    // Reducere activă: preț special mai mic decât prețul normal
+    if ($hasSpecial && $hasRegular && $special < $regular) {
+        $discountPercent = (int)round((($regular - $special) / $regular) * 100);
+        return '<span class="smc-old-price"><s>' . $priceCurrency->format($regular, false) . $suffix . '</s></span> '
+             . '<span class="smc-special-price">' . $priceCurrency->format($special, false) . $suffix . '</span> '
+             . '<span class="smc-discount-badge">-' . $discountPercent . '%</span>';
+    }
+
+    // Preț unic (fie regular, fie special când nu sunt amândouă)
+    $value = $hasSpecial ? $special : $regular;
+    return '<span class="smc-regular-price">' . $priceCurrency->format($value, false) . $suffix . '</span>';
+};
+
+$getImageUrl = function ($product) use ($imageHelper, $storeManager, $block) {
+    try {
+        $url = $imageHelper->init($product, 'product_base_image')->getUrl();
+        if ($url && strpos($url, 'placeholder') === false) {
+            return $url;
+        }
+    } catch (\Exception $e) {
+        // Fall through to manual construction
+    }
+
+    // Fallback: manual URL construction
+    $mediaUrl = rtrim($storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA), '/');
+    if (!$mediaUrl || $mediaUrl === rtrim($storeManager->getStore()->getBaseUrl(), '/')) {
+        $mediaUrl = rtrim($storeManager->getStore()->getBaseUrl(), '/') . '/media';
+    }
+
+    $image = $product->getImage();
+    if (!$image || $image === 'no_selection') {
+        $image = $product->getSmallImage();
+    }
+    if (!$image || $image === 'no_selection') {
+        $image = $product->getThumbnail();
+    }
+    if ($image && $image !== 'no_selection') {
+        $image = ltrim($image, '/');
+        return $mediaUrl . '/catalog/product/' . $image;
+    }
+    return $block->getViewFileUrl('Magento_Catalog::images/product/placeholder/image.jpg');
+};
+
+if ($products && $products->count()) :
+    $isSliderMode = (int)$block->relatedMode() === 1;
+    ?>
+    <style>
+        .product-price .smc-old-price { color: #888; text-decoration: line-through; margin-right: 6px; font-size: 0.9em; }
+        .product-price .smc-special-price { color: #d32f2f; font-weight: 700; }
+        .product-price .smc-regular-price { font-weight: 600; }
+        .product-price .smc-discount-badge {
+            display: inline-block; margin-left: 6px; padding: 2px 6px;
+            background: #d32f2f; color: #fff; border-radius: 3px;
+            font-size: 0.85em; font-weight: 700;
+        }
+    </style>
+    <?php if ($isSliderMode) : ?>
+        <div class="smcstylus_blog-owl-carousel owl-carousel owl-theme smc-products-carousel">
+            <?php foreach ($products as $product) : ?>
+                <div class="item post-list-item post-item-list smcstylus-4">
+                    <div class="post-item-wraper">
+                        <div class="post-image-wrapper">
+                            <a href="<?= $escaper->escapeUrl($block->getParentProductUrl($product)) ?>">
+                                <img class="img-responsive smc-post-image"
+                                     src="<?= $escaper->escapeUrl($getImageUrl($product)) ?>"
+                                     alt="<?= $escaper->escapeHtml($product->getName()); ?>"/>
+                            </a>
+                        </div>
+                        <div class="post-info-wraper">
+                            <h2 class="smcstylus-post-title smc-post-title">
+                                <a class="post-link-title" title="<?= $escaper->escapeHtml($product->getName()); ?>"
+                                   href="<?= $escaper->escapeUrl($block->getParentProductUrl($product)) ?>">
+                                    <?= $escaper->escapeHtml($product->getName()) ?>
+                                </a>
+                            </h2>
+                            <div class="product-price">
+                                <?= /* @noEscape */ $getCustomPrice($product) ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <script>
+            require(['jquery', <?= /* @noEscape */ $block->getData('owl_carousel') ? $block->getData('owl_carousel')->getModuleNameJson() : "'owlCarousel'" ?>], function ($) {
+                'use strict';
+                $(document).ready(function () {
+                    var carousel = $('.products-same-post .smc-products-carousel.owl-carousel').owlCarousel({
+                        items: 1, loop: false, margin: 15,
+                        responsive: { 0: { items: 1 }, 480: { items: 2 }, 768: { items: 3 }, 1200: { items: 4 } }
+                    });
+
+                    function equalizeHeights() {
+                        var maxHeight = 0;
+                        $('.products-same-post .smc-products-carousel .item').each(function() {
+                            $(this).height('auto');
+                            maxHeight = Math.max(maxHeight, $(this).height());
+                        });
+                        $('.products-same-post .smc-products-carousel .item').height(maxHeight);
+                    }
+
+                    carousel.on('initialized.owl.carousel', equalizeHeights);
+                    carousel.on('refreshed.owl.carousel', equalizeHeights);
+                    setTimeout(equalizeHeights, 100);
+                });
+            });
+        </script>
+    <?php else : ?>
+        <?php foreach ($products as $product) : ?>
+            <div class="smc-post-grid-item">
+                <div class="post-item-wraper">
+                    <div class="post-image-wrapper">
+                        <a href="<?= $escaper->escapeUrl($block->getParentProductUrl($product)) ?>">
+                            <img class="img-responsive smc-post-image"
+                                 src="<?= $escaper->escapeUrl($getImageUrl($product)) ?>"
+                                 alt="<?= $escaper->escapeHtml($product->getName()); ?>"/>
+                        </a>
+                    </div>
+                    <div class="post-info-wraper">
+                        <h2 class="smcstylus-post-title smc-post-title">
+                            <a class="post-link-title" title="<?= $escaper->escapeHtml($product->getName()); ?>"
+                               href="<?= $escaper->escapeUrl($block->getParentProductUrl($product)) ?>">
+                                <?= $escaper->escapeHtml($product->getName()) ?>
+                            </a>
+                        </h2>
+                        <div class="product-price">
+                            <?= /* @noEscape */ $getCustomPrice($product) ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    <?php endif; ?>
+<?php endif; ?>

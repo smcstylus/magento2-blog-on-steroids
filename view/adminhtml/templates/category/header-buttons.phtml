@@ -1,0 +1,214 @@
+<?php
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+$exportCsvUrl = $block->getUrl('smcstylus_blog/category/exportCsv', ['format' => 'csv']);
+$exportXmlUrl = $block->getUrl('smcstylus_blog/category/exportCsv', ['format' => 'xml']);
+$importUrl    = $block->getUrl('smcstylus_blog/category/importPost');
+$formKey      = $block->getFormKey();
+?>
+
+<style>
+.smc-dropdown-wrap { position: relative; display: inline-block; }
+.smc-dropdown-wrap .admin__action-dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 200;
+    min-width: 200px;
+    display: none;
+}
+.smc-dropdown-wrap.smc-open .admin__action-dropdown-menu { display: block; }
+.admin__data-grid-action-import .admin__action-dropdown:before {
+    font-family: 'Admin Icons';
+    content: '\e636';
+    font-size: 1.7rem;
+    left: .3rem;
+    margin-right: .5rem;
+    vertical-align: top;
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+</style>
+
+<!-- Export dropdown -->
+<div class="admin__action-dropdown-wrap admin__data-grid-action-export smc-dropdown-wrap" id="smc-category-export-wrap">
+    <button class="admin__action-dropdown" type="button" id="smc-category-export-toggle">
+        <span class="admin__action-dropdown-text"><?= $block->escapeHtml(__('Export')) ?></span>
+    </button>
+    <div class="admin__action-dropdown-menu">
+        <div class="admin__field admin__field-option">
+            <input class="admin__control-radio" type="radio"
+                   name="smc_category_export_format" id="smc_category_export_csv" value="csv" checked="checked"/>
+            <label class="admin__field-label" for="smc_category_export_csv"><?= $block->escapeHtml(__('CSV')) ?></label>
+        </div>
+        <div class="admin__field admin__field-option">
+            <input class="admin__control-radio" type="radio"
+                   name="smc_category_export_format" id="smc_category_export_xml" value="xml"/>
+            <label class="admin__field-label" for="smc_category_export_xml"><?= $block->escapeHtml(__('Excel XML')) ?></label>
+        </div>
+        <div class="admin__action-dropdown-footer-main-actions">
+            <button class="action-tertiary" type="button" id="smc-category-export-cancel"><?= $block->escapeHtml(__('Cancel')) ?></button>
+            <button class="action-secondary" type="button" id="smc-category-export-submit"><?= $block->escapeHtml(__('Export')) ?></button>
+        </div>
+    </div>
+</div>
+
+<!-- Import dropdown -->
+<div class="admin__action-dropdown-wrap admin__data-grid-action-import smc-dropdown-wrap" id="smc-category-import-wrap">
+    <button class="admin__action-dropdown" type="button" id="smc-category-import-toggle">
+        <span class="admin__action-dropdown-text"><?= $block->escapeHtml(__('Import')) ?></span>
+    </button>
+    <div class="admin__action-dropdown-menu" style="min-width:280px;">
+        <div class="admin__field" style="padding:10px 15px 0;">
+            <label class="admin__field-label"><?= $block->escapeHtml(__('Select CSV/XML File')) ?></label>
+            <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+                <label class="action-default scalable" style="cursor:pointer; margin:0; padding:7px 15px;"
+                       onclick="event.stopPropagation();">
+                    <span><?= $block->escapeHtml(__('Browse...')) ?></span>
+                    <input type="file" id="smc-category-import-file" accept=".csv,.xml"
+                           style="display:none;" onclick="event.stopPropagation();"/>
+                </label>
+                <span id="smc-category-import-filename"
+                      style="font-size:12px;color:#666;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            </div>
+        </div>
+        <div class="admin__action-dropdown-footer-main-actions">
+            <button class="action-tertiary" type="button" id="smc-category-import-cancel"><?= $block->escapeHtml(__('Cancel')) ?></button>
+            <button class="action-secondary" type="button" id="smc-category-import-submit"><?= $block->escapeHtml(__('Import')) ?></button>
+        </div>
+    </div>
+</div>
+
+<!-- Mass Set Store dropdown -->
+<div class="admin__action-dropdown-wrap smc-dropdown-wrap" id="smc-category-setstore-wrap">
+    <button class="admin__action-dropdown" type="button" id="smc-category-setstore-toggle">
+        <span class="admin__action-dropdown-text"><?= $block->escapeHtml(__('Set Store View')) ?></span>
+    </button>
+    <div class="admin__action-dropdown-menu" style="min-width:220px;">
+        <div style="padding:8px 15px 4px; font-size:12px; color:#666;">
+            <?= $block->escapeHtml(__('Apply to ALL categories:')) ?>
+        </div>
+        <ul style="list-style:none; margin:0; padding:0;">
+            <li><a class="smc-setstore-link" data-store="0" style="display:block; padding:6px 15px; cursor:pointer;"><?= $block->escapeHtml(__('All Store Views')) ?></a></li>
+            <li><a class="smc-setstore-link" data-store="2" style="display:block; padding:6px 15px; cursor:pointer;">FR</a></li>
+            <li><a class="smc-setstore-link" data-store="3" style="display:block; padding:6px 15px; cursor:pointer;">DE</a></li>
+            <li><a class="smc-setstore-link" data-store="4" style="display:block; padding:6px 15px; cursor:pointer;">IT</a></li>
+            <li><a class="smc-setstore-link" data-store="5" style="display:block; padding:6px 15px; cursor:pointer;">EN</a></li>
+            <li><a class="smc-setstore-link" data-store="6" style="display:block; padding:6px 15px; cursor:pointer;">RO</a></li>
+        </ul>
+    </div>
+</div>
+
+<script>
+require(['jquery'], function ($) {
+    'use strict';
+
+    function closeAll() {
+        $('#smc-category-export-wrap, #smc-category-import-wrap, #smc-category-setstore-wrap').removeClass('smc-open _active');
+    }
+
+    // Toggle Export
+    $('#smc-category-export-toggle').on('click', function (e) {
+        e.stopPropagation();
+        var isOpen = $('#smc-category-export-wrap').hasClass('smc-open');
+        closeAll();
+        if (!isOpen) { $('#smc-category-export-wrap').addClass('smc-open _active'); }
+    });
+
+    // Toggle Import
+    $('#smc-category-import-toggle').on('click', function (e) {
+        e.stopPropagation();
+        var isOpen = $('#smc-category-import-wrap').hasClass('smc-open');
+        closeAll();
+        if (!isOpen) { $('#smc-category-import-wrap').addClass('smc-open _active'); }
+    });
+
+    // Toggle Set Store
+    $('#smc-category-setstore-toggle').on('click', function (e) {
+        e.stopPropagation();
+        var isOpen = $('#smc-category-setstore-wrap').hasClass('smc-open');
+        closeAll();
+        if (!isOpen) { $('#smc-category-setstore-wrap').addClass('smc-open _active'); }
+    });
+
+    // Set Store links
+    $('.smc-setstore-link').on('click', function () {
+        var storeId = $(this).data('store');
+        if (!confirm('<?= $block->escapeJs(__('Set store view for ALL categories?')) ?>')) return;
+        closeAll();
+        $.ajax({
+            url: '<?= $block->escapeJs($block->getUrl('smcstylus_blog/category/massSetStore')) ?>',
+            type: 'POST',
+            data: { store_ids: storeId, form_key: $('input[name="form_key"]').val(), apply_all: 1 },
+            success: function () { window.location.reload(); },
+            error: function () { alert('<?= $block->escapeJs(__('Failed to update store view.')) ?>'); }
+        });
+    });
+
+    // Clicks inside menus don't close them
+    $('.smc-dropdown-wrap .admin__action-dropdown-menu').on('click', function (e) {
+        e.stopPropagation();
+    });
+
+    // Close on outside click
+    $(document).on('click', function () { closeAll(); });
+
+    // Cancel buttons
+    $('#smc-category-export-cancel').on('click', function () { closeAll(); });
+    $('#smc-category-import-cancel').on('click', function () { closeAll(); });
+
+    // Show selected filename
+    $('#smc-category-import-file').on('change', function () {
+        $('#smc-category-import-filename').text(this.files && this.files[0] ? this.files[0].name : '');
+    });
+
+    // Export submit
+    $('#smc-category-export-submit').on('click', function () {
+        var format = $('input[name="smc_category_export_format"]:checked').val() || 'csv';
+        closeAll();
+        window.location.href = format === 'xml'
+            ? '<?= $block->escapeJs($exportXmlUrl) ?>'
+            : '<?= $block->escapeJs($exportCsvUrl) ?>';
+    });
+
+    // Import submit
+    $('#smc-category-import-submit').on('click', function () {
+        var fileInput = document.getElementById('smc-category-import-file');
+        if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+            alert('<?= $block->escapeJs(__('Please select a file.')) ?>');
+            return;
+        }
+        var formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+        formData.append('form_key', $('input[name="form_key"]').val());
+        $.ajax({
+            url: '<?= $block->escapeJs($importUrl) ?>',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (resp) {
+                closeAll();
+                alert((resp && resp.message) ? resp.message : '<?= $block->escapeJs(__('Import completed.')) ?>');
+                window.location.reload();
+            },
+            error: function () {
+                alert('<?= $block->escapeJs(__('Import failed. Please check your file.')) ?>');
+            }
+        });
+    });
+});
+</script>

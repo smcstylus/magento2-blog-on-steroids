@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Register ApiKeyUserContext with highest priority (sortOrder 5) -->
+    <type name="Magento\Authorization\Model\CompositeUserContext">
+        <arguments>
+            <argument name="userContexts" xsi:type="array">
+                <item name="apiKeyUserContext" xsi:type="array">
+                    <item name="type" xsi:type="object">SMCstylus\Blog\Model\Api\ApiKeyUserContext</item>
+                    <item name="sortOrder" xsi:type="string">5</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- ACL plugin to grant access for API key authenticated users -->
+    <type name="Magento\Framework\Authorization">
+        <plugin name="smcstylus_blog_api_key_acl" type="SMCstylus\Blog\Plugin\Authorization\ApiKeyAcl" sortOrder="10"/>
+    </type>
+
+    <!-- 404 for every blog route while the REST API is disabled -->
+    <type name="Magento\Webapi\Controller\Rest\Router">
+        <plugin name="smcstylus_blog_route_exposure" type="SMCstylus\Blog\Plugin\Webapi\RouteExposure" sortOrder="10"/>
+    </type>
+</config>

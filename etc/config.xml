@@ -1,0 +1,200 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog – System Config.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <smcblog>
+            <module>
+                <type>0</type>
+                <user_guide>magento/blog-m2/standard</user_guide>
+            </module>
+            <general>
+                <enabled>1</enabled>
+                <customer_approve>0</customer_approve>
+                <auto_approve>0</auto_approve>
+                <auto_post>0</auto_post>
+                <history_limit>10</history_limit>
+            </general>
+            <display>
+                <name>Blog</name>
+                <show_blog_title>1</show_blog_title>
+                <url_prefix>blog</url_prefix>
+                <url_suffix>html</url_suffix>
+                <toplinks>1</toplinks>
+                <footer>1</footer>
+                <font_color>#1abc9c</font_color>
+                <pagination>10,20,50</pagination>
+                <display_style>1</display_style>
+                <show_rss>0</show_rss>
+                <show_post_filter>1</show_post_filter>
+                <show_post_count>1</show_post_count>
+                <use_theme_owl_carousel>0</use_theme_owl_carousel>
+                <theme_owl_carousel_module>owl.carousel/owl.carousel.min</theme_owl_carousel_module>
+            </display>
+            <post_view_content>
+                <post_view>
+                    <display_order>recent_related_product</display_order>
+                    <display_date>1</display_date>
+                    <display_views>1</display_views>
+                    <display_categories>1</display_categories>
+                    <display_tags>1</display_tags>
+                    <display_author>1</display_author>
+                    <display_modifier>0</display_modifier>
+                    <title_views>Views:</title_views>
+                    <title_categories>Categories:</title_categories>
+                    <title_tags>Tags:</title_tags>
+                    <title_author_label>By:</title_author_label>
+                    <title_modifier_label>Modify By:</title_modifier_label>
+                    <date_type>medium</date_type>
+                    <date_format_custom>Y-m-d</date_format_custom>
+                    <is_review>1</is_review>
+                </post_view>
+                <related_posts>
+                    <enable_post>1</enable_post>
+                    <related_post>5</related_post>
+                    <related_filter_type>1</related_filter_type>
+                    <related_mode>1</related_mode>
+                    <title>Related Posts</title>
+                </related_posts>
+                <recent_posts>
+                    <enable_recent>1</enable_recent>
+                    <recent_post>5</recent_post>
+                    <recent_mode>2</recent_mode>
+                    <title_recent>Recent Posts</title_recent>
+                    <enable_popular>0</enable_popular>
+                    <popular_post>5</popular_post>
+                    <popular_mode>2</popular_mode>
+                    <title_popular>Popular Posts</title_popular>
+                </recent_posts>
+                <post_products>
+                    <enable_product>1</enable_product>
+                    <product_limit>12</product_limit>
+                    <related_mode>1</related_mode>
+                    <title>Related Products</title>
+                </post_products>
+            </post_view_content>
+            <list_post_content>
+                <list_post>
+                    <read_more_text>Read More</read_more_text>
+                    <no_posts_text>There are no posts at this moment</no_posts_text>
+                    <posted_in_text>Posted in</posted_in_text>
+                    <pagination_text>Show</pagination_text>
+                    <per_page_text>per page</per_page_text>
+                    <page_text>Page</page_text>
+                    <item_text>Item</item_text>
+                    <items_text>Item(s)</items_text>
+                    <previous_text>Previous</previous_text>
+                    <next_text>Next</next_text>
+                    <current_page_text>You're currently reading page</current_page_text>
+                </list_post>
+            </list_post_content>
+            <sidebar>
+                <search>
+                    <enable_search>1</enable_search>
+                    <search_limit>10</search_limit>
+                    <min_chars>1</min_chars>
+                    <show_image>1</show_image>
+                    <description>100</description>
+                </search>
+                <recent_post>
+                    <enable_widget>1</enable_widget>
+                    <number_recent_posts>5</number_recent_posts>
+                    <title_recent>Latest</title_recent>
+                    <number_mostview_posts>5</number_mostview_posts>
+                    <title_popular>Popular</title_popular>
+                </recent_post>
+                <sidebar_left_right>2columns-right</sidebar_left_right>
+                <monthly_archive>
+                    <enable_monthly>1</enable_monthly>
+                    <number_records>5</number_records>
+                    <date_type_monthly>F , Y</date_type_monthly>
+                    <title>Monthly Archive</title>
+                </monthly_archive>
+                <category_sidebar>
+                    <scrollable_card>1</scrollable_card>
+                    <visible_rows>12</visible_rows>
+                    <sort_order>name_asc</sort_order>
+                    <post_view_filter>all</post_view_filter>
+                    <title>Categories</title>
+                </category_sidebar>
+                <topic_sidebar>
+                    <scrollable_card>1</scrollable_card>
+                    <visible_rows>12</visible_rows>
+                    <sort_order>name_asc</sort_order>
+                    <post_view_filter>all</post_view_filter>
+                    <title>Topics</title>
+                </topic_sidebar>
+                <tag_sidebar>
+                    <scrollable_card>1</scrollable_card>
+                    <visible_rows>12</visible_rows>
+                    <sort_order>posts_desc</sort_order>
+                    <display_style>list</display_style>
+                    <cloud_min_size>12</cloud_min_size>
+                    <cloud_max_size>32</cloud_max_size>
+                    <post_view_filter>all</post_view_filter>
+                    <title>Tags</title>
+                </tag_sidebar>
+                <compare_sidebar>
+                    <enable_compare>0</enable_compare>
+                    <title_compare>Compare Products</title_compare>
+                    <empty_text_compare>No items to compare</empty_text_compare>
+                    <button_text_compare>View Compare</button_text_compare>
+                </compare_sidebar>
+                <wishlist_sidebar>
+                    <enable_wishlist>0</enable_wishlist>
+                    <title_wishlist>My Wishlist</title_wishlist>
+                    <empty_text_wishlist>Wishlist is empty</empty_text_wishlist>
+                    <button_text_wishlist>View Wishlist</button_text_wishlist>
+                </wishlist_sidebar>
+            </sidebar>
+            <menu_visibility>
+                <show_import>1</show_import>
+            </menu_visibility>
+            <scheduled_posts>
+                <enabled>0</enabled>
+            </scheduled_posts>
+            <sitemap>
+                <enabled>1</enabled>
+                <priority>0.5</priority>
+                <changefreq>weekly</changefreq>
+            </sitemap>
+            <comment>
+                <type>4</type>
+                <need_approve>0</need_approve>
+                <rate_limit>0</rate_limit>
+                <!-- Deliberately empty. This shipped as `smcstylusblog`, so an
+                     installation that switched to Disqus without entering its
+                     own forum name sent its readers' comments to ours. With no
+                     name set, nothing is loaded from Disqus at all. -->
+                <disqus/>
+            </comment>
+            <product_posts>
+                <no_posts_text>No articles about this product yet.</no_posts_text>
+                <count_text>%1 articles about this product</count_text>
+                <show_all_text>See all articles about this product</show_all_text>
+            </product_posts>
+            <platforms>
+                <native_share>1</native_share>
+                <whatsapp_share>1</whatsapp_share>
+                <facebook_share>0</facebook_share>
+                <x_share>0</x_share>
+                <pinterest_share>1</pinterest_share>
+                <linkedin_share>1</linkedin_share>
+                <telegram_share>1</telegram_share>
+                <email_share>1</email_share>
+            </platforms>
+            <advanced>
+                <api_enabled>0</api_enabled>
+                <api_restrict_acl>1</api_restrict_acl>
+            </advanced>
+        </smcblog>
+    </default>
+</config>

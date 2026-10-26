@@ -1,0 +1,38 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Post Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Post\View;
+use SMCstylus\Blog\Helper\Image;
+use SMCstylus\Blog\Model\Config\Source\Comments\Type;
+
+/** @var View $block */
+?>
+<div class="col-xs-12">
+    <hr/>
+    <div class="smcstylus-post-info">
+        <?php
+        // Each part after the date brings its own leading "|". Whichever part
+        // comes first - the date can be switched off - must not.
+        $first = true;
+        foreach (['date', 'traffic', 'category', 'tag', 'author'] as $part) {
+            $html = trim((string)$block->getChildHtml('smcstylus_blog_post_info_' . $part));
+            if ($html === '') {
+                continue;
+            }
+            if ($first) {
+                $html = (string)preg_replace('/^\|\s*/', '', $html);
+                $first = false;
+            }
+            echo /* @noEscape */ $html, "\n";
+        }
+        ?>
+    </div>
+    <hr/>
+</div>

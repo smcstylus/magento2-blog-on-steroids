@@ -1,0 +1,26 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Post Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Post\View;
+use SMCstylus\Blog\Helper\Image;
+use SMCstylus\Blog\Model\Config\Source\Comments\Type;
+use Magento\Framework\Escaper;
+
+/** @var View $block */
+/** @var Escaper $escaper */
+$_post = $block->getPost();
+?>
+<?php if ($block->helperData->getBlogConfig('post_view_content/post_view/display_categories') && ($categoryHtml = $block->getPostCategoryHtml($_post))) : ?>
+    |
+    <span><i class="ri-folder-open-line">&nbsp;</i>
+        <?= $escaper->escapeHtml($block->helperData->getBlogConfig('post_view_content/post_view/title_categories') ?: __('Categories:')) ?>
+        <?= /* @noEscape */ $categoryHtml ?>
+    </span>
+<?php endif; ?>

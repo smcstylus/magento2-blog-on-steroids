@@ -1,0 +1,33 @@
+/**
+ * SMCstylus_Blog – Filter row inside the listing header.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+.data-grid thead .smc-filter-row .smc-filter-cell {
+    padding: 6px 8px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #d6d6d6;
+    vertical-align: middle;
+    font-weight: 400;
+}
+
+.data-grid thead .smc-filter-row .smc-filter-cell__control input,
+.data-grid thead .smc-filter-row .smc-filter-cell__control select {
+    width: 100%;
+    min-width: 0;
+    height: 30px;
+    padding: 0 6px;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* The column title above the cell is the label; the field's own would
+   only repeat it. */
+.data-grid thead .smc-filter-row .smc-filter-cell__control label,
+.data-grid thead .smc-filter-row .smc-filter-cell__control .admin__form-field-label {
+    display: none;
+}

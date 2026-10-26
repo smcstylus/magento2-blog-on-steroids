@@ -1,0 +1,39 @@
+<?php
+/**
+ * SMCstylus_Blog – Admin Post Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/** @var \SMCstylus\Blog\Block\Adminhtml\Post\QuickStats $block */
+$stats = $block->getStats();
+?>
+<div class="blog-quick-stats-container">
+    <div class="blog-stat-logo">
+        <img src="<?= $block->escapeUrl($block->getViewFileUrl('SMCstylus_Blog::media/images/smcstylus-blog-on-steroids-logo.svg')) ?>"
+             alt="<?= $block->escapeHtmlAttr(__('SMCstylus Blog on Steroids')) ?>"/>
+    </div>
+        <div class="blog-stat-card total">
+        <span class="stat-label"><?= $block->escapeHtml(__('Total Posts')) ?></span>
+        <span class="stat-value"><?= $block->escapeHtml($stats['total']['count']) ?></span>
+        <span class="stat-store-count"><?= $block->escapeHtml($block->formatStoreCounts($stats['total']['stores'])) ?></span>
+        </div>
+        <div class="blog-stat-card published">
+        <span class="stat-label"><?= $block->escapeHtml(__('Published')) ?></span>
+        <span class="stat-value"><?= $block->escapeHtml($stats['published']['count']) ?></span>
+        <span class="stat-store-count"><?= $block->escapeHtml($block->formatStoreCounts($stats['published']['stores'])) ?></span>
+        </div>
+        <div class="blog-stat-card draft">
+        <span class="stat-label"><?= $block->escapeHtml(__('Drafts')) ?></span>
+        <span class="stat-value"><?= $block->escapeHtml($stats['draft']['count']) ?></span>
+        <span class="stat-store-count"><?= $block->escapeHtml($block->formatStoreCounts($stats['draft']['stores'])) ?></span>
+        </div>
+        <div class="blog-stat-card trashed">
+        <span class="stat-label"><?= $block->escapeHtml(__('Trashed')) ?></span>
+        <span class="stat-value"><?= $block->escapeHtml($stats['trashed']['count']) ?></span>
+        <span class="stat-store-count"><?= $block->escapeHtml($block->formatStoreCounts($stats['trashed']['stores'])) ?></span>
+        </div>
+</div>

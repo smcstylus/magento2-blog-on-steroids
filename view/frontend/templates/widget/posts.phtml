@@ -1,0 +1,57 @@
+<?php
+/**
+ * SMCstylus_Blog – Template: the "Blog posts" CMS widget.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/**
+ * @var \SMCstylus\Blog\Block\Widget\Posts $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<div class="post-list-container smcstylus_css" id="smcstylus_blog-list-container">
+    <div class="widget-title">
+        <a href="<?= $escaper->escapeUrl($block->getBlogUrl('')) ?>"><?= $escaper->escapeHtml($block->getTitle()) ?></a>
+    </div>
+    <div class="row">
+        <?php foreach ($block->getCollection() as $post) : ?>
+            <?php $url = $escaper->escapeUrl($post->getUrl()); ?>
+            <div class="post-list-item" style="margin-left: 5px">
+                <div class="post-item-wraper">
+                    <div class="post-image">
+                        <a href="<?= /* @noEscape */ $url ?>">
+                            <img class="img-responsive" style="height: 220px" loading="lazy"
+                                 src="<?= $escaper->escapeUrl($block->resizeImage($post->getImage(), '400x')) ?>"
+                                 alt="<?= $escaper->escapeHtmlAttr($post->getName()) ?>"/>
+                        </a>
+                    </div>
+                    <div class="post-info-wraper">
+                        <h2 class="smcstylus-post-title" style="font-size: 22px">
+                            <a class="post-link-title" href="<?= /* @noEscape */ $url ?>"
+                               title="<?= $escaper->escapeHtmlAttr($post->getName()) ?>">
+                                <?= $escaper->escapeHtml($post->getName()) ?>
+                            </a>
+                        </h2>
+                        <div class="smcstylus-post-info"><?= /* @noEscape */ $block->getPostInfo($post) ?></div>
+                        <div class="post-short-description">
+                            <p><?= /* @noEscape */ $post->getShortDescription() ?></p>
+                        </div>
+                        <div class="smcstylus-clearfix"></div>
+                        <div class="smcstylus-post-meta-info smcstylus-alignright">
+                            <div class="actions">
+                                <a class="smcstylus-read-more" href="<?= /* @noEscape */ $url ?>"
+                                   title="<?= $escaper->escapeHtmlAttr(__('Read More')) ?>">
+                                    <?= $escaper->escapeHtml(__('Read more')) ?>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>

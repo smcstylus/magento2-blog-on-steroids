@@ -1,0 +1,68 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Tag Widget Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Tag\Widget;
+use Magento\Framework\Escaper;
+
+/** @var Widget $block */
+/** @var Escaper $escaper */
+
+$tags         = $block->getSortedFilteredTagList();
+$displayStyle = $block->getTagDisplayStyle();
+$counts       = $tags ? $block->getTagPostCounts($tags) : [];
+$visibleTags  = $tags ? array_filter(iterator_to_array($tags), static fn ($tag) => ($counts[$tag->getId()] ?? 0) > 0) : [];
+$useScrollableCard = $block->usesSidebarScrollableCard('tag_sidebar');
+$visibleRows = $block->getSidebarScrollableCardRows('tag_sidebar');
+?>
+<?php if ($visibleTags) : ?>
+    <div class="smcstylus-sidebar smcstylus_css">
+        <div class="row">
+            <div class="block-title col-xs-12 sidebar-tags">
+                <p class="block-smcstylus-sidebar-heading" role="heading" aria-level="2"><?= $escaper->escapeHtml($block->helperData->getBlogConfig('sidebar/tag_sidebar/title') ?: __('Tags')) ?></p>
+            </div>
+            <div class="col-xs-12">
+                <?php if ($useScrollableCard) : ?>
+                <div class="smcblog-tag-scroll" style="--smcblog-visible-rows: <?= (int)$visibleRows ?>">
+                <?php endif; ?>
+                    <?php if ($displayStyle === 'cloud') : ?>
+                    <?php
+                    $visibleCounts = array_values(array_intersect_key($counts, array_flip(array_map(static fn ($tag) => $tag->getId(), $visibleTags))));
+                    $minCount = min($visibleCounts);
+                    $maxCount = max($visibleCounts);
+                    ?>
+                    <div class="smc-blog-tag-cloud" style="line-height:2; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline;">
+                        <?php foreach ($visibleTags as $tag) : ?>
+                            <?php
+                            $count    = $counts[$tag->getId()] ?? 0;
+                            $fontSize = $block->getCloudFontSize($count, $minCount, $maxCount);
+                            ?>
+                            <a class="smc-tag-cloud-item"
+                               href="<?= $escaper->escapeUrl($block->getTagUrl($tag)) ?>"
+                               style="font-size:<?= (int)$fontSize ?>px; text-decoration:none;"
+                               title="<?= $escaper->escapeHtmlAttr($tag->getName()) ?> (<?= (int)$count ?> <?= $escaper->escapeHtml(__('posts')) ?>)">
+                                <?= $escaper->escapeHtml($tag->getName()) ?>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php else : ?>
+                    <?php foreach ($visibleTags as $tag) : ?>
+                        <a class="label label-default tags-list"
+                           href="<?= $escaper->escapeUrl($block->getTagUrl($tag)) ?>">
+                            <?= $escaper->escapeHtml($tag->getName()) ?>
+                        </a>
+                    <?php endforeach; ?>
+                    <?php endif; ?>
+                <?php if ($useScrollableCard) : ?>
+                </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>

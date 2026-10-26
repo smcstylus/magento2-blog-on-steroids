@@ -1,0 +1,39 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Sidebar Compare Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Sidebar\Compare;
+use Magento\Framework\Escaper;
+
+/** @var Compare $block */
+/** @var Escaper $escaper */
+?>
+<?php if ($block->isEnabled()) : ?>
+<?php // The shopper's own comparison list, from Magento's customer data, so it
+      // is right on cached pages too. This showed the empty message always. ?>
+<div class="smcstylus-sidebar-compare" data-bind="scope: 'smcstylusBlogCompare'">
+    <h4><?= $escaper->escapeHtml($block->getTitle()) ?></h4>
+    <!-- ko if: compareProducts().count -->
+    <ol class="smcstylus-sidebar-compare-items">
+        <!-- ko foreach: compareProducts().items -->
+        <li><a data-bind="attr: {href: product_url}, html: name"></a></li>
+        <!-- /ko -->
+    </ol>
+    <a data-bind="attr: {href: compareProducts().listUrl}" class="btn-compare">
+        <?= $escaper->escapeHtml($block->getButtonText()) ?>
+    </a>
+    <!-- /ko -->
+    <!-- ko ifnot: compareProducts().count -->
+    <p><?= $escaper->escapeHtml($block->getEmptyText()) ?></p>
+    <!-- /ko -->
+</div>
+<script type="text/x-magento-init">
+    {"*": {"Magento_Ui/js/core/app": {"components": {"smcstylusBlogCompare": {"component": "Magento_Catalog/js/view/compare-products"}}}}}
+</script>
+<?php endif; ?>

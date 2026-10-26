@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog – Admin Menu Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_Blog::blog" title="Blog On Steroids" module="SMCstylus_Blog" sortOrder="110" resource="SMCstylus_Blog::blog" parent="Magento_Backend::content"/>
+        <add id="SMCstylus_Blog::post" title="Manage Posts" module="SMCstylus_Blog" sortOrder="10" action="smcstylus_blog/post" resource="SMCstylus_Blog::post" parent="SMCstylus_Blog::blog"/>
+        <add id="SMCstylus_Blog::bin" title="Bin" module="SMCstylus_Blog" sortOrder="15" action="smcstylus_blog/post/bin" resource="SMCstylus_Blog::post" parent="SMCstylus_Blog::blog"/>
+        <add id="SMCstylus_Blog::tag" title="Manage Tags" module="SMCstylus_Blog" sortOrder="20" action="smcstylus_blog/tag" resource="SMCstylus_Blog::tag" parent="SMCstylus_Blog::blog"/>
+        <add id="SMCstylus_Blog::topic" title="Manage Topics" module="SMCstylus_Blog" sortOrder="30" action="smcstylus_blog/topic" resource="SMCstylus_Blog::topic" parent="SMCstylus_Blog::blog"/>
+        <add id="SMCstylus_Blog::category" title="Manage Categories" module="SMCstylus_Blog" sortOrder="40" action="smcstylus_blog/category" resource="SMCstylus_Blog::category" parent="SMCstylus_Blog::blog"/>
+        <add id="SMCstylus_Blog::author" title="Manage Authors" module="SMCstylus_Blog" sortOrder="50" action="smcstylus_blog/author" resource="SMCstylus_Blog::author" parent="SMCstylus_Blog::blog"/>
+        <add id="SMCstylus_Blog::comment" title="Manage Comments" module="SMCstylus_Blog" sortOrder="60" action="smcstylus_blog/comment" resource="SMCstylus_Blog::comment" parent="SMCstylus_Blog::blog"/>
+        <add id="SMCstylus_Blog::apikey" title="REST API Keys" module="SMCstylus_Blog" sortOrder="90" action="smcstylus_blog/apikey/index" resource="SMCstylus_Blog::apikey" parent="SMCstylus_Blog::blog"/>
+        <add id="SMCstylus_Blog::configuration" title="Configuration" module="SMCstylus_Blog" sortOrder="1000" action="adminhtml/system_config/edit/section/smcblog" resource="SMCstylus_Blog::configuration" parent="SMCstylus_Blog::blog"/>
+        <add id="SMCstylus_Blog::help" title="Help" module="SMCstylus_Blog" sortOrder="1050" action="smcstylus_blog/help/index" resource="SMCstylus_Blog::help" parent="SMCstylus_Blog::blog"/>
+        <add id="SMCstylus_Blog::about" title="About" module="SMCstylus_Blog" sortOrder="1100" action="smcstylus_blog/about/index" resource="SMCstylus_Blog::about" parent="SMCstylus_Blog::blog"/>
+        <add id="SMCstylus_Blog::import" title="Import" module="SMCstylus_Blog" sortOrder="66" action="smcstylus_blog/import/edit" resource="SMCstylus_Blog::import" parent="SMCstylus_Blog::blog" dependsOnConfig="smcblog/menu_visibility/show_import"/>
+
+    </menu>
+</config>

@@ -1,0 +1,42 @@
+<!--
+/**
+ * SMCstylus_Blog – Listing table with a filter row.
+ *
+ * Magento's listing table copied verbatim, with one row added inside
+ * the header: the filter inputs, each under its own column title.
+ * Enter runs the search.
+ *
+ * "outereach" repeats the cell itself, unlike "each", which would
+ * repeat only what is inside a single cell.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<div class="admin__data-grid-wrap" data-role="grid-wrapper">
+    <table class="data-grid" data-role="grid">
+       <thead>
+            <tr each="data: getVisible(), as: '$col'" render="getHeader()"></tr>
+            <tr class="smc-filter-row" if="hasQuickFilters()" keyboard="{ 13: applyFilters }">
+                <th class="data-grid-th smc-filter-cell" outereach="data: getQuickFilters(), as: '$filter'">
+                    <!-- ko if: $filter -->
+                    <!-- ko with: $filter -->
+                    <div class="smc-filter-cell__control" render="elementTmpl"></div>
+                    <!-- /ko -->
+                    <!-- /ko -->
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="data-row" repeat="foreach: rows, item: '$row'" css="'_odd-row': $index % 2">
+                <td outerfasteach="data: getVisible(), as: '$col'"
+                    css="getFieldClass($row())" click="getFieldHandler($row())" template="getBody()"></td>
+            </tr>
+            <tr ifnot="hasData()" class="data-grid-tr-no-data">
+                <td attr="colspan: countVisible()" translate="'We couldn\'t find any records.'"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

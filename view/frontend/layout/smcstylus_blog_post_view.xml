@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog – Frontend Layout.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="smcstylus_blog_design"/>
+    <body>
+        <referenceBlock name="head.additional">
+            <block class="SMCstylus\Blog\Block\Post\View" name="smcstylus_blog.post.head" template="SMCstylus_Blog::post/head.phtml"/>
+        </referenceBlock>
+        <referenceContainer name="content">
+            <block class="SMCstylus\Blog\Block\Post\View" name="smcstylus_blog.post.view" template="SMCstylus_Blog::post/view.phtml">
+                <arguments>
+                    <!-- The page is full-page cached, so views are counted by an AJAX beacon. -->
+                    <argument name="track_views" xsi:type="boolean">true</argument>
+                    <argument name="owl_carousel" xsi:type="object">SMCstylus\Blog\ViewModel\OwlCarousel</argument>
+                </arguments>
+                <block class="SMCstylus\Blog\Block\Post\View" name="smcstylus_blog_post_info" template="SMCstylus_Blog::post/info/info.phtml">
+                    <block class="SMCstylus\Blog\Block\Post\View" name="smcstylus_blog_post_info_date" template="SMCstylus_Blog::post/info/date.phtml"/>
+                    <block class="SMCstylus\Blog\Block\Post\View" name="smcstylus_blog_post_info_traffic" template="SMCstylus_Blog::post/info/traffic.phtml"/>
+                    <block class="SMCstylus\Blog\Block\Post\View" name="smcstylus_blog_post_info_category" template="SMCstylus_Blog::post/info/category.phtml"/>
+                    <block class="SMCstylus\Blog\Block\Post\View" name="smcstylus_blog_post_info_tag" template="SMCstylus_Blog::post/info/tag.phtml"/>
+                    <block class="SMCstylus\Blog\Block\Post\View" name="smcstylus_blog_post_info_author" template="SMCstylus_Blog::post/info/author.phtml"/>
+                </block>
+                <block class="SMCstylus\Blog\Block\Post\RelatedProduct" name="related.category.products" as="related_products" template="SMCstylus_Blog::product/list.phtml">
+                    <arguments>
+                        <argument name="owl_carousel" xsi:type="object">SMCstylus\Blog\ViewModel\OwlCarousel</argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

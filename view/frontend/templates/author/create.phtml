@@ -1,0 +1,23 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Author Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+?>
+<?php if ($block->isBlogEnabled()) : ?>
+    <div class="field choice smcstylus_blog-sign-up-author">
+        <input type="checkbox" name="is_smcstylus_author" title="<?= $block->escapeHtmlAttr(__('Sign Up to be an Author')) ?>"
+               value="1" id="is_smcstylus_author" class="checkbox">
+        <label for="is_smcstylus_author" class="label">
+            <span><?= $escaper->escapeHtml(__('Sign Up to be an Author')) ?></span>
+        </label>
+    </div>
+<?php endif; ?>

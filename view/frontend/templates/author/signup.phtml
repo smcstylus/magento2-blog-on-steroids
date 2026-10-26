@@ -1,0 +1,150 @@
+<?php
+/**
+ * SMCstylus_Blog – Template: asking to become an author, or an author's profile.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/**
+ * Empty for a customer asking to become an author; filled, with its review
+ * status, for an author editing their profile.
+ *
+ * The description went into its textarea unescaped, so a `</textarea>` in it
+ * ended the field and the rest became markup; the address preview took the
+ * typed URL key as HTML, and was built on a route written in as "blog".
+ *
+ * @var \SMCstylus\Blog\Block\Author\SignupForm $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$author = $block->getAuthor();
+$isNew = $author['name'] === '';
+$authorUrl = $block->getBaseUrl() . $block->helperData->getRoute() . '/author/';
+$suffix = (string)$block->getUrlSuffix();
+$image = $author['image'] ? $block->getImageUrl($author['image'], 'auth') : '';
+?>
+<form enctype="multipart/form-data" data-mage-init='{"validation": {}}' method="post" class="form"
+      action="<?= $escaper->escapeUrl($block->getUrl('smcstylus_blog/author/register')) ?>" name="smcstylus_blog_author_form">
+    <fieldset class="fieldset">
+        <legend class="legend"><span><?= $escaper->escapeHtml($isNew ? __('Become an Author') : __('Author Information')) ?></span></legend>
+        <br>
+        <div class="field required smcstylus-field">
+            <label for="name" class="label"><span><?= $escaper->escapeHtml(__('Display Name')) ?></span></label>
+            <div class="control">
+                <input type="text" name="name" id="name" class="input-text" value="<?= $escaper->escapeHtmlAttr($author['name']) ?>"
+                       title="<?= $escaper->escapeHtmlAttr(__('Display Name')) ?>" data-validate="{required:true, 'validate-no-empty':true}">
+            </div>
+        </div>
+        <?php if (isset($author['status'])) : ?>
+            <div class="field smcstylus-field">
+                <span class="label"><span><?= $escaper->escapeHtml(__('Status')) ?></span></span>
+                <div class="control"><span><?= $escaper->escapeHtml($author['status']) ?></span></div>
+            </div>
+        <?php endif; ?>
+        <div class="field smcstylus-field">
+            <label for="short_description" class="label"><span><?= $escaper->escapeHtml(__('Short Description')) ?></span></label>
+            <div class="control">
+                <textarea name="short_description" id="short_description" rows="5" cols="19"><?= $escaper->escapeHtml($author['short_description'] ? $block->getPageFilter($author['short_description']) : '') ?></textarea>
+            </div>
+        </div>
+        <div class="field smcstylus-field">
+            <label for="image" class="label"><span><?= $escaper->escapeHtml(__('Avatar')) ?></span></label>
+            <div class="control">
+                <?php if ($image) : ?>
+                    <a class="smcstylus-image-link" href="<?= $escaper->escapeUrl($image) ?>">
+                        <img src="<?= $escaper->escapeUrl($image) ?>" id="post_image_image" height="22" width="22" class="small-image-preview v-middle"
+                             title="<?= $escaper->escapeHtmlAttr($author['image']) ?>" alt="<?= $escaper->escapeHtmlAttr($author['image']) ?>">
+                    </a>
+                <?php endif; ?>
+                <input type="file" name="image" id="image" class="input-file" title="<?= $escaper->escapeHtmlAttr(__('Avatar')) ?>"
+                       style="width: 90%;position: relative;top: -5px">
+                <?php if ($image) : ?>
+                    <span class="delete-image">
+                        <input style="width: 8%" type="checkbox" name="image[delete]" value="1" class="checkbox" id="post_image_delete">
+                        <label for="post_image_delete"> <?= $escaper->escapeHtml(__('Delete Image')) ?></label>
+                    </span>
+                <?php endif; ?>
+            </div>
+        </div>
+        <div class="field smcstylus-field">
+            <label for="url_key" class="label"><span><?= $escaper->escapeHtml(__('URL Key')) ?></span></label>
+            <div class="control">
+                <input type="text" name="url_key" id="url_key" class="input-text" value="<?= $escaper->escapeHtmlAttr($author['url_key']) ?>"
+                       title="<?= $escaper->escapeHtmlAttr(__('URL Key')) ?>">
+            </div>
+        </div>
+        <div class="field smcstylus-field">
+            <span class="label"><span><?= $escaper->escapeHtml(__('Full URL')) ?></span></span>
+            <div class="control">
+                <span class="smcstylus_full_url"><?= $escaper->escapeHtml($author['url_key'] ? $authorUrl . $author['url_key'] . $suffix : '') ?></span>
+            </div>
+        </div>
+        <?php foreach (['facebook_link' => __('Facebook Link'), 'twitter_link' => __('Twitter Link')] as $field => $label) : ?>
+            <div class="field smcstylus-field">
+                <label for="<?= /* @noEscape */ $field ?>" class="label"><span><?= $escaper->escapeHtml($label) ?></span></label>
+                <div class="control">
+                    <input type="url" name="<?= /* @noEscape */ $field ?>" id="<?= /* @noEscape */ $field ?>" class="input-text"
+                           value="<?= $escaper->escapeHtmlAttr($author[$field]) ?>" title="<?= $escaper->escapeHtmlAttr($label) ?>">
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </fieldset>
+    <div class="actions-toolbar">
+        <div class="primary">
+            <button type="submit" class="action submit primary" title="<?= $escaper->escapeHtmlAttr($isNew ? __('Submit') : __('Save')) ?>">
+                <span><?= $escaper->escapeHtml($isNew ? __('Submit') : __('Save')) ?></span>
+            </button>
+        </div>
+    </div>
+</form>
+<style>
+    .smcstylus-field {
+        display: flex;
+    }
+
+    .smcstylus-field .control{
+        width: 70%;
+    }
+
+    .smcstylus-field .control .delete-image{
+        width: 65%;
+    }
+
+    .smcstylus-field .label {
+        width: 30%;
+    }
+
+    .sidebar.sidebar-main:before {
+        content: unset !important;
+    }
+    @media (max-width: 768px) {
+        fieldset.fieldset {
+            display: contents;
+        }
+        fieldset.fieldset .control .smcstylus_full_url {
+            word-break: break-all;
+        }
+        .actions-toolbar {
+            margin-top: 20px;
+        }
+    }
+</style>
+<script>
+    require(['jquery', 'SMCstylus_Blog/js/get-editor'], function ($, editor) {
+        var settings = <?= /* @noEscape */ json_encode([
+            'authorUrl' => $authorUrl,
+            'suffix' => $suffix,
+            'editorVersion' => (string)$block->getVersion(),
+            'magentoVersion' => (string)$block->getMagentoVersion(),
+        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+
+        $('#url_key').on('keyup', function () {
+            var key = $(this).val();
+
+            $('.smcstylus_full_url').text(key === '' ? '' : settings.authorUrl + key + settings.suffix);
+        });
+        editor.config('short_description', settings.editorVersion, settings.magentoVersion, '99%');
+    });
+</script>

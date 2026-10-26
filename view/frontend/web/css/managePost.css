@@ -1,0 +1,192 @@
+/**
+ * SMCstylus_Blog – an author's posts page and the post form it opens.
+ *
+ * Everything here is scoped to that page's list and form. The rules for
+ * Magento's own picker element are in ui-select.css; what follows adapts it
+ * to the storefront's icon font and lays the form out in its modal.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/* The list of the author's posts */
+
+.sidebar.sidebar-main:before {
+    content: unset !important;
+}
+
+.smcstylus_blog-new-post {
+    height: 60px;
+}
+
+.smcstylus_blog-new-post button {
+    float: right;
+    margin: 10px;
+    padding: 10px 30px;
+}
+
+.post-list-content .post-item-wraper {
+    position: relative;
+}
+
+.post-list-content .post-info-action {
+    display: flex;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.post-list-content .post-info-action div {
+    width: 25px;
+    margin: 0 10px;
+    cursor: pointer;
+}
+
+.smcstylus-post-status {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    z-index: 5;
+    padding: 5px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 10px;
+}
+
+.smcstylus-post-approved {
+    background-color: #35a927;
+}
+
+.smcstylus-post-pending {
+    background-color: #d7da1e;
+}
+
+.smcstylus-post-disapproved {
+    background-color: #e67878;
+}
+
+/* The post form, in its modal */
+
+#smcstylus_blog-new-post-popup .smcstylus-field {
+    display: flex;
+    padding: 0 10%;
+}
+
+#smcstylus_blog-new-post-popup .smcstylus-field .label {
+    width: 30%;
+}
+
+#smcstylus_blog-new-post-popup .smcstylus-field > div {
+    width: 100%;
+}
+
+/* On a phone the labels go above their fields */
+@media (max-width: 768px) {
+    #smcstylus_blog-new-post-popup .smcstylus-field {
+        flex-wrap: wrap;
+        width: 100%;
+        padding: 0;
+    }
+
+    #smcstylus_blog-new-post-popup .smcstylus-field .label {
+        width: 100%;
+    }
+
+    #smcstylus_blog-new-post-popup fieldset.fieldset {
+        display: contents;
+    }
+
+    #smcstylus_blog-new-post-popup .actions-toolbar {
+        margin-top: 15px;
+    }
+
+    .modal-popup .modal-content:has(#smcstylus_blog-new-post-popup) {
+        overflow-x: hidden;
+    }
+}
+
+#smcstylus_blog-new-post-popup .smcstylus-custom .smcstylus-field {
+    margin: 0 0 20px;
+}
+
+#smcstylus_blog-new-post-popup .smcstylus-custom .label {
+    font-weight: 600;
+}
+
+#smcstylus_blog_post_form input#image {
+    position: relative;
+    bottom: 5px;
+}
+
+/* Magento's picker, with the storefront's icon font in place of the admin's */
+
+#smcstylus_blog-new-post-popup .admin__form-field-label {
+    display: block;
+    margin: 0 0 .3rem;
+    font-weight: bold;
+    text-align: left;
+}
+
+#smcstylus_blog-new-post-popup input[type="checkbox"] {
+    position: relative;
+    top: 2px;
+    margin: 2px 5px 0 0;
+}
+
+#smcstylus_blog-new-post-popup .admin__action-multiselect-dropdown:before {
+    content: '\e622';
+    background: #fff;
+    color: #a79d95;
+    font-family: 'luma-icons';
+    font-size: 2.2rem;
+}
+
+#smcstylus_blog-new-post-popup .admin__action-multiselect-tree .action-menu-item._expended .admin__action-multiselect-dropdown:before {
+    content: '\e621';
+    line-height: 28px;
+    font-family: 'luma-icons';
+}
+
+#smcstylus_blog-new-post-popup .admin__action-multiselect-tree .admin__action-multiselect-label:before {
+    position: absolute;
+    top: 1.4rem;
+    left: 1rem;
+}
+
+#smcstylus_blog-new-post-popup .admin__action-multiselect-menu-inner-item._root .action-menu-item .admin__action-multiselect-label:before {
+    margin-right: 1rem;
+}
+
+#smcstylus_blog-new-post-popup .admin__control-checkbox:checked + label:before {
+    content: '\e610';
+    color: #000;
+    font-family: 'luma-icons';
+    font-size: 1.1rem;
+    line-height: 125%;
+}
+
+#smcstylus_blog-new-post-popup .action-close:before {
+    content: '\e616';
+    font-family: 'luma-icons';
+    transition: color .1s linear;
+}
+
+#smcstylus_blog-new-post-popup .admin__action-multiselect-crumb .action-close:before {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+    font-size: 10px;
+}
+
+#smcstylus_blog-new-post-popup .admin__action-multiselect-wrap.action-select-wrap .action-menu,
+#smcstylus_blog-new-post-popup .admin__action-multiselect-wrap.action-select-wrap .action-menu .action-submenu {
+    width: 100%;
+    max-height: none;
+    overflow-y: inherit;
+}
+
+#smcstylus_blog-new-post-popup .admin__action-multiselect-search-wrap input[type="text"] {
+    width: 100%;
+}

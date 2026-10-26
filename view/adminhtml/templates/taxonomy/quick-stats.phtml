@@ -1,0 +1,33 @@
+<?php
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/** @var \SMCstylus\Blog\Block\Adminhtml\Taxonomy\QuickStats $block */
+$stats = $block->getStats();
+?>
+<div class="blog-quick-stats-container">
+    <div class="blog-stat-logo">
+        <img src="<?= $block->escapeUrl($block->getViewFileUrl('SMCstylus_Blog::media/images/smcstylus-blog-on-steroids-logo.svg')) ?>"
+             alt="<?= $block->escapeHtmlAttr(__('SMCstylus Blog on Steroids')) ?>"/>
+    </div>
+        <div class="blog-stat-card total">
+            <span class="stat-label"><?= $block->escapeHtml(__('Total')) ?></span>
+            <span class="stat-value"><?= $block->escapeHtml($stats['total']['count']) ?></span>
+            <?php if ($block->hasStoreScope()): ?>
+                <span class="stat-store-count"><?= $block->escapeHtml($block->formatStoreCounts($stats['total']['stores'])) ?></span>
+            <?php endif; ?>
+        </div>
+        <div class="blog-stat-card published">
+            <span class="stat-label"><?= $block->escapeHtml($block->getSecondLabel()) ?></span>
+            <span class="stat-value"><?= $block->escapeHtml($stats['enabled']['count']) ?></span>
+            <?php if ($block->hasStoreScope()): ?>
+                <span class="stat-store-count"><?= $block->escapeHtml($block->formatStoreCounts($stats['enabled']['stores'])) ?></span>
+            <?php endif; ?>
+        </div>
+</div>

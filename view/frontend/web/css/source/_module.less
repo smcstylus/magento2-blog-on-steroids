@@ -1,0 +1,871 @@
+/**
+ * SMCstylus_Blog – the blog's storefront styles.
+ *
+ * Compiled into the theme's styles by Magento's LESS for Luma-based themes
+ * (Porto among them). Grouped by the part of the page they dress: the post
+ * lists, a post, the sidebar and its search, comments, authors.
+ *
+ * Rules for names no template has were left out: the hyphenated
+ * `.smcstylus-blog-view` and `.smcstylus-blog-rss`, comment rows and tab
+ * panes of an older markup, a post-view wrapper and a list title.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+@smcblog-muted: #999;
+@smcblog-soft-text: #6f6f6f;
+@smcblog-line: #eee;
+@smcblog-line-dark: #ddd;
+@smcblog-panel: #f6f6f6;
+@smcblog-tag-border: #bbb;
+@smcblog-x-blue: #1d9bf0;
+@smcblog-facebook-blue: #1877f2;
+@smcblog-divider: #dfdfdf;
+
+.smcstylus-clear {
+    clear: both;
+}
+
+.widget-title {
+    margin-bottom: 20px;
+}
+
+.page-layout-1column .column.main {
+    width: 100% !important;
+}
+
+//
+//  Post lists
+//  _____________________________________________
+
+.post-list-item {
+    margin-bottom: 20px;
+}
+
+.post-item-wraper {
+    padding: 10px !important;
+    border: 1px solid @smcblog-line;
+
+    &:hover {
+        border: 1px solid @smcblog-line;
+        box-shadow: 3px 3px 4px 0 rgba(0, 0, 0, .3);
+    }
+}
+
+.post-image {
+    position: relative;
+    min-height: 250px;
+
+    img.img-responsive {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        max-width: 100%;
+        max-height: 100%;
+        margin: auto;
+        border: none;
+    }
+}
+
+.post-info-wraper {
+    display: table-cell;
+    padding: 20px 15px 10px 15px;
+    vertical-align: top;
+
+    h2.smcstylus-post-title {
+        margin-top: 0;
+    }
+}
+
+@media only screen and (min-width: 600px) {
+    .post-item-list {
+        .post-image {
+            display: table-cell;
+            min-width: 250px;
+        }
+
+        .post-info-wraper {
+            display: table-cell;
+            vertical-align: top;
+        }
+    }
+}
+
+.smcstylus-post-info {
+    margin: 0;
+    color: @smcblog-muted;
+    font-size: 10px;
+    line-height: 18px;
+
+    span {
+        color: @smcblog-soft-text;
+    }
+}
+
+.post-short-description {
+    max-width: 100%;
+
+    p {
+        max-width: 100%;
+    }
+}
+
+.pager {
+    text-align: center;
+
+    span.toolbar-number {
+        display: none;
+    }
+}
+
+.post-list-content {
+    .limiter {
+        display: block !important;
+    }
+}
+
+@media all and (min-width: 640px) {
+    .post-list-content .products-grid .product-item {
+        width: 48%;
+    }
+}
+
+@media all and (max-width: 640px) {
+    .post-list-content .products-grid .product-item {
+        width: 98%;
+    }
+}
+
+//
+//  A post
+//  _____________________________________________
+
+.post-post_content {
+    margin: 10px 0 10px 0;
+}
+
+#sharing {
+    margin-top: 40px;
+    padding: 20px 30px;
+    background: @smcblog-panel;
+}
+
+.share-col-right {
+    display: inline-block;
+}
+
+@media (min-width: 768px) {
+    .post-sharing-button {
+        text-align: center;
+    }
+
+    #sharing .share-col-left {
+        float: left;
+        width: 20%;
+    }
+}
+
+.smcblog-share-icon {
+    margin-left: 1rem;
+    color: @smcblog-x-blue;
+    font-size: 28px;
+    cursor: pointer;
+    vertical-align: middle;
+
+    &.ri-facebook-fill {
+        color: @smcblog-facebook-blue;
+    }
+
+    &.ri-whatsapp-fill {
+        color: #25d366;
+    }
+
+    &.ri-pinterest-fill {
+        color: #e60023;
+    }
+
+    &.ri-linkedin-fill {
+        color: #0a66c2;
+    }
+
+    &.ri-telegram-fill {
+        color: #26a5e4;
+    }
+
+    &.ri-mail-fill {
+        color: @smcblog-soft-text;
+    }
+}
+
+// The phone's share menu: a labelled button ahead of the network icons.
+.smcblog-share-native {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .4rem 1rem;
+    border: 1px solid @smcblog-line-dark;
+    border-radius: 2rem;
+    background: #fff;
+    color: #333;
+    font-size: 15px;
+    line-height: 1.4;
+    vertical-align: middle;
+    cursor: pointer;
+
+    i {
+        font-size: 20px;
+    }
+
+    &:hover,
+    &:focus {
+        border-color: #999;
+    }
+}
+
+// The buttons sit in one wrapping row beside the label: the column had no
+// width of its own, so the last icon dropped to a line of its own.
+#sharing {
+    .share-col-right {
+        display: block;
+        overflow: hidden;
+        // Some themes set this column to 50%.
+        width: auto;
+    }
+
+    .post-sharing-button {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .6rem 1rem;
+    }
+
+    .smcblog-share-icon {
+        margin-left: 0;
+    }
+
+    // The theme paints a focused or pressed button black.
+    .smcblog-share-native:hover,
+    .smcblog-share-native:focus,
+    .smcblog-share-native:active {
+        border-color: #999;
+        background: #fff;
+        box-shadow: none;
+        color: #333;
+    }
+}
+
+@media (min-width: 768px) {
+    #sharing .post-sharing-button {
+        justify-content: center;
+    }
+}
+
+.smcblog-share-copied {
+    margin-left: .6rem;
+    color: @smcblog-soft-text;
+    font-size: 13px;
+}
+
+#post-reviews {
+    margin-top: 50px;
+}
+
+.block-blog-related {
+    margin-top: 35px;
+
+    .related-content-container {
+        padding: 0 10px;
+
+        .author-content-image {
+            float: left;
+            width: 135px;
+        }
+
+        .author-content-information {
+            float: left;
+            width: calc(~"100% - 155px");
+            padding-left: 20px;
+
+            .author-name {
+                font-size: 20px;
+            }
+        }
+    }
+}
+
+a.smcstylus-relate-link {
+    background: #f55567;
+    color: #0a0a0a;
+
+    img.img-responsive {
+        display: block;
+        height: 200px;
+        margin: 0 auto;
+    }
+}
+
+//
+//  Sidebar
+//  _____________________________________________
+
+.smcstylus-sidebar {
+    margin-bottom: 25px;
+
+    a {
+        text-decoration: none;
+    }
+
+    .block-content {
+        padding-left: 10px;
+    }
+
+    .data.item.title {
+        cursor: pointer;
+    }
+
+    .product.data.items > .item.content {
+        padding: 20px 0 20px 10px !important;
+    }
+}
+
+// The popular / latest tabs side by side from tablet width up.
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__m) {
+    .smcstylus-sidebar {
+        .data.item.title {
+            width: 50% !important;
+            margin: 0 !important;
+
+            .data.switch {
+                padding-right: 10px !important;
+                padding-left: 10px !important;
+
+                div {
+                    width: fit-content;
+                    margin: auto;
+                }
+            }
+        }
+
+        #tab-label-popular .data.switch {
+            border-right: 0 !important;
+        }
+    }
+}
+
+.block-title p {
+    font-size: 18px;
+    font-weight: 300;
+}
+
+.list-post-tabs {
+    padding: 5px 10px 5px 0;
+
+    &:hover {
+        background-color: @smcblog-line;
+    }
+
+    .post-right {
+        float: left;
+        box-sizing: border-box;
+        width: 75%;
+        padding-left: 10px;
+
+        span {
+            display: block;
+            overflow: hidden;
+            font-size: 14px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+
+            &.create-at {
+                font-size: 12px;
+            }
+        }
+    }
+}
+
+.menu-archives {
+    padding-left: 8px;
+    list-style: none;
+
+    a.list-archives {
+        color: inherit;
+    }
+}
+
+ul.menu-categories {
+    li.category-item {
+        list-style: none;
+    }
+
+    .category-level3,
+    .category-level4 {
+        display: none;
+    }
+
+    .category-level3 {
+        padding-left: 15px;
+    }
+
+    .category-level4 {
+        padding-left: 30px;
+    }
+
+    a.list-categories {
+        margin-left: 8px;
+        color: inherit;
+    }
+
+    i {
+        cursor: pointer;
+    }
+}
+
+.sidebar-tags {
+    margin-bottom: 15px;
+}
+
+a.label.label-default.tags-list {
+    display: inline-block;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    padding: 10px;
+    border: 1px solid @smcblog-tag-border;
+    border-radius: 1px;
+    background: #fff;
+    color: inherit;
+    font-size: 100%;
+    font-weight: normal;
+}
+
+//
+//  Search box and its suggestions
+//  _____________________________________________
+
+.smcstylus_blog-search {
+    position: relative;
+
+    label[for="smcstylus_blog-search-box"] {
+        display: none;
+    }
+
+    button.action.search {
+        display: inline-block;
+        position: absolute;
+        top: 2px;
+        right: 10px;
+        z-index: 1;
+        box-sizing: content-box;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none !important;
+        box-shadow: none;
+        font-weight: 400;
+        line-height: inherit;
+        text-shadow: none;
+
+        *:before {
+            color: #8f8f8f;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        span {
+            position: absolute;
+            overflow: hidden;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            border: 0;
+            clip: rect(0, 0, 0, 0);
+        }
+    }
+}
+
+.sidebar .smcstylus_blog-search {
+    float: none !important;
+    width: 100%;
+    margin-bottom: 15px !important;
+    padding: 0 !important;
+}
+
+.autocomplete-suggestions {
+    overflow: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding: 10px 0;
+    border: 1px solid @smcblog-line-dark;
+    border-top: 0;
+    background: #fff;
+    box-shadow: 1px 4px 3px rgba(50, 50, 50, .64);
+    cursor: default;
+
+    strong {
+        color: #000;
+        font-weight: bold;
+    }
+}
+
+.autocomplete-suggestion {
+    padding: 2px 5px;
+    border-bottom: 1px solid @smcblog-line;
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    .smcstylus_blog-suggestion {
+        display: block;
+
+        &:after {
+            display: block;
+            clear: both;
+            visibility: hidden;
+            height: 0;
+            content: ".";
+            line-height: 0;
+        }
+
+        .smcstylus_blog-suggestion-left,
+        .smcstylus_blog-suggestion-right {
+            float: left;
+            padding: 5px 10px;
+        }
+
+        .smcstylus_blog-suggestion-left {
+            max-width: 25%;
+        }
+
+        .smcstylus_blog-suggestion-right.image-visible {
+            max-width: calc(~"75% - 40px");
+        }
+    }
+}
+
+.autocomplete-no-suggestion {
+    padding: 2px 5px;
+}
+
+.autocomplete-selected {
+    background: #f0f0f0;
+}
+
+.autocomplete-group {
+    display: block;
+    padding: 2px 5px;
+    border-bottom: 1px solid #000;
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.smcstylus_blog-product-des {
+    color: #333;
+
+    p {
+        margin: 0;
+        font-size: 12px;
+    }
+}
+
+//
+//  Comments
+//  _____________________________________________
+
+textarea.default-cmt__content__cmt-block__cmt-box__cmt-input {
+    overflow: hidden !important;
+    min-height: 80px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    resize: none;
+}
+
+.default-cmt__content__cmt-block__guest-box {
+    margin-bottom: 20px;
+}
+
+.default-cmt__content__cmt-block__cmt-box__cmt-btn {
+    float: right;
+
+    .default-cmt_loading {
+        display: inline-block;
+        width: 20px;
+        margin-right: 5px;
+        vertical-align: middle;
+    }
+}
+
+.default-cmt__cmt-login {
+    float: right;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+div.default-cmt__content__cmt-content {
+    float: left;
+    width: 100%;
+    margin-top: 50px;
+}
+
+ul.default-cmt__content__cmt-content {
+    list-style: none !important;
+}
+
+.default-cmt__content__cmt-content ul:first-child {
+    padding-left: 5px !important;
+}
+
+li.default-cmt__content__cmt-content__cmt-row.cmt-row {
+    margin-top: 5px;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-top: 1px solid #f5f5f5;
+}
+
+li.default-cmt__content__cmt-content__cmt-row.cmt-row.reply-row {
+    margin-top: 5px;
+    padding-bottom: 0;
+}
+
+.cmt-row.reply-row {
+    margin-bottom: 0 !important;
+}
+
+.cmt-row__cmt-content,
+.cmt-row__cmt-interactions {
+    font-size: 13px;
+}
+
+.cmt-row__cmt-content p {
+    margin: 3px 0 !important;
+}
+
+.cmt-row__reply-row {
+    margin-top: 10px;
+}
+
+.interactions__btn-actions {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+a.interactions__btn-actions.action {
+    cursor: pointer;
+}
+
+.interactions__cmt-createdat {
+    display: inline-block;
+    color: @smcblog-muted;
+    font-size: 13px;
+}
+
+.reply-form__form-input {
+    position: relative;
+    margin-bottom: 0 !important;
+
+    .default-cmt_loading {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        width: 20px;
+    }
+}
+
+//
+//  Authors
+//  _____________________________________________
+
+.author-image {
+    text-align: center;
+
+    img.img-responsive {
+        margin-top: 15px;
+        margin-bottom: 20px;
+        padding-right: 7px;
+        padding-left: 7px;
+        border: none;
+    }
+}
+
+.about-admin h4.admin-title {
+    float: left;
+    width: 215px;
+}
+
+.smcblog-author-social-icon {
+    float: left;
+    width: 25px;
+    height: 25px;
+    margin-top: 15px;
+    margin-left: 15px;
+    color: @smcblog-x-blue;
+    font-size: 24px;
+
+    &.ri-facebook-fill {
+        color: @smcblog-facebook-blue;
+    }
+
+    &.is-disabled {
+        color: @smcblog-muted;
+    }
+}
+
+//
+//  Footer credit
+//  _____________________________________________
+
+.smcstylus-footer {
+    float: left;
+    clear: both;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+
+    .smcstylus-footer-credit {
+        margin: 0;
+        font-size: 12px;
+        color: #777;
+
+        a {
+            color: #555;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+//
+//  The "Yourstore" theme
+//  _____________________________________________
+
+.smcstylus_blog-etheme-yourstore {
+    .post-list-container,
+    .post-view {
+        width: 85%;
+        margin: auto;
+    }
+
+    .block-blog-related {
+        border-bottom: solid 1px @smcblog-divider;
+    }
+}
+
+@media (min-width: 768px) {
+    .smcstylus_blog-etheme-yourstore {
+        .page-layout-2columns-right .post-list-content {
+            border-right: solid 1px @smcblog-divider;
+        }
+
+        .page-layout-2columns-left .post-list-content {
+            border-left: solid 1px @smcblog-divider;
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .smcstylus_blog-etheme-yourstore .products-same-post li {
+        width: 24.5% !important;
+        height: 400px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .smcstylus_blog-etheme-yourstore .products-same-post li {
+        width: 16.67% !important;
+        height: 500px;
+    }
+}
+
+// Articles About This Product. The wrapper carries the theme's similar_products class, so the
+// heading, the separator and the carousel arrows and dots look as they do there.
+.smcstylus-product-posts {
+    // The section spans the page, as the similar products do; what is in it keeps to the
+    // width of the product content above it, edge to edge with it.
+    .smcstylus-product-posts-list,
+    .owl-carousel,
+    .smcstylus-product-posts-none,
+    .smcstylus-product-posts-footer {
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    &--untitled {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+    .smcstylus-product-posts-list {
+        list-style: none;
+        margin-top: 0;
+        margin-bottom: 0;
+        padding: 0;
+        text-align: left;
+        li {
+            margin: 0 0 10px;
+        }
+    }
+    &--thumbs .smcstylus-product-posts-list li {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        gap: 15px;
+    }
+    .smcstylus-product-posts-name {
+        font-weight: 600;
+    }
+    .smcstylus-product-posts-desc {
+        margin: 5px 0 0;
+    }
+    .smcstylus-product-posts-thumb {
+        flex: 0 0 120px;
+        img {
+            display: block;
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+    }
+    // Fewer posts than the carousel has room for sit in the middle.
+    .owl-stage {
+        margin: 0 auto;
+    }
+    .smcstylus-product-posts-slide {
+        img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+        .smcstylus-product-posts-name {
+            display: block;
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: 400;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+    .smcstylus-product-posts-footer {
+        margin-top: 15px;
+        margin-bottom: 0;
+        text-align: left;
+    }
+    // Under the theme's arrows, which hang below the carousel.
+    &--carousel .smcstylus-product-posts-footer {
+        margin-top: 90px;
+        text-align: center;
+    }
+    .smcstylus-product-posts-sep {
+        margin: 0 8px;
+    }
+}

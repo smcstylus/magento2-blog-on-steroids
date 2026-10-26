@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/smcstylus_blog/post" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getAll"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/monthly" method="GET">
+        <service class="SMCstylus\Blog\Api\BlogInformationInterface" method="getMonthlyArchive"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/monthly/:monthly/:year" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getByMonth"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/config" method="GET">
+        <service class="SMCstylus\Blog\Api\BlogInformationInterface" method="getConfig"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/view/:post_id" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="get"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/author/name/:author_name" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getByAuthorName"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/tag/name/:tag_name" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getByTagName"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/product/:post_id" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getProducts"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/related/:post_id" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getRelated"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/comment/add/:post_id" method="POST">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="addComment"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/comment" method="GET">
+        <service class="SMCstylus\Blog\Api\CommentRepositoryInterface" method="getAll"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/comment/view/:commentId" method="GET">
+        <service class="SMCstylus\Blog\Api\CommentRepositoryInterface" method="get"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/comment/list" method="GET">
+        <service class="SMCstylus\Blog\Api\CommentRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/author/id/:author_id" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getByAuthorId"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/comment/:post_id" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getComments"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/like/:post_id" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getLikeCount"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/list" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/create" method="POST">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="create"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/delete/:post_id" method="DELETE">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="delete"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/update/:post_id" method="PUT">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="update"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/tag" method="GET">
+        <service class="SMCstylus\Blog\Api\TagRepositoryInterface" method="getAll"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/tag/view/:tag_id" method="GET">
+        <service class="SMCstylus\Blog\Api\TagRepositoryInterface" method="get"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/tag/list" method="GET">
+        <service class="SMCstylus\Blog\Api\TagRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/tag/create" method="POST">
+        <service class="SMCstylus\Blog\Api\TagRepositoryInterface" method="create"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/tag/delete/:tag_id" method="DELETE">
+        <service class="SMCstylus\Blog\Api\TagRepositoryInterface" method="delete"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/tag/update/:tag_id" method="PUT">
+        <service class="SMCstylus\Blog\Api\TagRepositoryInterface" method="update"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/topic" method="GET">
+        <service class="SMCstylus\Blog\Api\TopicRepositoryInterface" method="getAll"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/topic/view/:topic_id" method="GET">
+        <service class="SMCstylus\Blog\Api\TopicRepositoryInterface" method="get"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/topic/list" method="GET">
+        <service class="SMCstylus\Blog\Api\TopicRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/topic/post/:topicId" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getByTopic"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/topic/create" method="POST">
+        <service class="SMCstylus\Blog\Api\TopicRepositoryInterface" method="create"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/topic/delete/:topic_id" method="DELETE">
+        <service class="SMCstylus\Blog\Api\TopicRepositoryInterface" method="delete"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/topic/update/:topic_id" method="PUT">
+        <service class="SMCstylus\Blog\Api\TopicRepositoryInterface" method="update"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/category" method="GET">
+        <service class="SMCstylus\Blog\Api\CategoryRepositoryInterface" method="getAll"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/category/view/:category_id" method="GET">
+        <service class="SMCstylus\Blog\Api\CategoryRepositoryInterface" method="get"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/category/post/id/:category_id" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getByCategoryId"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/post/category/:post_id" method="GET">
+        <service class="SMCstylus\Blog\Api\CategoryRepositoryInterface" method="getByPostId"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/category/post/key/:category_key" method="GET">
+        <service class="SMCstylus\Blog\Api\PostRepositoryInterface" method="getByCategoryKey"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/category/list" method="GET">
+        <service class="SMCstylus\Blog\Api\CategoryRepositoryInterface" method="getList"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/category/create" method="POST">
+        <service class="SMCstylus\Blog\Api\CategoryRepositoryInterface" method="create"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/category/delete/:category_id" method="DELETE">
+        <service class="SMCstylus\Blog\Api\CategoryRepositoryInterface" method="delete"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/category/update/:category_id" method="PUT">
+        <service class="SMCstylus\Blog\Api\CategoryRepositoryInterface" method="update"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/author" method="GET">
+        <service class="SMCstylus\Blog\Api\AuthorRepositoryInterface" method="getAll"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/author/create" method="POST">
+        <service class="SMCstylus\Blog\Api\AuthorRepositoryInterface" method="create"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/author/delete/:author_id" method="DELETE">
+        <service class="SMCstylus\Blog\Api\AuthorRepositoryInterface" method="delete"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+    <route url="/V1/smcstylus_blog/author/update/:author_id" method="PUT">
+        <service class="SMCstylus\Blog\Api\AuthorRepositoryInterface" method="update"/>
+        <resources>
+            <resource ref="SMCstylus_Blog::blog" />
+        </resources>
+    </route>
+</routes>

@@ -1,0 +1,47 @@
+<?php
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+$importUrl = $block->getUrl('smcstylus_blog/topic/importPost');
+?>
+<div class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $block->escapeHtml(__('Import Topics from CSV')) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <div class="admin__fieldset-wrapper">
+            <p><?= $block->escapeHtml(__('Upload a CSV file to import topics. Existing topics matched by name will be updated. New entries will be created. The topic_id column will be ignored.')) ?></p>
+            <p><strong><?= $block->escapeHtml(__('Expected CSV columns:')) ?></strong>
+                <code>name, description, url_key, store_ids, enabled, meta_title, meta_description, meta_keywords, import_source, translation_group_id</code>
+            </p>
+            <form action="<?= $block->escapeUrl($importUrl) ?>" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="form_key" value="<?= $block->escapeHtml($block->getFormKey()) ?>"/>
+                <div class="admin__field">
+                    <label class="admin__field-label" for="import_file">
+                        <span><?= $block->escapeHtml(__('CSV File')) ?></span>
+                    </label>
+                    <div class="admin__field-control">
+                        <input type="file" id="import_file" name="import_file" accept=".csv" class="admin__control-file" required/>
+                    </div>
+                </div>
+                <div class="admin__field">
+                    <div class="admin__field-control">
+                        <button type="submit" class="action-primary">
+                            <span><?= $block->escapeHtml(__('Import')) ?></span>
+                        </button>
+                        <a href="<?= $block->escapeUrl($block->getUrl('smcstylus_blog/topic/index')) ?>" class="action-secondary">
+                            <span><?= $block->escapeHtml(__('Back to Topics')) ?></span>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Category Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Category\Menu;
+use Magento\Framework\Escaper;
+
+/** @var Menu $block */
+/** @var Escaper $escaper */
+$categories = $block->getCollections();
+?>
+<?php
+$showDropdown = $categories->getSize() > 0 && (string)$block->getHelper()->getDisplayConfig('topmenu_style') !== '1';
+$hasDropdown = $showDropdown;
+?>
+<li class="level0 category-item level-top<?php if ($hasDropdown) : ?> parent<?php endif; ?> ui-menu-item" role="presentation">
+    <a href="<?= $escaper->escapeUrl($block->getBlogHomeUrl()) ?>"
+       class="level-top ui-corner-all"<?php if ($hasDropdown) : ?> aria-haspopup="true"<?php endif; ?> tabindex="-1" role="menuitem">
+        <?php if ($hasDropdown) : ?>
+            <span class="ui-menu-icon ui-icon ui-icon-carat-1-e"></span>
+        <?php endif; ?>
+        <span><?= $escaper->escapeHtml($block->getBlogHomePageTitle()) ?></span>
+    </a>
+    <?php if ($showDropdown) : ?>
+        <ul class="level0 submenu ui-menu ui-widget ui-widget-content ui-corner-all" role="menu" aria-expanded="false" style="display: none; top: 47px; left: -0.15625px;" aria-hidden="true">
+            <?php foreach ($categories as $category) : ?>
+                <?= /* @noEscape */ $block->getMenuHtml($category)?>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif;?>
+</li>

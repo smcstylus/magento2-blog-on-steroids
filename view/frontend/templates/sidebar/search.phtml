@@ -1,0 +1,119 @@
+<?php
+/**
+ * SMCstylus_Blog – Template: the blog search box.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/**
+ * A search box that suggests posts as you type, from a list of every post
+ * written into the page. The suggestions were built as HTML from the posts'
+ * names and summaries as they came - and the summaries had their entities
+ * decoded, so `&lt;img onerror=...&gt;` arrived as an <img>; they are escaped
+ * now. Settings left empty broke the script: `var visibleImage = ;`.
+ *
+ * @var \SMCstylus\Blog\Block\Sidebar\Search $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$label = (string)($block->getSidebarConfig('search/label') ?: __('Search'));
+$placeholder = (string)($block->getSidebarConfig('search/placeholder') ?: __('Search blogs here...'));
+$settings = [
+    'lookup' => json_decode($block->getSearchBlogData(), true) ?: [],
+    'limit' => (int)$block->getSidebarConfig('search/search_limit') ?: 10,
+    'minChars' => (int)$block->getSidebarConfig('search/min_chars') ?: 1,
+    'showImage' => (bool)$block->getSidebarConfig('search/show_image'),
+    // Shown when nothing matches; it was never passed, so visitors got the
+    // autocomplete library's own English "No results".
+    'noResult' => (string)($block->getSidebarConfig('search/no_result') ?: __('No results')),
+];
+?>
+<style>
+    .sidebar.sidebar-main:before {
+        content: unset;
+    }
+</style>
+<div class="smcstylus_blog-search">
+    <div class="field search">
+        <label class="label" for="smcstylus_blog-search-box" data-role="minisearch-label">
+            <span><?= $escaper->escapeHtml($label) ?></span>
+        </label>
+        <div class="control">
+            <input id="smcstylus_blog-search-box" type="text" name="query" class="input-text"
+                   value="<?= $escaper->escapeHtmlAttr($block->getRequest()->getParam('query')) ?>"
+                   placeholder="<?= $escaper->escapeHtmlAttr($placeholder) ?>"
+                   role="combobox" aria-haspopup="false" aria-autocomplete="both"/>
+        </div>
+    </div>
+    <div class="actions">
+        <button type="submit" title="<?= $escaper->escapeHtmlAttr($label) ?>" class="action search">
+            <i class="ri-search-line" aria-hidden="true" style="font-size: 16px;margin-top: 5px;"></i>
+        </button>
+    </div>
+</div>
+<script>
+    require(['jquery', 'underscore', 'devbridgeAutocomplete'], function ($, _) {
+        var settings = <?= /* @noEscape */ json_encode($settings, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+
+        var $input = $('#smcstylus_blog-search-box');
+
+        // The box has no form, so Enter and the button did nothing unless a
+        // suggestion was already highlighted. Both now go to the first post
+        // whose title matches - the list the suggestions come from - or show
+        // the no-results message.
+        function goToFirstMatch() {
+            var query = $.trim($input.val()).toLowerCase();
+            var hit = query && _.find(settings.lookup, function (post) {
+                return String(post.value).toLowerCase().indexOf(query) !== -1;
+            });
+
+            if (hit) {
+                window.location.href = hit.url;
+                return;
+            }
+            $input.focus();
+            if (query) {
+                $input.autocomplete().onValueChange();
+            }
+        }
+
+        $('.smcstylus_blog-search .action.search').on('click', function (event) {
+            event.preventDefault();
+            goToFirstMatch();
+        });
+        $input.on('keydown', function (event) {
+            // A highlighted suggestion is the autocomplete's to open.
+            if (event.key === 'Enter' && !$('.autocomplete-suggestions:visible .autocomplete-selected').length) {
+                event.preventDefault();
+                goToFirstMatch();
+            }
+        });
+
+        $input.autocomplete({
+            lookup: settings.lookup,
+            lookupLimit: settings.limit,
+            minChars: settings.minChars,
+            maxHeight: 2000,
+            autoSelectFirst: true,
+            showNoSuggestionNotice: true,
+            noSuggestionNotice: _.escape(settings.noResult),
+            triggerSelectOnValidInput: false,
+            onSelect: function (suggestion) {
+                window.location.href = suggestion.url;
+            },
+            formatResult: function (suggestion) {
+                var image = settings.showImage
+                    ? '<div class="smcstylus_blog-suggestion-left"><img class="img-responsive" src="' + _.escape(suggestion.image) + '" /></div>'
+                    : '';
+
+                return '<div class="smcstylus_blog-suggestion">' + image +
+                    '<div class="smcstylus_blog-suggestion-right' + (settings.showImage ? ' image-visible' : '') + '">' +
+                    '<div class="smcstylus_blog-product-line smcstylus_blog-product-name">' + _.escape(suggestion.value) + '</div>' +
+                    '<div class="smcstylus_blog-product-des"><p class="smcstylus_blog-short-des">' + _.escape(suggestion.desc) + '</p></div>' +
+                    '</div></div>';
+            }
+        });
+    });
+</script>

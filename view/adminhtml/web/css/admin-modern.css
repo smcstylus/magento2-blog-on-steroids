@@ -1,0 +1,430 @@
+/**
+ * SMCstylus_Blog – Modern Admin CSS Overrides.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/* Grid row hover effect */
+.admin__data-grid-wrap .data-grid .data-row:hover td {
+    background-color: #f0f7ff !important;
+    transition: background-color 0.2s ease;
+}
+
+/* Status Badges */
+.grid-severity-notice {
+    background-color: #e6f7ed !important;
+    color: #1e7e34 !important;
+    border: 1px solid #c3e6cb !important;
+    padding: 2px 10px !important;
+    border-radius: 20px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    display: inline-block !important;
+}
+
+.grid-severity-critical {
+    background-color: #fbeaea !important;
+    color: #bd2130 !important;
+    border: 1px solid #f5c6cb !important;
+    padding: 2px 10px !important;
+    border-radius: 20px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    display: inline-block !important;
+}
+
+/* Fieldset Modernization */
+.admin__fieldset .admin__legend {
+    background: linear-gradient(90deg, #f1f4f9 0%, #ffffff 100%) !important;
+    padding: 12px 20px !important;
+    border-left: 4px solid #007bff !important;
+    border-bottom: 1px solid #d6d6d6 !important;
+    margin-bottom: 25px !important;
+    font-weight: 600 !important;
+    color: #2c3e50 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Quick Stats Styling */
+.blog-quick-stats-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+    justify-content: flex-start;
+}
+
+.blog-stat-logo {
+    width: 180px;
+    min-height: 126px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blog-stat-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.blog-stat-card {
+    background: #ffffff;
+    border: 1px solid #e3e3e3;
+    border-radius: 8px;
+    padding: 20px;
+    min-width: 180px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 126px;
+    box-sizing: border-box;
+}
+
+.blog-stat-card .stat-label {
+    font-size: 13px;
+    color: #7d7d7d;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.blog-stat-card .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+}
+
+.blog-stat-card .stat-store-count {
+    color: #7d7d7d;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.blog-stat-card.total { border-top: 4px solid #007bff; }
+.blog-stat-card.published { border-top: 4px solid #28a745; }
+.blog-stat-card.draft { border-top: 4px solid #ffc107; }
+.blog-stat-card.trashed { border-top: 4px solid #dc3545; }
+
+.smcblog-admin-banner {
+    margin: 0 0 24px;
+}
+
+.smcblog-admin-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.smc-help .smc-identity {
+    margin-bottom: 24px;
+}
+
+.smcblog-config-logo {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 24px;
+}
+
+.smcblog-config-logo img {
+    width: 180px;
+    height: auto;
+}
+
+/* Product Selection UI Polish */
+.post-product-selector {
+    background: #fdfdfd !important;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+
+/* Overall Page Polish */
+.page-main-actions {
+    margin-bottom: 30px !important;
+}
+
+.page-title-container .page-title {
+    font-weight: 300 !important;
+    letter-spacing: -0.5px !important;
+    color: #1a1a1a !important;
+}
+
+/* Improved spacing for form elements */
+.admin__field {
+    margin-bottom: 1.5rem !important;
+}
+
+.admin__field-label {
+    font-weight: 500 !important;
+    color: #4a4a4a !important;
+}
+
+/* Glassmorphism accent for the sidebar tabs */
+.admin__page-nav-items .admin__page-nav-item-link {
+    transition: all 0.2s ease !important;
+}
+
+.admin__page-nav-items .admin__page-nav-item-link:hover {
+    background: rgba(0, 123, 255, 0.05) !important;
+    border-left: 3px solid #007bff !important;
+    padding-left: 12px !important;
+}
+
+.admin__page-nav-items ._active .admin__page-nav-item-link {
+    background: #f0f7ff !important;
+    color: #007bff !important;
+    font-weight: 600 !important;
+    border-left: 4px solid #007bff !important;
+}
+
+/* Blog category tree: keep the store-view scope switcher on its own line above the tree buttons */
+.admin__scope-old > .store-switcher.store-view {
+    display: block !important;
+    float: none !important;
+    margin: 0 0 15px !important;
+    padding: 0 0 12px !important;
+    border-bottom: 1px solid #e3e3e3 !important;
+}
+
+.admin__scope-old > .store-switcher.store-view + .categories-side-col .sidebar-actions {
+    clear: both !important;
+}
+
+/* ------------------------------------------------------------------
+   REST API keys
+   Built on the About page's pieces: .smc-page carries the colour and
+   spacing variables, .smc-section spaces the headings, and each card is
+   a .smc-panel that supplies its own padding. The form is written here
+   rather than with Magento's admin__field grid, which stretches every
+   control to the full width of the page outside its own layout.
+   ------------------------------------------------------------------ */
+.smc-apikey .smc-panel { padding: var(--smc-pad); }
+
+.smc-apikey-lead {
+    color: var(--smc-ink-2);
+    margin-bottom: 20px !important;
+    max-width: 70ch;
+}
+
+.smc-apikey-notice {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border-left: 3px solid #e8a33d;
+    background: #fffaf0;
+}
+
+.smc-apikey-notice i { color: #e8a33d; font-size: 18px; }
+
+/* ---- the form ---- */
+.smc-apikey-generate { border-left: 3px solid var(--smc-accent); }
+
+.smc-apikey .smc-field { margin-bottom: 20px; max-width: 460px; }
+.smc-apikey .smc-field--narrow { max-width: 260px; }
+
+.smc-apikey .smc-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.smc-apikey .smc-field input[type="text"],
+.smc-apikey .smc-field input[type="date"],
+.smc-apikey .smc-field select {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--smc-line);
+    border-radius: var(--smc-r-control);
+    background: var(--smc-surface);
+    font-size: 14px;
+    color: var(--smc-ink);
+}
+
+.smc-apikey .smc-field input:focus,
+.smc-apikey .smc-field select:focus {
+    outline: none;
+    border-color: var(--smc-accent);
+    box-shadow: 0 0 0 3px var(--smc-accent-weak);
+}
+
+.smc-apikey .smc-field small {
+    display: block;
+    margin-top: 6px;
+    color: var(--smc-ink-3);
+    font-size: 12px;
+}
+
+/* ---- the list ---- */
+.smc-apikey-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.smc-apikey-table th {
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--smc-ink-3);
+    font-weight: 600;
+    padding: 0 14px 10px 0;
+    border-bottom: 1px solid var(--smc-line);
+}
+
+.smc-apikey-table td {
+    padding: 14px 14px 14px 0;
+    border-bottom: 1px solid var(--smc-line-soft);
+    vertical-align: top;
+}
+
+.smc-apikey-table tr:last-child td { border-bottom: 0; }
+
+.smc-apikey-table td small {
+    display: block;
+    color: var(--smc-ink-3);
+    font-size: 11px;
+}
+
+.smc-apikey-table code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--smc-ink-2);
+}
+
+.smc-apikey-table__actions { white-space: nowrap; }
+.smc-apikey-table__actions .smc-btn { height: 30px; padding: 0 12px; font-size: 12px; }
+
+.smc-apikey-rotate { display: inline-block; margin-right: 12px; }
+
+.smc-apikey-danger { color: #bb2c2c !important; font-size: 12px; }
+
+.smc-apikey-status {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.smc-apikey-status--active { background: #e7f6ec; color: #1a7f37; }
+.smc-apikey-status--expired { background: #fdf3e2; color: #9a6207; }
+.smc-apikey-status--revoked { background: #fbeaea; color: #bb2c2c; }
+
+.smc-apikey-foot {
+    margin-top: 16px !important;
+    color: var(--smc-ink-3);
+    font-size: 12px;
+}
+
+/* ---- the modals ---- */
+.smc-apikey-modal-window .modal-inner-wrap { max-width: 620px; }
+
+.smc-apikey-modal p { margin: 0 0 14px; line-height: 1.55; }
+
+.smc-apikey-reveal {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+}
+
+.smc-apikey-reveal code {
+    flex: 1 1 34ch;
+    padding: 11px 12px;
+    background: #f6f8fa;
+    border: 1px solid #d5dde5;
+    border-radius: 6px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 13px;
+    word-break: break-all;
+    user-select: all;
+}
+
+.smc-apikey-copied { color: #1a7f37; font-weight: 600; }
+
+.smc-apikey-ack label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Import / Export Settings styles itself, in
+   Block/Adminhtml/System/Config/SettingsTransfer. This stylesheet is added by
+   the Blog's own layouts and `Stores > Configuration` is not one of them, so
+   rules for that field never reached it from here. */
+
+/* The key screen is a stack of separate cards. `.smc-panel` carries a border
+   but no padding, so nesting one inside another put a border straight against
+   a border with nothing between them - which is why the generate card did not
+   read as its own card. */
+.smc-apikey-screen {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.smc-apikey-list {
+    padding: 20px 24px 24px;
+}
+
+.smc-apikey-list h2 {
+    margin-top: 0;
+}
+
+/* The card that generates a key: the one action on this screen that makes a
+   credential, so it should not read as just another panel. */
+.smc-apikey-generate {
+    border: 1px solid #c7d9e6;
+    border-left: 4px solid #0a7cba;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #fbfdff 0%, #f4f8fb 100%);
+    padding: 20px 24px 24px;
+    box-shadow: 0 1px 3px rgba(16, 42, 67, .08);
+}
+
+.smc-apikey-generate h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+}
+
+.smc-apikey-generate h2 i {
+    color: #0a7cba;
+}
+
+.smc-apikey-generate__lead {
+    margin: -4px 0 18px;
+    color: #5a6872;
+}
+
+.smc-apikey-generate .admin__field {
+    margin-bottom: 18px;
+}
+
+/* Revoke and remove are posted, so they are buttons; they should still read as
+   the quiet secondary actions they were as links. */
+.smc-apikey-act { display: inline; }
+
+.smc-apikey-act button.smc-apikey-danger {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.smc-apikey-act button.smc-apikey-danger:hover { text-decoration: underline; }

@@ -1,0 +1,69 @@
+<?php
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+$saveUrl = $block->getUrl('smcstylus_blog/topic/massSetStore');
+$selectedIds = $block->getRequest()->getParam('selected', []);
+$excludedIds = $block->getRequest()->getParam('excluded', []);
+$namespace = $block->getRequest()->getParam('namespace', '');
+
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$systemStore = $objectManager->get(\Magento\Store\Model\System\Store::class);
+$stores = $systemStore->getStoreCollection();
+?>
+<div class="admin__page-section">
+    <div class="admin__page-section-title">
+        <span class="title"><?= $block->escapeHtml(__('Set Store Views for Selected Topics')) ?></span>
+    </div>
+    <div class="admin__page-section-content">
+        <div class="admin__fieldset-wrapper">
+            <form action="<?= $block->escapeUrl($saveUrl) ?>" method="post">
+                <input type="hidden" name="form_key" value="<?= $block->escapeHtml($block->getFormKey()) ?>"/>
+                <?php if (is_array($selectedIds)): ?>
+                    <?php foreach ($selectedIds as $id): ?>
+                        <input type="hidden" name="selected[]" value="<?= (int)$id ?>"/>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <input type="hidden" name="selected" value="<?= $block->escapeHtml($selectedIds) ?>"/>
+                <?php endif; ?>
+                <?php if ($namespace): ?>
+                    <input type="hidden" name="namespace" value="<?= $block->escapeHtml($namespace) ?>"/>
+                <?php endif; ?>
+
+                <div class="admin__field">
+                    <label class="admin__field-label" for="store_ids">
+                        <span><?= $block->escapeHtml(__('Store Views')) ?></span>
+                    </label>
+                    <div class="admin__field-control">
+                        <select name="store_ids[]" id="store_ids" multiple size="<?= max(3, min(8, count($stores) + 1)) ?>" class="admin__control-select">
+                            <option value="0"><?= $block->escapeHtml(__('All Store Views')) ?></option>
+                            <?php foreach ($stores as $store): ?>
+                                <option value="<?= (int)$store->getId() ?>">
+                                    <?= $block->escapeHtml($store->getName()) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <p class="admin__field-note"><?= $block->escapeHtml(__('Hold Ctrl/Cmd to select multiple store views. Select "All Store Views" to assign to all stores.')) ?></p>
+                    </div>
+                </div>
+                <div class="admin__field">
+                    <div class="admin__field-control">
+                        <button type="submit" class="action-primary">
+                            <span><?= $block->escapeHtml(__('Apply')) ?></span>
+                        </button>
+                        <a href="<?= $block->escapeUrl($block->getUrl('smcstylus_blog/topic/index')) ?>" class="action-secondary">
+                            <span><?= $block->escapeHtml(__('Back to Topics')) ?></span>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

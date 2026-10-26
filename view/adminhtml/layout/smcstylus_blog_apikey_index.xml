@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog – REST API keys layout.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="admin-1column"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="smc_admin_page"/>
+    <head>
+        <css src="SMCstylus_Blog::css/admin-modern.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="SMCstylus\Blog\Block\Adminhtml\Taxonomy\QuickStats"
+                   name="blog_apikey_quick_stats"
+                   template="SMCstylus_Blog::taxonomy/quick-stats.phtml">
+                <arguments>
+                    <argument name="entity_type" xsi:type="string">apikey</argument>
+                </arguments>
+            </block>
+            <block class="SMCstylus\Blog\Block\Adminhtml\Apikey\Index"
+                   name="smcstylus_blog_apikey"
+                   template="SMCstylus_Blog::apikey/index.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

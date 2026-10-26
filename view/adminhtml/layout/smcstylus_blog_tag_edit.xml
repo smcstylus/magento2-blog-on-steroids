@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="editor"/>
+    <body>
+        <referenceContainer name="content">
+            <block class="SMCstylus\Blog\Block\Adminhtml\Tag\Edit" name="smcstylus_blog_tag_edit"/>
+        </referenceContainer>
+        <referenceContainer name="left">
+            <block class="SMCstylus\Blog\Block\Adminhtml\Tag\Edit\Tabs" name="smcstylus_blog_tag_tabs">
+                <block class="SMCstylus\Blog\Block\Adminhtml\Tag\Edit\Tab\Tag" name="smcstylus_blog_tag_edit_tab_tag"/>
+                <block class="SMCstylus\Blog\Block\Adminhtml\Tag\Edit\Tab\Post" name="smcstylus_blog_tag_edit_tab_post"/>
+                <action method="addTab">
+                    <argument name="name" xsi:type="string">tag</argument>
+                    <argument name="block" xsi:type="string">smcstylus_blog_tag_edit_tab_tag</argument>
+                </action>
+                <action method="addTab">
+                    <argument name="name" xsi:type="string">post</argument>
+                    <argument name="block" xsi:type="string">smcstylus_blog_tag_edit_tab_post</argument>
+                </action>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

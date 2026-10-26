@@ -1,0 +1,40 @@
+<?php
+/**
+ * SMCstylus_Blog – Template: the blog in Porto's megamenu.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/**
+ * The blog's entry and its categories, in Porto's own megamenu markup. The
+ * link carried a fixed id="ui-id-6", which jQuery UI's menu also hands out:
+ * two elements could share it. The menu gives every item its id itself.
+ *
+ * @var \SMCstylus\Blog\Block\Category\Menu $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$categories = $block->getCollections();
+$hasChildren = (bool)$categories->getSize();
+?>
+<li class="ui-menu-item level0 fullwidth<?= $hasChildren ? ' parent' : '' ?>" role="presentation">
+    <div class="open-children-toggle"></div>
+    <a href="<?= $escaper->escapeUrl($block->getBlogHomeUrl()) ?>" class="level-top" aria-haspopup="true" tabindex="-1" role="menuitem">
+        <span><?= $escaper->escapeHtml($block->getBlogHomePageTitle()) ?></span>
+    </a>
+    <?php if ($hasChildren) : ?>
+        <div class="level0 submenu">
+            <div class="container">
+                <div class="row">
+                    <ul class="subchildmenu col-md-12 mega-columns columns4" role="menu" aria-expanded="false" aria-hidden="true">
+                        <?php foreach ($categories as $category) : ?>
+                            <?= /* @noEscape */ $block->getPortoMenuHtml($category) ?>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    <?php endif; ?>
+</li>

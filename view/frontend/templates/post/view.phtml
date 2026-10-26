@@ -1,0 +1,594 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Post Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use Magento\Framework\Escaper;
+use SMCstylus\Blog\Block\Post\View;
+use SMCstylus\Blog\Helper\Image;
+use SMCstylus\Blog\Model\Config\Source\Comments\Type;
+
+/** @var Escaper $escaper */
+/** @var View $block */
+$helper       = $block->getBlogHelper();
+$_post        = $block->getPost();
+$author       = $helper->getAuthorByPost($_post);
+$authorName   = $author !== null ? $author->getName() : '';
+$modifier     = $helper->getAuthorByPost($_post, true);
+$modifierName = $modifier !== null ? $modifier->getName() : '';
+$isLogged     = ($block->isLoggedIn()) ? 'Yes' : 'No';
+$color        = $helper->getDisplayConfig('font_color');
+?>
+<?php if ($block->getData('track_views')) : ?>
+<script type="text/x-magento-init">{"*": {"SMCstylus_Blog/js/post-traffic": {}}}</script>
+<?php endif; ?>
+<div class="smcstylus_blog-view">
+    <?php if ($helper->getDisplayConfig('show_rss')) : ?>
+    <div class="smcstylus_blog-rss">
+        <a href="<?= $escaper->escapeUrl($block->getRssUrl('post/rss')) ?>" class="bb-rss-icon">
+            <i class="ri-rss-line" role="img" aria-label="<?= $escaper->escapeHtmlAttr(__('RSS Feed')) ?>"></i>
+        </a>
+    </div>
+    <?php endif; ?>
+    <div class="smcstylus_css post-view" id="smcstylus_blog-list-container">
+        <div class="post-list-content col-md-12 col-sm-8">
+            <div class="post-post_content col-xs-12">
+                <?= /** @noEscape */ $block->getPageFilter($_post->getPostContent() ?: '') ?>
+            </div>
+            <div class="smcstylus-clear"></div>
+            <?= $block->getChildHtml('smcstylus_blog_post_info') ?>
+
+            <?= $block->getChildHtml('smcstylus_blog_post_slider') ?>
+        </div>
+    </div>
+    <?php if ($helper->isEnabledReview()) : ?>
+        <div class="smcstylus_blog-review-title">
+            <span class="smcstylus_blog-view-helpful-title"><?= $escaper->escapeHtml($helper->getBlogConfig('post_view_content/post_view/title_helpful') ?: __('Did you find it helpful?')) ?></span>
+        </div>
+        <div id="smcstylus_blog-review">
+            <div class="smcstylus_blog-like">
+                <i class="ri-thumb-up-line" aria-hidden="true"></i>
+                <span><?= $escaper->escapeHtml(__('LIKE')) ?></span>
+                <span class="smcstylus_blog-view">
+                    <?php if (!empty($block->getPostLike($_post->getId(), '1'))) : ?>
+                        (<?= $escaper->escapeHtml($block->getPostLike($_post->getId(), '1')) ?>)
+                    <?php endif; ?>
+                    </span>
+            </div>
+            <div class="smcstylus_blog-dislike">
+                <i class="ri-thumb-down-line" aria-hidden="true"></i>
+                <span><?= $escaper->escapeHtml(__('DISLIKE')) ?></span>
+                <span class="smcstylus_blog-view">
+                    <?php if (!empty($block->getPostLike($_post->getId(), '0'))) : ?>
+                        (<?= $escaper->escapeHtml($block->getPostLike($_post->getId(), '0')) ?>)
+                    <?php endif; ?>
+                    </span>
+            </div>
+        </div>
+        <div class="smcstylus_blog-review-label"></div>
+        <script type="text/x-magento-init">
+            {
+                "#smcstylus_blog-review": {
+                    "SMCstylus_Blog/js/helpful-rate": {
+                        "url": "<?= /* @noEscape */ $block->getUrl('smcstylus_blog/post/review') ?>",
+                        "post_id" : <?= /* @noEscape */ $_post->getId() ?>,
+                        "mode": <?= /* @noEscape */ $helper->getReviewMode() ?>
+            }
+        }
+    }
+        </script>
+    <?php endif; ?>
+    <?php
+    // Each network's own share address, with the post's address, title and
+    // picture encoded. TikTok has none for links: it is reached through the
+    // phone's share menu that the Share button opens.
+    $shareUrl = rawurlencode((string)$_post->getUrl());
+    $shareTitle = rawurlencode((string)$_post->getName());
+    $shareImage = rawurlencode((string)$block->resizeImage($_post->getImage(), '600x'));
+    $shareLinks = array_filter([
+        'whatsapp' => ['https://api.whatsapp.com/send?text=' . $shareTitle . '%20' . $shareUrl, 'ri-whatsapp-fill', __('Share on WhatsApp')],
+        'facebook' => ['https://www.facebook.com/sharer/sharer.php?u=' . $shareUrl, 'ri-facebook-fill', __('Share on Facebook')],
+        'x' => ['https://twitter.com/intent/tweet?url=' . $shareUrl . '&text=' . $shareTitle, 'ri-twitter-x-fill', __('Share on X')],
+        'pinterest' => ['https://pinterest.com/pin/create/button/?url=' . $shareUrl . '&media=' . $shareImage . '&description=' . $shareTitle, 'ri-pinterest-fill', __('Share on Pinterest')],
+        'linkedin' => ['https://www.linkedin.com/sharing/share-offsite/?url=' . $shareUrl, 'ri-linkedin-fill', __('Share on LinkedIn')],
+        'telegram' => ['https://t.me/share/url?url=' . $shareUrl . '&text=' . $shareTitle, 'ri-telegram-fill', __('Share on Telegram')],
+        'email' => ['mailto:?subject=' . $shareTitle . '&body=' . $shareUrl, 'ri-mail-fill', __('Share by Email')],
+    ], static fn($button) => (bool)$helper->getBlogConfig('platforms/' . $button . '_share'), ARRAY_FILTER_USE_KEY);
+    $nativeShare = (bool)$helper->getBlogConfig('platforms/native_share');
+    ?>
+    <?php if ($nativeShare || $shareLinks) : ?>
+        <div class="smcstylus-clear"></div>
+        <div class="smcstylus_css">
+            <div id="sharing">
+                <div class="share-col-left">
+                    <span><?= $escaper->escapeHtml($helper->getBlogConfig('platforms/share_label') ?: __('Share this post')) ?></span>
+                </div>
+                <div class="share-col-right">
+                    <div class="post-sharing-button">
+                        <?php if ($nativeShare) : ?>
+                            <button type="button" class="smcblog-share-native"
+                                    data-share-url="<?= $escaper->escapeHtmlAttr($_post->getUrl()) ?>"
+                                    data-share-title="<?= $escaper->escapeHtmlAttr($_post->getName()) ?>">
+                                <i class="ri-share-forward-line" aria-hidden="true"></i>
+                                <span><?= $escaper->escapeHtml(__('Share')) ?></span>
+                            </button>
+                            <span class="smcblog-share-copied" role="status" hidden><?= $escaper->escapeHtml(__('Link copied')) ?></span>
+                        <?php endif; ?>
+                        <?php foreach ($shareLinks as [$href, $icon, $label]) : ?>
+                            <a href="<?= $escaper->escapeUrl($href) ?>" target="_blank" rel="noopener noreferrer"
+                               aria-label="<?= $escaper->escapeHtmlAttr($label) ?>" title="<?= $escaper->escapeHtmlAttr($label) ?>"><i class="<?= /* @noEscape */ $icon ?> smcblog-share-icon" aria-hidden="true"></i></a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <?php if ($nativeShare) : ?>
+            <script>
+                (function () {
+                    // The phone's own share menu, with every app the visitor has:
+                    // TikTok, WhatsApp, Messenger, Instagram. Without one - most
+                    // computers - the post's link is copied instead.
+                    var button = document.querySelector('.smcblog-share-native');
+                    if (!button) {
+                        return;
+                    }
+                    button.addEventListener('click', function () {
+                        var data = {title: button.getAttribute('data-share-title'), url: button.getAttribute('data-share-url')};
+                        if (navigator.share) {
+                            navigator.share(data).catch(function () {});
+                            return;
+                        }
+                        if (navigator.clipboard) {
+                            navigator.clipboard.writeText(data.url).then(function () {
+                                var note = button.nextElementSibling;
+                                note.hidden = false;
+                                setTimeout(function () { note.hidden = true; }, 2500);
+                            });
+                        }
+                    });
+                })();
+            </script>
+        <?php endif; ?>
+    <?php endif; ?>
+    <?php if ($authorName && $helper->showAuthorInfo()) : ?>
+        <div class="block-blog-related about-admin">
+            <h2><?= $escaper->escapeHtml($helper->getBlogConfig('post_view_content/post_view/title_author') ?: __('About the Author')) ?></h2>
+            <div class="related-content-container">
+                <div class="author-content-image">
+                    <img class="img-responsive"
+                         src="<?= /* @noEscape */ $author->getImage()
+                             ? $block->resizeImage($author->getImage(), '135x', Image::TEMPLATE_MEDIA_TYPE_AUTH)
+                             : $block->getDefaultAuthorImage() ?>">
+                </div>
+                <div class="author-content-information">
+                    <div class="author-name"><?= /* @noEscape */ $authorName ?></div>
+                    <p class="author-description">
+                        <?= /* @noEscape */
+                        $author->getShortDescription() ? $block->getPageFilter($author->getShortDescription()) : '' ?>
+                    </p>
+                </div>
+                <div class="smcstylus-clear"></div>
+            </div>
+        </div>
+    <?php endif; ?>
+    <?php
+    $displayOrder = $block->getDisplayOrder() ?: 'recent_related_product';
+    $orderParts = explode('_', $displayOrder);
+    ?>
+
+    <?php foreach ($orderParts as $part) : ?>
+        <?php if ($part === 'recent') : ?>
+            <?php if ($helper->getBlogConfig('post_view_content/recent_posts/enable_recent')) : ?>
+            <?php $recentPosts = $block->getRecentPosts(); ?>
+            <?php $recentTitle = $helper->getBlogConfig('post_view_content/recent_posts/title_recent') ?: __('Recent Posts'); ?>
+            <?php $recentMode = (int)$helper->getBlogConfig('post_view_content/recent_posts/recent_mode'); ?>
+            <?php if ($recentPosts && count($recentPosts)) : ?>
+                <div class="block-blog-related recent-list smcstylus_css">
+                    <h2><?= $escaper->escapeHtml($recentTitle) ?></h2>
+                    <?php if ($recentMode === 1) : ?>
+                        <div class="smcstylus_blog-owl-carousel owl-carousel owl-theme smc-posts-carousel">
+                            <?php foreach ($recentPosts as $post) : ?>
+                                <div class="item post-list-item col-mp post-item-list smcstylus-4">
+                                    <div class="post-item-wraper">
+                                        <div class="post-image-wrapper">
+                                            <a href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                <img class="img-responsive smc-post-image"
+                                                     src="<?= $escaper->escapeUrl($block->resizeImage($post->getImage(), '215x215')) ?>"
+                                                     alt="<?= $escaper->escapeHtmlAttr($post->getName()) ?>"/>
+                                            </a>
+                                        </div>
+                                        <div class="post-info-wraper">
+                                            <h2 class="smcstylus-post-title smc-post-title">
+                                                <a class="post-link-title" title="<?= $escaper->escapeHtmlAttr($post->getName()) ?>"
+                                                   href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                    <?= $escaper->escapeHtml($post->getName()) ?>
+                                                </a>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <script>
+                            require(['jquery', <?= /* @noEscape */ $block->getData('owl_carousel') ? $block->getData('owl_carousel')->getModuleNameJson() : "'owlCarousel'" ?>], function ($) {
+                                'use strict';
+                                $(document).ready(function () {
+                                    var carousel = $('.recent-list .smc-posts-carousel.owl-carousel').owlCarousel({
+                                        items: 1, loop: false, margin: 15,
+                                        responsive: { 0: { items: 1 }, 480: { items: 2 }, 768: { items: 3 }, 1200: { items: 4 } }
+                                    });
+
+                                    function equalizeHeights() {
+                                        var maxHeight = 0;
+                                        $('.recent-list .smc-posts-carousel .item').each(function() {
+                                            $(this).height('auto');
+                                            maxHeight = Math.max(maxHeight, $(this).height());
+                                        });
+                                        $('.recent-list .smc-posts-carousel .item').height(maxHeight);
+                                    }
+
+                                    carousel.on('initialized.owl.carousel', equalizeHeights);
+                                    carousel.on('refreshed.owl.carousel', equalizeHeights);
+                                    setTimeout(equalizeHeights, 100);
+                                });
+                            });
+                        </script>
+                    <?php else : ?>
+                        <div class="smc-posts-grid">
+                            <?php foreach ($recentPosts as $post) : ?>
+                                <div class="smc-post-grid-item">
+                                    <div class="post-item-wraper">
+                                        <div class="post-image-wrapper">
+                                            <a href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                <img class="img-responsive smc-post-image"
+                                                     src="<?= $escaper->escapeUrl($block->resizeImage($post->getImage(), '215x215')) ?>"
+                                                     alt="<?= $escaper->escapeHtmlAttr($post->getName()) ?>"/>
+                                            </a>
+                                        </div>
+                                        <div class="post-info-wraper">
+                                            <h2 class="smcstylus-post-title smc-post-title">
+                                                <a class="post-link-title"
+                                                   title="<?= $escaper->escapeHtmlAttr($post->getName()) ?>"
+                                                   href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                    <?= $escaper->escapeHtml($post->getName()) ?>
+                                                </a>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+            <?php endif; ?>
+            <?php // Popular posts share the Recent Posts settings group, so they follow the recent ones. ?>
+            <?php if ($helper->getBlogConfig('post_view_content/recent_posts/enable_popular')) : ?>
+            <?php $popularPosts = $block->getPopularPosts(); ?>
+            <?php $popularTitle = $helper->getBlogConfig('post_view_content/recent_posts/title_popular') ?: __('Popular Posts'); ?>
+            <?php $popularMode = (int)$helper->getBlogConfig('post_view_content/recent_posts/popular_mode'); ?>
+            <?php if ($popularPosts && count($popularPosts)) : ?>
+                <div class="block-blog-related popular-list smcstylus_css">
+                    <h2><?= $escaper->escapeHtml($popularTitle) ?></h2>
+                    <?php if ($popularMode === 1) : ?>
+                        <div class="smcstylus_blog-owl-carousel owl-carousel owl-theme smc-posts-carousel">
+                            <?php foreach ($popularPosts as $post) : ?>
+                                <div class="item post-list-item col-mp post-item-list smcstylus-4">
+                                    <div class="post-item-wraper">
+                                        <div class="post-image-wrapper">
+                                            <a href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                <img class="img-responsive smc-post-image"
+                                                     src="<?= $escaper->escapeUrl($block->resizeImage($post->getImage(), '215x215')) ?>"
+                                                     alt="<?= $escaper->escapeHtmlAttr($post->getName()) ?>"/>
+                                            </a>
+                                        </div>
+                                        <div class="post-info-wraper">
+                                            <h2 class="smcstylus-post-title smc-post-title">
+                                                <a class="post-link-title" title="<?= $escaper->escapeHtmlAttr($post->getName()) ?>"
+                                                   href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                    <?= $escaper->escapeHtml($post->getName()) ?>
+                                                </a>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <script>
+                            require(['jquery', <?= /* @noEscape */ $block->getData('owl_carousel') ? $block->getData('owl_carousel')->getModuleNameJson() : "'owlCarousel'" ?>], function ($) {
+                                'use strict';
+                                $(document).ready(function () {
+                                    var carousel = $('.popular-list .smc-posts-carousel.owl-carousel').owlCarousel({
+                                        items: 1, loop: false, margin: 15,
+                                        responsive: { 0: { items: 1 }, 480: { items: 2 }, 768: { items: 3 }, 1200: { items: 4 } }
+                                    });
+
+                                    function equalizeHeights() {
+                                        var maxHeight = 0;
+                                        $('.popular-list .smc-posts-carousel .item').each(function() {
+                                            $(this).height('auto');
+                                            maxHeight = Math.max(maxHeight, $(this).height());
+                                        });
+                                        $('.popular-list .smc-posts-carousel .item').height(maxHeight);
+                                    }
+
+                                    carousel.on('initialized.owl.carousel', equalizeHeights);
+                                    carousel.on('refreshed.owl.carousel', equalizeHeights);
+                                    setTimeout(equalizeHeights, 100);
+                                });
+                            });
+                        </script>
+                    <?php else : ?>
+                        <div class="smc-posts-grid">
+                            <?php foreach ($popularPosts as $post) : ?>
+                                <div class="smc-post-grid-item">
+                                    <div class="post-item-wraper">
+                                        <div class="post-image-wrapper">
+                                            <a href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                <img class="img-responsive smc-post-image"
+                                                     src="<?= $escaper->escapeUrl($block->resizeImage($post->getImage(), '215x215')) ?>"
+                                                     alt="<?= $escaper->escapeHtmlAttr($post->getName()) ?>"/>
+                                            </a>
+                                        </div>
+                                        <div class="post-info-wraper">
+                                            <h2 class="smcstylus-post-title smc-post-title">
+                                                <a class="post-link-title"
+                                                   title="<?= $escaper->escapeHtmlAttr($post->getName()) ?>"
+                                                   href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                    <?= $escaper->escapeHtml($post->getName()) ?>
+                                                </a>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+            <?php endif; ?>
+        <?php endif; ?>
+
+        <?php if ($part === 'related' && $helper->getRelatedPostsConfig('enable_post')) : ?>
+            <?php $relatedPosts = $_post->getRelatedPostsCollection(); ?>
+            <?php if ($relatedPosts && count($relatedPosts)) : ?>
+                <?php $relatedMode = (int)$helper->getPostViewPageConfig('related_mode'); ?>
+                <div class="block-blog-related topic-list smcstylus_css">
+                    <h2><?= $escaper->escapeHtml($helper->getPostViewPageConfig('title') ?: __('Related Posts')) ?></h2>
+                    <?php if ($relatedMode === 1) : ?>
+                        <div class="smcstylus_blog-owl-carousel owl-carousel owl-theme smc-posts-carousel">
+                            <?php foreach ($relatedPosts as $post) : ?>
+                                <div class="item post-list-item post-item-list smcstylus-4">
+                                    <div class="post-item-wraper">
+                                        <div class="post-image-wrapper">
+                                            <a href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                <img class="img-responsive smc-post-image"
+                                                     src="<?= $escaper->escapeUrl($block->resizeImage($post->getImage(), '215x215')) ?>"
+                                                     alt="<?= $escaper->escapeHtml($post->getName()); ?>"/>
+                                            </a>
+                                        </div>
+                                        <div class="post-info-wraper">
+                                            <h2 class="smcstylus-post-title smc-post-title">
+                                                <a class="post-link-title" title="<?= $escaper->escapeHtml($post->getName()); ?>"
+                                                   href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                    <?= $escaper->escapeHtml($post->getName()) ?>
+                                                </a>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <script>
+                            require(['jquery', <?= /* @noEscape */ $block->getData('owl_carousel') ? $block->getData('owl_carousel')->getModuleNameJson() : "'owlCarousel'" ?>], function ($) {
+                                'use strict';
+                                $(document).ready(function () {
+                                    var carousel = $('.topic-list .smc-posts-carousel.owl-carousel').owlCarousel({
+                                        items: 1, loop: false, margin: 15,
+                                        responsive: { 0: { items: 1 }, 480: { items: 2 }, 768: { items: 3 }, 1200: { items: 4 } }
+                                    });
+
+                                    function equalizeHeights() {
+                                        var maxHeight = 0;
+                                        $('.topic-list .smc-posts-carousel .item').each(function() {
+                                            $(this).height('auto');
+                                            maxHeight = Math.max(maxHeight, $(this).height());
+                                        });
+                                        $('.topic-list .smc-posts-carousel .item').height(maxHeight);
+                                    }
+
+                                    carousel.on('initialized.owl.carousel', equalizeHeights);
+                                    carousel.on('refreshed.owl.carousel', equalizeHeights);
+                                    setTimeout(equalizeHeights, 100);
+                                });
+                            });
+                        </script>
+                    <?php else : ?>
+                        <div class="smc-posts-grid">
+                            <?php foreach ($relatedPosts as $post) : ?>
+                                <div class="smc-post-grid-item">
+                                    <div class="post-item-wraper">
+                                        <div class="post-image-wrapper">
+                                            <a href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                <img class="img-responsive smc-post-image"
+                                                     src="<?= $escaper->escapeUrl($block->resizeImage($post->getImage(), '215x215')) ?>"
+                                                     alt="<?= $escaper->escapeHtml($post->getName()); ?>"/>
+                                            </a>
+                                        </div>
+                                        <div class="post-info-wraper">
+                                            <h2 class="smcstylus-post-title smc-post-title">
+                                                <a class="post-link-title" title="<?= $escaper->escapeHtml($post->getName()); ?>"
+                                                   href="<?= $escaper->escapeUrl($post->getUrl()) ?>">
+                                                    <?= $escaper->escapeHtml($post->getName()) ?>
+                                                </a>
+                                            </h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+        <?php endif; ?>
+
+        <?php if ($part === 'product') : ?>
+            <?php if ($helper->getProductPostConfig('enable_product')) : ?>
+                <?php $relatedBlock = $block->getChildBlock('related_products'); ?>
+                <?php if ($relatedBlock && $relatedBlock->hasProduct()) : ?>
+                    <?php $productMode = (int)$helper->getProductPostConfig('related_mode'); ?>
+                    <div class="block-blog-related products-same-post page-products smcstylus_css">
+                        <h2><?= $helper->getProductPostConfig('title') ?: $escaper->escapeHtml(__('Related Products')) ?></h2>
+                        <?php if ($productMode === 1) : ?>
+                            <div class="related-content-container">
+                                <?= $relatedBlock->toHtml(); ?>
+                            </div>
+                        <?php else : ?>
+                            <div class="related-content-container smc-posts-grid">
+                                <?= $relatedBlock->toHtml(); ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+            <?php endif; ?>
+        <?php endif; ?>
+    <?php endforeach; ?>
+    <?php $typeComment = $block->helperComment('type'); ?>
+    <?php // Only with something under the heading: Disqus with a shortname, or the blog's own
+          // comments. Disqus without one, or a retired type, left an empty "Comments" heading. ?>
+    <?php $commentsShown = (int)$typeComment === Type::DEFAULT_COMMENT
+        || ((int)$typeComment === Type::DISQUS && $block->getDisqusShortname() !== ''); ?>
+    <?php if ($commentsShown && $_post->getAllowComment()) : ?>
+        <div class="block-blog-related blog-comment">
+            <h2><?= $escaper->escapeHtml($helper->getBlogConfig('comment/title') ?: __('Comments')) ?></h2>
+            <?php if ((int) $typeComment === Type::DISQUS && $block->getDisqusShortname() !== '') : ?>
+                <div class="related-content-container box-collateral box-reviews" id="post-reviews">
+                    <div id="disqus_thread"></div>
+                    <script type="text/javascript">
+                        // Escaped: the forum name is admin-entered and goes into a
+                        // javascript string, where an apostrophe used to end the
+                        // literal and leave whatever followed it as code.
+                        var disShortName = '<?= $escaper->escapeJs($block->getDisqusShortname()) ?>';
+
+                        (function () {
+                            var dsq   = document.createElement('script');
+                            dsq.type  = 'text/javascript';
+                            dsq.async = true;
+                            dsq.src   = 'https://' + disShortName + '.disqus.com/embed.js';
+                            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+                        })();
+                    </script>
+                </div>
+            <?php elseif ((int) $typeComment === Type::DEFAULT_COMMENT) : ?>
+                <div class="related-content-container container default-cmt">
+                    <?php if (!$block->isLoggedIn()) : ?>
+                        <div class="col-mp default-cmt__cmt-login">
+                            <button class="primary btn-primary default-cmt__cmt-login__btn-login">
+                                <?= $escaper->escapeHtml(__('Login')) ?>
+                            </button>
+                        </div>
+                    <?php endif; ?>
+                    <div class="col-mp smcstylus-12" style="float: left;">
+                        <div class="default-cmt__content">
+                            <div class="default-cmt__content__cmt-block">
+                                <?php if (!$block->isLoggedIn()) : ?>
+                                    <form id="default-cmt__content__cmt-block__guest-form"
+                                          data-mage-init='{"validation":{}}'>
+                                        <div class="col-mp smcstylus-6 default-cmt__content__cmt-block__guest-box">
+                                            <label for="default-cmt__content__cmt-block__guest-box__name-input">Name
+                                                *</label>
+                                            <input id="default-cmt__content__cmt-block__guest-box__name-input"
+                                                   type="text"
+                                                   name="default-cmt__content__cmt-block__guest-box__name-input"
+                                                   placeholder="<?= $escaper->escapeHtmlAttr(__('Your display name')) ?>"
+                                                   data-validate="{required:true}">
+                                        </div>
+                                        <div class="col-mp smcstylus-6 default-cmt__content__cmt-block__guest-box">
+                                            <label for="default-cmt__content__cmt-block__guest-box__email-input">Email
+                                                *</label>
+                                            <input id="default-cmt__content__cmt-block__guest-box__email-input"
+                                                   type="text"
+                                                   name="default-cmt__content__cmt-block__guest-box__email-input"
+                                                   placeholder="<?= $escaper->escapeHtmlAttr(__('Your email')) ?> "
+                                                   data-validate="{required:true, 'validate-email':true}">
+                                        </div>
+                                    </form>
+                                <?php endif; ?>
+                                <div class="default-cmt__content__cmt-block__cmt-box">
+                                    <div class="col-mp smcstylus-12">
+                                        <label for="smcstylus-guest-cmt-commentbox">Comment</label>
+                                        <textarea class="default-cmt__content__cmt-block__cmt-box__cmt-input"
+                                                  maxlength="255"
+                                                  placeholder="<?= $escaper->escapeHtmlAttr(__('Type comments here...')) ?>">
+
+                                        </textarea>
+                                    </div>
+                                    <div class="default-cmt__content__cmt-block__cmt-box__cmt-btn">
+                                        <div class="default-cmt_loading" style="display: none">
+                                            <img
+                                                src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/loader-1.gif')) ?>"
+                                                alt="Loading...">
+                                        </div>
+                                        <button class="default-cmt__content__cmt-block__cmt-box__cmt-btn__btn-submit
+                                         primary btn-primary">
+                                            <?= $escaper->escapeHtml(__('Comment')) ?>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="default-cmt__content__cmt-content">
+                                <?php
+                                $comments = $block->getPostComments($_post->getId());
+                                $block->getCommentsTree($comments, 0);
+                                ?>
+                                <?= $block->getCommentsHtml() ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php
+                // Settings for js/comment, as JSON: the labels and messages were
+                // pasted into single-quoted strings, so a translation with an
+                // apostrophe (J'aime) ended the string and the script.
+                $commentSettings = [
+                    'loginUrl' => $block->getLoginUrl(),
+                    'loggedIn' => (bool)$block->isLoggedIn(),
+                    'likedColor' => (string)$color,
+                    'labels' => [
+                        'like' => (string)__('Like'),
+                        'reply' => (string)__('Reply'),
+                        'replyPlaceholder' => (string)__('Press enter to submit reply'),
+                    ],
+                    'messages' => [
+                        'writeSomething' => $block->getMessagesHtml('error', __('Please write the comment.')),
+                        'emailTaken' => $block->getMessagesHtml('error', __(
+                            'This email address belongs to a customer account. Please <a href="%1">log in</a>.',
+                            $block->escapeUrl($block->getLoginUrl())
+                        )),
+                        'loginRequired' => $block->getMessagesHtml('error', __(
+                            'Please <a href="%1">log in</a> or <a href="%2">create an account</a> to like or reply.',
+                            $block->escapeUrl($block->getLoginUrl()),
+                            $block->escapeUrl($block->getRegisterUrl())
+                        )),
+                        'awaitingApproval' => $block->getMessagesHtml('success', __('Thank you. Your comment will appear once it is approved.')),
+                    ],
+                ];
+                ?>
+                <script>
+                    window.smcstylusBlogComments = <?= /* @noEscape */ json_encode($commentSettings, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+                    require(['comment']);
+                </script>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+
+    <?= $block->getChildHtml('smcstylus_blog_post_view_add_after') ?>
+</div>
+<?php if ($_post->getData('post_style')) : ?>
+    <style><?= /** @noEscape */ str_ireplace('</style', '', (string)$_post->getData('post_style')) ?></style>
+<?php endif; ?>

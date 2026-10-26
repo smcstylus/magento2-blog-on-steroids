@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="smcstylus_blog_author"/>
+    <body>
+        <referenceContainer name="content">
+            <block class="SMCstylus\Blog\Block\Post\AuthorPost" name="smcstylus_blog.author.post" as="smcstylus_blog_post" template="SMCstylus_Blog::post/author_post.phtml" cacheable="false">
+                <block class="SMCstylus\Blog\Block\Post\ManagePost" name="smcstylus_blog.manage.post" as="smcstylus_blog_manage_post" template="SMCstylus_Blog::post/manage_post.phtml">
+                    <block name="field_additional"/>
+                </block>
+            </block>
+        </referenceContainer>
+    </body>
+</page>
+

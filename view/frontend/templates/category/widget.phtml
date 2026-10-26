@@ -1,0 +1,77 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Category Widget Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Category\Widget;
+use Magento\Framework\Escaper;
+
+/** @var Widget $block */
+/** @var Escaper $escaper */
+?>
+<?php if ($block->useFlatList()) : ?>
+    <?php $categories = $block->getSortedFilteredCategoryList(); ?>
+    <?php $counts = $categories ? $block->getCategoryPostCounts($categories) : []; ?>
+    <?php $visibleCategories = $categories ? array_filter(iterator_to_array($categories), static fn ($category) => ($counts[$category->getId()] ?? 0) > 0) : []; ?>
+    <?php $useScrollableCard = $block->usesSidebarScrollableCard('category_sidebar'); ?>
+    <?php $visibleRows = $block->getSidebarScrollableCardRows('category_sidebar'); ?>
+    <?php if ($visibleCategories) : ?>
+        <div class="smcstylus-sidebar smcstylus_css">
+            <div class="row">
+                <div class="block-title col-xs-12 sidebar-categories">
+                    <p class="block-smcstylus-sidebar-heading" role="heading" aria-label="2"><?= $escaper->escapeHtml($block->helperData->getBlogConfig('sidebar/category_sidebar/title') ?: __('Categories')) ?></p>
+                </div>
+                <div class="col-xs-12">
+                    <?php if ($useScrollableCard) : ?>
+                    <div class="smcblog-taxonomy-scroll" tabindex="0" aria-label="<?= $escaper->escapeHtmlAttr(__('Categories')) ?>" style="--smcblog-visible-rows: <?= (int)$visibleRows ?>">
+                    <?php endif; ?>
+                        <ul class="block-content menu-categories">
+                            <?php foreach ($visibleCategories as $category) : ?>
+                                <li class="category-item">
+                                    <a class="list-categories" href="<?= $escaper->escapeUrl($block->getCategoryUrl($category->getUrlKey())) ?>">
+                                        <i class="ri-folder-open-line">&nbsp;&nbsp;</i>
+                                        <?= $escaper->escapeHtml(ucfirst($category->getName())) ?> (<?= (int)$counts[$category->getId()] ?>)
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php if ($useScrollableCard) : ?>
+                    </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    <?php endif; ?>
+<?php else : ?>
+    <?php $tree = $block->getTree(); ?>
+    <?php $treeHtml = $tree ? $block->getCategoryTreeHtml($tree) : ''; ?>
+    <?php $useScrollableCard = $block->usesSidebarScrollableCard('category_sidebar'); ?>
+    <?php $visibleRows = $block->getSidebarScrollableCardRows('category_sidebar'); ?>
+    <?php if ($treeHtml !== '') : ?>
+        <div class="smcstylus-sidebar smcstylus_css">
+            <div class="row">
+                <div class="block-title col-xs-12 sidebar-categories">
+                    <p class="block-smcstylus-sidebar-heading" role="heading" aria-label="2"><?= $escaper->escapeHtml($block->helperData->getBlogConfig('sidebar/category_sidebar/title') ?: __('Categories')) ?></p>
+                </div>
+                <div class="col-xs-12">
+                    <?php if ($useScrollableCard) : ?>
+                    <div class="smcblog-taxonomy-scroll" tabindex="0" aria-label="<?= $escaper->escapeHtmlAttr(__('Categories')) ?>" style="--smcblog-visible-rows: <?= (int)$visibleRows ?>">
+                    <?php endif; ?>
+                        <?= /* @noEscape */ $treeHtml ?>
+                    <?php if ($useScrollableCard) : ?>
+                    </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            require(['SMCstylus_Blog/js/categorytree'], function () {
+            });
+        </script>
+    <?php endif; ?>
+<?php endif; ?>

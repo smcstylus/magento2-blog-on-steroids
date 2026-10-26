@@ -1,0 +1,79 @@
+<?php
+/**
+ * SMCstylus_Blog – Template: a category's form and its tabs.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/**
+ * Also answers the tree when a category is opened in place.
+ *
+ * Taken out, as nothing in the blog's form matched them: a warning dialog
+ * about URL rewrites keyed to data-ui-ids of the catalog's category form, and
+ * an iframe the form never posted to. `$('active_tab_id')` - Prototype's way
+ * of finding an element by id - ran under jQuery, which read it as a tag
+ * name, so the open tab was never remembered across a save.
+ *
+ * @var \SMCstylus\Blog\Block\Adminhtml\Category\Edit\Form $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$parentId = (int)$block->getParentCategoryId();
+$categoryId = (int)$block->getCategoryId();
+$postsGrid = $block->getLayout()->getBlock('smcstylus_blog_category_edit_tab_post');
+$tabs = $block->isAjax() ? $block->getLayout()->getBlock('tabs') : false;
+// Post id => position, as an object even when empty: the widget keys it by id.
+$selected = json_decode((string)$block->getPostsJson());
+$init = ['*' => ['Magento_Catalog/catalog/category/assign-products' => [
+    'selectedProducts' => is_object($selected) ? $selected : new \stdClass(),
+    'gridJsObjectName' => $postsGrid ? $postsGrid->getJsObjectName() : '',
+]]];
+?>
+<div data-mage-init='{"floatingHeader": {}}' class="page-actions">
+    <?= $block->getAdditionalButtonsHtml() ?>
+</div>
+<?= $block->getTabsHtml() ?>
+<form id="category_edit_form" name="category-edit-form" method="post" enctype="multipart/form-data"
+      action="<?= $escaper->escapeUrl($block->getSaveUrl()) ?>">
+    <div class="no-display">
+        <input name="form_key" type="hidden" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+        <input type="hidden" name="active_tab_id" id="active_tab_id" value=""/>
+        <?php if ($parentId) : ?>
+            <input type="hidden" name="parent" value="<?= /* @noEscape */ $parentId ?>"/>
+        <?php endif; ?>
+        <?php if ($categoryId) : ?>
+            <input type="hidden" name="category_id" value="<?= /* @noEscape */ $categoryId ?>"/>
+        <?php endif; ?>
+        <input type="hidden" name="selected_products" id="in_category_products" value=""/>
+        <script type="text/x-magento-init"><?= /* @noEscape */ json_encode($init, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+    </div>
+    <div id="category_tab_content"></div>
+</form>
+<script>
+    require(['jquery', 'mage/mage', 'mage/backend/tabs'], function ($) {
+        'use strict';
+
+        var tabsId = <?= /* @noEscape */ json_encode($tabs ? (string)$tabs->getId() : '') ?>,
+            activeTab = document.getElementById('active_tab_id'),
+            anchor;
+
+        $('#category_edit_form')
+            .mage('categoryForm', {refreshUrl: <?= /* @noEscape */ json_encode($block->getRefreshPathUrl(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>})
+            .mage('validation', {
+                submitHandler: function (form) {
+                    form.submit();
+                    window.displayLoadingMask();
+                }
+            });
+
+        if (tabsId && activeTab) {
+            anchor = $('#' + tabsId).tabs('activeAnchor');
+            if (anchor.length) {
+                activeTab.value = anchor.prop('id');
+            }
+            activeTab.tabsJsObject = $('#' + tabsId);
+        }
+    });
+</script>

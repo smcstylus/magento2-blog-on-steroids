@@ -1,0 +1,182 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog – Dependency Injection Config.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!--Grid collection-->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="smcstylus_blog_post_listing_data_source" xsi:type="string">SMCstylus\Blog\Model\ResourceModel\Post\Grid\Collection</item>
+                <item name="smcstylus_blog_post_bin_listing_data_source" xsi:type="string">SMCstylus\Blog\Model\ResourceModel\Post\Grid\BinCollection</item>
+                <item name="smcstylus_blog_tag_listing_data_source" xsi:type="string">SMCstylus\Blog\Model\ResourceModel\Tag\Grid\Collection</item>
+                <item name="smcstylus_blog_category_listing_data_source" xsi:type="string">SMCstylus\Blog\Model\ResourceModel\Category\Grid\Collection</item>
+                <item name="smcstylus_blog_topic_listing_data_source" xsi:type="string">SMCstylus\Blog\Model\ResourceModel\Topic\Grid\Collection</item>
+                <item name="smcstylus_blog_comment_listing_data_source" xsi:type="string">SMCstylus\Blog\Model\ResourceModel\Comment\Grid\Collection</item>
+                <item name="smcstylus_blog_author_listing_data_source" xsi:type="string">SMCstylus\Blog\Model\ResourceModel\Author\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\Blog\Model\ResourceModel\Author\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">smcstylus_blog_author</argument>
+            <argument name="resourceModel" xsi:type="string">SMCstylus\Blog\Model\ResourceModel\Author</argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\Blog\Model\ResourceModel\Post\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">smcstylus_blog_post</argument>
+            <argument name="resourceModel" xsi:type="string">SMCstylus\Blog\Model\ResourceModel\Post</argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\Blog\Model\ResourceModel\Tag\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">smcstylus_blog_tag</argument>
+            <argument name="resourceModel" xsi:type="string">SMCstylus\Blog\Model\ResourceModel\Tag</argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\Blog\Model\ResourceModel\Topic\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">smcstylus_blog_topic</argument>
+            <argument name="resourceModel" xsi:type="string">SMCstylus\Blog\Model\ResourceModel\Topic</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\App\Rss\RssManagerInterface">
+        <arguments>
+            <argument name="dataProviders" xsi:type="array">
+                <item name="blog_posts" xsi:type="string">SMCstylus\Blog\Block\Post\Rss\Lists</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <preference for="SMCstylus\Blog\Api\Data\PostInterface" type="SMCstylus\Blog\Model\Post" />
+    <preference for="SMCstylus\Blog\Api\Data\CommentInterface" type="SMCstylus\Blog\Model\Comment" />
+    <preference for="SMCstylus\Blog\Api\Data\TagInterface" type="SMCstylus\Blog\Model\Tag" />
+    <preference for="SMCstylus\Blog\Api\Data\CategoryInterface" type="SMCstylus\Blog\Model\Category" />
+    <preference for="SMCstylus\Blog\Api\Data\TopicInterface" type="SMCstylus\Blog\Model\Topic" />
+    <preference for="SMCstylus\Blog\Api\Data\AuthorInterface" type="SMCstylus\Blog\Model\Author" />
+    <preference for="SMCstylus\Blog\Api\Data\BlogConfigInterface" type="SMCstylus\Blog\Model\BlogConfig" />
+    <preference for="SMCstylus\Blog\Api\Data\MonthlyArchiveInterface" type="SMCstylus\Blog\Model\MonthlyArchive" />
+    <preference for="SMCstylus\Blog\Api\Data\Config\GeneralInterface" type="SMCstylus\Blog\Model\Config\General" />
+    <preference for="SMCstylus\Blog\Api\Data\Config\SidebarInterface" type="SMCstylus\Blog\Model\Config\Sidebar" />
+    <preference for="SMCstylus\Blog\Api\Data\Config\SeoInterface" type="SMCstylus\Blog\Model\Config\Seo" />
+    <preference for="SMCstylus\Blog\Api\PostRepositoryInterface" type="SMCstylus\Blog\Model\Api\PostRepository"/>
+    <preference for="SMCstylus\Blog\Api\CategoryRepositoryInterface" type="SMCstylus\Blog\Model\Api\CategoryRepository"/>
+    <preference for="SMCstylus\Blog\Api\TagRepositoryInterface" type="SMCstylus\Blog\Model\Api\TagRepository"/>
+    <preference for="SMCstylus\Blog\Api\TopicRepositoryInterface" type="SMCstylus\Blog\Model\Api\TopicRepository"/>
+    <preference for="SMCstylus\Blog\Api\CommentRepositoryInterface" type="SMCstylus\Blog\Model\Api\CommentRepository"/>
+    <preference for="SMCstylus\Blog\Api\AuthorRepositoryInterface" type="SMCstylus\Blog\Model\Api\AuthorRepository"/>
+    <preference for="SMCstylus\Blog\Api\BlogInformationInterface" type="SMCstylus\Blog\Model\Api\BlogInformation"/>
+
+    <preference for="SMCstylus\Blog\Api\Data\SearchResult\PostSearchResultInterface" type="SMCstylus\Blog\Model\ResourceModel\Post\Collection" />
+    <preference for="SMCstylus\Blog\Api\Data\SearchResult\CategorySearchResultInterface" type="SMCstylus\Blog\Model\ResourceModel\Category\Collection" />
+    <preference for="SMCstylus\Blog\Api\Data\SearchResult\TagSearchResultInterface" type="SMCstylus\Blog\Model\ResourceModel\Tag\Collection" />
+    <preference for="SMCstylus\Blog\Api\Data\SearchResult\TopicSearchResultInterface" type="SMCstylus\Blog\Model\ResourceModel\Topic\Collection" />
+    <preference for="SMCstylus\Blog\Api\Data\SearchResult\CommentSearchResultInterface" type="SMCstylus\Blog\Model\ResourceModel\Comment\Collection" />
+
+    <!-- Blog Data Helper with ModuleLoggerTrait (Tier 1.2) -->
+    <type name="SMCstylus\Blog\Helper\Data">
+        <arguments>
+            <argument name="loggerManager" xsi:type="object">SMCstylus\MainCore\Logger\LoggerManager</argument>
+        </arguments>
+    </type>
+
+    <!-- Blog Frontend Block with ModuleLoggerTrait (Tier 1.2) -->
+    <!-- Blog Frontend Block with DataProviders (Tier 3.2) -->
+    <type name="SMCstylus\Blog\Block\Frontend">
+        <arguments>
+            <argument name="loggerManager" xsi:type="object">SMCstylus\MainCore\Logger\LoggerManager</argument>
+            <argument name="postInfoProvider" xsi:type="object">SMCstylus\Blog\Block\Frontend\DataProvider\PostInfoProvider</argument>
+            <argument name="imageProvider" xsi:type="object">SMCstylus\Blog\Block\Frontend\DataProvider\ImageProvider</argument>
+        </arguments>
+    </type>
+
+    <!-- ============================================================
+         Keyword search on the admin listings
+
+         Each listing gets its own provider, differing only in the
+         fields the search box matches against. See
+         SMCstylus\Blog\Ui\DataProvider\SearchableDataProvider.
+         ============================================================ -->
+    <virtualType name="SMCstylusBlogPostSearchProvider" type="SMCstylus\Blog\Ui\DataProvider\SearchableDataProvider">
+        <arguments>
+            <argument name="searchFields" xsi:type="array">
+                <item name="name" xsi:type="string">name</item>
+                <item name="url_key" xsi:type="string">url_key</item>
+                <item name="short_description" xsi:type="string">short_description</item>
+                <item name="meta_title" xsi:type="string">meta_title</item>
+                <item name="meta_keywords" xsi:type="string">meta_keywords</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="SMCstylusBlogCategorySearchProvider" type="SMCstylus\Blog\Ui\DataProvider\SearchableDataProvider">
+        <arguments>
+            <argument name="searchFields" xsi:type="array">
+                <item name="name" xsi:type="string">name</item>
+                <item name="url_key" xsi:type="string">url_key</item>
+                <item name="description" xsi:type="string">description</item>
+                <item name="meta_title" xsi:type="string">meta_title</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="SMCstylusBlogTagSearchProvider" type="SMCstylus\Blog\Ui\DataProvider\SearchableDataProvider">
+        <arguments>
+            <argument name="searchFields" xsi:type="array">
+                <item name="name" xsi:type="string">name</item>
+                <item name="url_key" xsi:type="string">url_key</item>
+                <item name="description" xsi:type="string">description</item>
+                <item name="meta_title" xsi:type="string">meta_title</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="SMCstylusBlogTopicSearchProvider" type="SMCstylus\Blog\Ui\DataProvider\SearchableDataProvider">
+        <arguments>
+            <argument name="searchFields" xsi:type="array">
+                <item name="name" xsi:type="string">name</item>
+                <item name="url_key" xsi:type="string">url_key</item>
+                <item name="description" xsi:type="string">description</item>
+                <item name="meta_title" xsi:type="string">meta_title</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="SMCstylusBlogAuthorSearchProvider" type="SMCstylus\Blog\Ui\DataProvider\SearchableDataProvider">
+        <arguments>
+            <argument name="searchFields" xsi:type="array">
+                <item name="name" xsi:type="string">name</item>
+                <item name="url_key" xsi:type="string">url_key</item>
+                <item name="email" xsi:type="string">main_table.email</item>
+                <item name="short_description" xsi:type="string">main_table.short_description</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="SMCstylusBlogCommentSearchProvider" type="SMCstylus\Blog\Ui\DataProvider\SearchableDataProvider">
+        <arguments>
+            <argument name="searchFields" xsi:type="array">
+                <item name="content" xsi:type="string">main_table.content</item>
+                <item name="user_name" xsi:type="string">main_table.user_name</item>
+                <item name="user_email" xsi:type="string">main_table.user_email</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- The blog's home page, posts and categories in Magento's XML sitemap. -->
+    <type name="Magento\Sitemap\Model\ItemProvider\Composite">
+        <arguments>
+            <argument name="itemProviders" xsi:type="array">
+                <item name="smcstylusBlogProvider" xsi:type="object">SMCstylus\Blog\Model\Sitemap\ItemProvider</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

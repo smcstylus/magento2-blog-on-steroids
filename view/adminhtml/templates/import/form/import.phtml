@@ -1,0 +1,204 @@
+<?php
+/**
+ * SMCstylus_Blog – Admin Import Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Adminhtml\Import\Edit\Import;
+use Magento\Framework\Escaper;
+
+/** @var Import $block */
+/** @var Escaper $escaper */
+?>
+<script>
+    require(['jquery'], function ($) {
+        var dataImport         = {},
+            defaultTablePrefix = ['wp_', 'm1_', 'm2_', 'mageplaza_'],
+            imagePathHint      = [
+                '*Please copy the <b>wp_content/uploads</b> folder to <b>pub/media/wysiwyg/</b> folder for post image content <br>' +
+                '*Please copy the <b>wp_content/uploads</b> folder to <b>pub/media/smcstylus/blog/post/</b> folder for post image banner <br>',
+                '*Please copy the <b>media</b> folder to <b>pub/media/</b> folder',
+                '*Please copy the <b>pub/media/magefan_blog</b> folder to <b>pub/media/smcstylus/blog/post/</b> folder for post image banner ',
+                '*Images are stored in <b>pub/media/mageplaza/blog/</b>. Copy this folder to <b>pub/media/smcstylus/blog/post/</b> for post banners.'
+            ];
+
+        smcstylusBlogImport = {
+            typeSelector: <?= /** noEscape */ $block->getTypeSelector() ?>,
+            initImportFieldsSet: function () {
+                for (var i = 0; i < this.typeSelector.length; i++){
+                    if ($('#import_type').val() === this.typeSelector[i]) {
+                        this.showFieldSet('#' + this.typeSelector[i] + '_fieldset');
+                        dataImport = {
+                            type: this.typeSelector[i],
+                            importName: '#' + this.typeSelector[i] + '_import_name',
+                            dbName: '#' + this.typeSelector[i] + '_db_name',
+                            userName: '#' + this.typeSelector[i] + '_user_name',
+                            pwd: '#' + this.typeSelector[i] + '_db_password',
+                            host: '#' + this.typeSelector[i] + '_db_host',
+                            tablePrefix: '#' + this.typeSelector[i] + '_table_prefix',
+                            behaviourSelector: '#' + this.typeSelector[i] + '_import_behaviour',
+                            expandBehaviourSelector: '#' + this.typeSelector[i] + '_import_behaviour_expand'
+                        };
+
+                        $(dataImport.tablePrefix).val(defaultTablePrefix[i]);
+                        $("#" + this.typeSelector[i] + "_import_image_path").html(imagePathHint[i]);
+                        $("#" + this.typeSelector[i] + "_db_name").addClass('required-entry');
+                        $("#" + this.typeSelector[i] + "_user_name").addClass('required-entry');
+                        $("#" + this.typeSelector[i] + "_db_host").addClass('required-entry');
+                    } else {
+                        this.hideFieldSet('#' + this.typeSelector[i] + '_fieldset');
+                        $("#" + this.typeSelector[i] + "_db_name").removeClass('required-entry');
+                        $("#" + this.typeSelector[i] + "_user_name").removeClass('required-entry');
+                        $("#" + this.typeSelector[i] + "_db_host").removeClass('required-entry');
+                    }
+                }
+            },
+
+            initExpandBehaviour: function () {
+                if ($(dataImport.behaviourSelector).attr("value") === 'update') {
+                    $(dataImport.expandBehaviourSelector).parent().parent().removeClass('hidden');
+                } else {
+                    $(dataImport.expandBehaviourSelector).parent().parent().addClass('hidden');
+                }
+            },
+
+            showFieldSet: function (selector) {
+                $(selector).show();
+            },
+
+            hideFieldSet: function (selector) {
+                $(selector).hide();
+            },
+
+            initImportCheckConnection: function () {
+                if ($('#edit_form').valid()) {
+                    $('body').loader('show');
+                    var url = '<?= $escaper->escapeUrl($block->getUrl(
+                        'smcstylus_blog/import/validate',
+                        ['form_key' => $block->getFormKey()]
+                    )) ?>';
+                    $.ajax({
+                        url: url,
+                        data: {
+                            type: dataImport.type,
+                            import_name: $(dataImport.importName).val(),
+                            database: $(dataImport.dbName).val(),
+                            user_name: $(dataImport.userName).val(),
+                            password: $(dataImport.pwd).val(),
+                            host: $(dataImport.host).val(),
+                            table_prefix: $(dataImport.tablePrefix).val(),
+                            behaviour: $(dataImport.behaviourSelector).val(),
+                            expand_behaviour: $(dataImport.expandBehaviourSelector).val()
+                        },
+                        cache: false,
+                        success: function (result) {
+                            var messageHtml;
+                            if (result.status === 'false') {
+                                messageHtml = '<?= $block->getMessagesHtml(
+                                    'adderror',
+                                    'False connection. Please check the credentials and try again!'
+                                ) ?>';
+                                $(".message-error").hide();
+                                $(messageHtml).appendTo($(".page-columns"));
+                                $(".message-success").hide();
+                            } else {
+                                messageHtml = '<?= $block->getMessagesHtml(
+                                    'addsuccess',
+                                    'Connect successfully. To start import process press "Import" button'
+                                    . $block->getImportButtonHtml()
+                                ) ?>';
+                                $(".message-success").hide();
+                                $(messageHtml).appendTo($(".page-columns"));
+                                $(".message-error").hide();
+                            }
+                        },
+                        complete: function () {
+                            $('body').loader('hide');
+                        }
+                    });
+                }
+            },
+
+            autodetectMageplaza: function () {
+                var self    = this;
+                var $btn    = $('#btn_mageplaza_autodetect');
+                var $result = $('#mageplaza_autodetect_result');
+
+                $btn.prop('disabled', true).find('span').text('<?= $escaper->escapeJs(__('Detecting…')) ?>');
+                $result.html('');
+
+                $.ajax({
+                    url: '<?= $escaper->escapeUrl($block->getUrl(
+                        'smcstylus_blog/import/autodetect',
+                        ['form_key' => $block->getFormKey()]
+                    )) ?>',
+                    type: 'GET',
+                    cache: false,
+                    success: function (res) {
+                        if (!res.found) {
+                            $result.html(
+                                '<p style="color:#e22626;margin-top:4px;">'
+                                + '<?= $escaper->escapeJs(__('Not found: ')) ?>'
+                                + (res.message || '')
+                                + '</p>'
+                            );
+                        } else {
+                            // Pre-fill connection fields
+                            $('#mageplaza_better_blog_db_host').val(res.db_host || 'localhost');
+                            $('#mageplaza_better_blog_db_name').val(res.db_name || '');
+                            $('#mageplaza_better_blog_user_name').val(res.db_user || '');
+                            $('#mageplaza_better_blog_table_prefix').val(res.table_prefix || 'mageplaza_');
+
+                            // Build counts summary
+                            var counts = res.counts || {};
+                            var summary = '';
+                            $.each(counts, function (k, v) {
+                                summary += '<b>' + v + '</b> ' + k + '&nbsp;&nbsp;';
+                            });
+
+                            $result.html(
+                                '<p style="color:#185b00;margin-top:4px;">'
+                                + '<?= $escaper->escapeJs(__('Found: ')) ?>'
+                                + summary
+                                + '<br><?= $escaper->escapeJs(__('Connection fields have been filled in. Click "Check Connection" to proceed.')) ?>'
+                                + '</p>'
+                            );
+                        }
+                    },
+                    error: function () {
+                        $result.html(
+                            '<p style="color:#e22626;margin-top:4px;"><?= $escaper->escapeJs(__('Autodetect request failed. Please try again.')) ?></p>'
+                        );
+                    },
+                    complete: function () {
+                        $btn.prop('disabled', false).find('span').text('<?= $escaper->escapeJs(__('Autodetect Mageplaza Data')) ?>');
+                    }
+                });
+            },
+
+            importAction: function () {
+                $('body').loader('show');
+                $.ajax({
+                    url: '<?= $escaper->escapeUrl($block->getUrl(
+                        'smcstylus_blog/import/import',
+                        ['form_key' => $block->getFormKey()]
+                    ))?>',
+                    cache: false,
+                    success: function (result) {
+                        var statisticMessage = result.statistic;
+                        $(".message-success").hide();
+                        $(".message-error").hide();
+                        $(statisticMessage).appendTo($(".page-columns"));
+                    },
+                    complete: function () {
+                        $('body').loader('hide');
+                    }
+                });
+            }
+        };
+    });
+</script>

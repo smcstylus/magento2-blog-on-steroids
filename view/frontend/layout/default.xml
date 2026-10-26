@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog – Frontend Layout.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="customer_account_navigation">
+            <block class="Magento\Customer\Block\Account\SortLinkInterface" name="author-link" ifconfig="smcblog/general/enabled">
+                <arguments>
+                    <argument name="path" xsi:type="string">smcstylus_blog/author/signup</argument>
+                    <argument name="label" xsi:type="string" translate="true">My Blog</argument>
+                    <argument name="sortOrder" xsi:type="number">200</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <referenceBlock name="footer_links">
+            <block class="SMCstylus\Blog\Block\Html\Footer" name="smcstylus_blog_footer_link" template="SMCstylus_Blog::html/footer.phtml" after="-"/>
+        </referenceBlock>
+        <!-- Where the Articles About This Product widget can go: under the theme's similar
+             products (Porto's pattern.related) on a product page. Declared here rather than
+             in catalog_product_view.xml; empty, it renders nothing on any page. -->
+        <referenceContainer name="main.content">
+            <container name="smcstylus.blog.product.posts" label="Under Similar Products (Blog)"
+                       after="pattern.related"/>
+        </referenceContainer>
+    </body>
+</page>

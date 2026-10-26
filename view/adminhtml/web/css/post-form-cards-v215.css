@@ -1,0 +1,1181 @@
+/**
+ * SMCstylus_Blog – Post form card layout.
+ *
+ * Organised card by card, each with its own section keyed by the
+ * fieldset id, so any card can be adjusted without touching the rest.
+ *
+ * The page stays white; each card is white with a light grey header
+ * row, a content row, and - where it has actions - a light grey
+ * footer row. 20px between cards, 4px corners like the Related panel.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/* ============================================================
+   1. THE THREE-COLUMN PAGE
+   ============================================================ */
+
+/* Magento already reserves its dark navigation rail. This grid only
+   controls the usable page area: tabs/products, writing, publish. */
+.page-layout-admin-2columns-left .page-columns:has(#post-selected-products-container) {
+    display: grid;
+    grid-template-columns: clamp(280px, 23vw, 390px) minmax(0, 1fr);
+    column-gap: clamp(20px, 2.4vw, 42px);
+    margin-left: 0;
+}
+
+.page-layout-admin-2columns-left .page-columns:has(#post-selected-products-container) > .main-col {
+    grid-column: 2;
+    min-width: 0;
+    width: auto;
+    float: none;
+}
+
+.page-layout-admin-2columns-left .page-columns:has(#post-selected-products-container) > .side-col {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: stretch;
+    width: auto;
+    margin-left: 0;
+    float: none;
+}
+
+.smc-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 18vw, 320px);
+    column-gap: clamp(20px, 2.4vw, 42px);
+    align-items: start;
+    background: transparent;
+    padding: 20px;
+}
+
+/* The tab and Magento's form wrapper are layout containers, not cards. */
+.ui-tabs-panel.smc-post-panel,
+.ui-tabs-panel:has(.smc-form-grid),
+.entry-edit.form-inline.smc-form-grid {
+    border: 0 !important;
+    outline: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+.smc-form-grid,
+#smc-form-side {
+    overflow: visible !important;
+}
+
+/* the tab panel wraps the form in 20px padding of its own, which
+   pushed the columns below the tab list; swallowing it makes all
+   three columns start at the same height */
+.ui-tabs-panel.smc-post-panel > .smc-form-grid,
+.ui-tabs-panel > .smc-form-grid {
+    margin: -21px -20px -20px;
+}
+
+.smc-form-grid > fieldset {
+    grid-column: 1;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 20px;
+}
+
+#smc-form-side {
+    grid-column: 2;
+    grid-row: 1 / span 40;
+    position: sticky;
+    top: 20px;
+}
+
+@media (max-width: 1279px) {
+    .page-layout-admin-2columns-left .page-columns:has(#post-selected-products-container) {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 24px;
+    }
+
+    .page-layout-admin-2columns-left .page-columns:has(#post-selected-products-container) > .side-col {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .page-layout-admin-2columns-left .page-columns:has(#post-selected-products-container) > .main-col {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .smc-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #smc-form-side {
+        grid-column: 1;
+        grid-row: auto;
+        position: static;
+    }
+
+    .page-columns #post-selected-products-container.smc-related-panel {
+        position: static;
+    }
+}
+
+/* Left navigation mirrors the compact neutral tabs from the mockup. */
+#post_tabs.admin__page-nav {
+    min-height: 191px;
+    padding-top: 10px;
+    border: 0;
+    background: #f1f1f1;
+}
+
+#post_tabs .admin__page-nav-items {
+    margin: 0;
+    padding: 0;
+}
+
+#post_tabs .admin__page-nav-item {
+    height: 57px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#post_tabs .admin__page-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 57px;
+    margin: 0;
+    padding: 0 18px;
+    border: 0;
+    color: #57534f;
+    background: transparent;
+    font-weight: 400;
+}
+
+#post_tabs .admin__page-nav-item:hover .admin__page-nav-link {
+    color: #302e2c;
+    background: #f7f7f7;
+}
+
+#post_tabs .admin__page-nav-item._active .admin__page-nav-link,
+#post_tabs .admin__page-nav-item.ui-state-active .admin__page-nav-link {
+    color: #302e2c;
+    background: #fff;
+    font-weight: 600;
+}
+
+#post_tabs .admin__page-nav-item._active .admin__page-nav-link::before,
+#post_tabs .admin__page-nav-item.ui-state-active .admin__page-nav-link::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 7px;
+    width: 3px;
+    background: #e46110;
+    content: '';
+}
+
+/* Related products keeps its real sortable/remove controls; only its
+   geometry is normalized to the approved left card. */
+.page-columns #post-selected-products-container.smc-related-panel {
+    height: 476px;
+    margin: 20px 0 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #c7c7c7;
+    border-radius: 0;
+    background: #fff;
+}
+
+.page-columns #post-selected-products-container .smc-related-panel__head {
+    height: 39px;
+    padding: 0 15px;
+    border-bottom: 1px solid #e3e3e3;
+    align-items: center;
+}
+
+.page-columns #post-selected-products-container .smc-related-panel__count {
+    min-width: 1ch;
+    margin-left: auto;
+    color: #77736f;
+    font-size: 11px;
+    font-weight: 400;
+    text-align: right;
+}
+
+.page-columns #post-selected-products-container .smc-related-panel__hint {
+    height: 38px;
+    margin: 0;
+    padding: 10px 15px 7px;
+    font-size: 10px;
+}
+
+.page-columns #post-selected-products-container .selected-products-list {
+    height: 397px;
+    margin: 0 9px 0 15px;
+    padding: 0 6px 0 0;
+    overflow-y: auto;
+}
+
+.page-columns #post-selected-products-container .selected-product-item {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 18px;
+    gap: 9px;
+    align-items: center;
+    height: 52px;
+    margin: 0 0 5px;
+    padding: 5px;
+    border: 1px solid #e3e3e3;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.page-columns #post-selected-products-container .selected-product-item .thumbnail {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+}
+
+.page-columns #post-selected-products-container .selected-product-item .product-name {
+    font-size: 10.5px;
+}
+
+.page-columns #post-selected-products-container .selected-product-item .remove-action {
+    padding: 0;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* ============================================================
+   2. SHARED CARD CHROME
+   Hard reset first: whatever the admin theme draws on fieldsets
+   (borders, blue bars, gradients) is zeroed, and the card look is
+   painted once, on the card root.
+   ============================================================ */
+
+fieldset.admin__fieldset.smc-card,
+.smc-form-grid fieldset.smc-card {
+    border: 0 !important;
+    box-shadow: none !important;
+    background-image: none !important;
+}
+
+fieldset.admin__fieldset.smc-card::before,
+fieldset.admin__fieldset.smc-card::after,
+fieldset.admin__fieldset.smc-card > legend::before,
+fieldset.admin__fieldset.smc-card > legend::after {
+    display: none !important;
+}
+
+fieldset.admin__fieldset.smc-card {
+    --smc-card-gutter: 16px;
+    --smc-card-spread: 32px;
+    --smc-card-offset: -16px;
+    --smc-card-header-gap: 14px;
+    background: #fff !important;
+    border: 1px solid #c7c7c7 !important;
+    border-radius: 0 !important;
+    box-sizing: border-box;
+    display: block !important;
+    min-height: 0 !important;
+    height: auto;
+    padding: 0 16px 14px !important;
+    margin: 0 0 25px !important;
+    position: relative;
+    overflow: visible !important;
+}
+
+/* Magento's multiselect menus are rendered inside their fieldset. Keep the
+   active card above the following cards so an open menu is never clipped or
+   painted underneath its neighbour. */
+.smc-form-grid .smc-card:focus-within,
+.smc-form-grid .smc-card:has(.admin__action-multiselect-wrap._active) {
+    z-index: 20;
+}
+
+#smc-form-side fieldset.admin__fieldset.smc-card {
+    --smc-card-gutter: 10px;
+    --smc-card-spread: 20px;
+    --smc-card-offset: -10px;
+    padding-right: var(--smc-card-gutter) !important;
+    padding-left: var(--smc-card-gutter) !important;
+}
+
+/* header row: light grey band, title left, fold arrows right;
+   admin-modern.css paints a 4px blue bar on legends with !important,
+   outranked here */
+.smc-form-grid .smc-card > legend,
+.smc-form-grid .smc-card > legend.admin__legend,
+.smc-form-grid .smc-card > .admin__legend,
+#smc-form-side .smc-card > legend {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box !important;
+    width: calc(100% + var(--smc-card-spread)) !important;
+    min-height: 53px;
+    margin: 0 var(--smc-card-offset) var(--smc-card-header-gap) !important;
+    padding: 0 15px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e3e3e3 !important;
+    border-left: 0 !important;
+    border-radius: 0;
+    background: #f9f9f9 !important;
+    background-image: none !important;
+    font-size: 14px;
+    font-weight: 600;
+    color: #303030;
+    cursor: pointer;
+}
+
+.smc-card > legend span,
+.smc-card > .admin__legend span {
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    color: #303030 !important;
+}
+
+.smc-card-content > br:first-child {
+    display: none;
+}
+
+.smc-card-content {
+    /* A fieldset legend excludes inline content from its own row. Without
+       clearing it, short first labels (Meta Title, Layout) fit beside the
+       legend and leak into the column gap while wider controls wrap below. */
+    clear: both;
+    display: block;
+    min-width: 0;
+    overflow: visible;
+}
+
+/* the fold arrows */
+.smc-card-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 36px;
+    margin: 0 -10px 0 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-family: 'Admin Icons';
+    font-size: 12px;
+    color: #9b9b9b;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.smc-card-toggle:hover,
+.smc-card-toggle:focus {
+    border: 0;
+    color: #57534f;
+    background: transparent;
+    box-shadow: none;
+}
+
+.smc-card-toggle:focus-visible {
+    outline: 2px solid #4b70eb;
+    outline-offset: -4px;
+}
+
+.smc-card-toggle::before {
+    content: '\e62b';
+}
+
+.smc-card-toggle::after {
+    content: '\e628';
+    opacity: .45;
+}
+
+.smc-card--closed .smc-card-toggle::before {
+    opacity: .45;
+}
+
+.smc-card--closed .smc-card-toggle::after {
+    opacity: 1;
+}
+
+.smc-card--closed > .smc-card-content {
+    display: none !important;
+}
+
+fieldset.admin__fieldset.smc-card.smc-card--closed {
+    --smc-card-header-gap: 0;
+    height: 55px !important;
+    min-height: 55px !important;
+    padding-bottom: 0 !important;
+}
+
+/* note wrappers stretch, so action rows can reach both card edges */
+.smc-card .admin__field-value,
+.smc-card .control-value {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+/* ============================================================
+   3. CENTRE COLUMN, PLAIN FIELDS (Title, URL Key, Content, Short
+      Description) - no card, labels above, full width
+   ============================================================ */
+
+#post_base_fieldset {
+    border: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+}
+
+#post_base_fieldset > legend,
+#post_base_fieldset > .admin__legend {
+    display: none !important;
+}
+
+.smc-form-grid .admin__field {
+    display: block;
+    margin: 0 0 14px !important;
+}
+
+.smc-form-grid .admin__field-label,
+.smc-form-grid .admin__field > .label {
+    float: none !important;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    text-align: left !important;
+    padding: 0 0 5px !important;
+    margin: 0 !important;
+    font-weight: 400;
+}
+
+.smc-form-grid .admin__field-control,
+.smc-form-grid .admin__field > .control {
+    float: none !important;
+    display: block;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+#post_base_fieldset input[type="text"],
+#post_base_fieldset textarea {
+    width: 100% !important;
+}
+
+#post_short_description {
+    height: 98px;
+}
+
+#post_post_content {
+    height: 335px;
+    min-height: 335px;
+    margin: 0;
+    border: 1px solid #c7c7c7;
+    border-top: 0;
+    border-radius: 0;
+    font-size: 14px;
+    line-height: 1.18;
+}
+
+#post_base_fieldset .admin__control-wysiwig {
+    width: 100%;
+}
+
+/* These are Magento's original editor buttons. Their native secure
+   listeners stay on the nodes; this only makes them one attached header. */
+#buttonspost_post_content.buttons-set {
+    display: flex;
+    align-items: center;
+    min-height: 45px;
+    margin: 0;
+    padding: 5px 7px;
+    border: 1px solid #c7c7c7;
+    border-bottom: 0;
+    background: #f5f7f7;
+}
+
+#buttonspost_post_content.buttons-set button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    min-height: 34px;
+    margin: 0 8px 0 0;
+    padding: 0 14px;
+    border: 1px solid #2b2926;
+    border-radius: 1px;
+    color: #fff;
+    background: #363430;
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-shadow: none;
+}
+
+#buttonspost_post_content.buttons-set button span {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    background: none;
+}
+
+#buttonspost_post_content.buttons-set button:hover {
+    border-color: #524e48;
+    color: #fff;
+    background: #524e48;
+}
+
+#buttonspost_post_content.buttons-set button:active {
+    border-color: #262522;
+    color: #fff;
+    background: #262522;
+}
+
+#buttonspost_post_content.buttons-set button:focus-visible {
+    outline: 2px solid #4b70eb;
+    outline-offset: 2px;
+}
+
+#togglepost_post_content {
+    min-width: 145px;
+}
+
+#buttonspost_post_content .action-add-widget {
+    min-width: 123px;
+}
+
+#buttonspost_post_content .action-add-image {
+    min-width: 117px;
+}
+
+#post_base_fieldset .admin__control-wysiwig .tox-tinymce,
+#post_base_fieldset .admin__control-wysiwig .mce-tinymce {
+    width: 100% !important;
+    margin-top: 0 !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+}
+
+/* ============================================================
+   4. CARD: CATEGORIES  (#post_categories_fieldset)
+      header / chips / grey footer with the blue button at the right
+   ============================================================ */
+
+#post_categories_fieldset .admin__field-label,
+#post_categories_fieldset .admin__field > .label {
+    display: none !important;
+}
+
+#post_categories_fieldset .admin__control-grouped {
+    display: block !important;
+}
+
+#post_categories_fieldset .admin__control-grouped > .admin__field:first-child {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+#post_categories_fieldset > .smc-card-content > .admin__field,
+#post_topics_fieldset > .smc-card-content > .admin__field,
+#post_tags_fieldset > .smc-card-content > .admin__field {
+    margin-bottom: 0 !important;
+}
+
+#post_categories_fieldset,
+#post_topics_fieldset,
+#post_tags_fieldset {
+    padding-bottom: 0 !important;
+}
+
+/* Magento's fieldset/legend layout reserves a 14px anonymous row after the
+   custom renderer. Pull that row out of the card so the grey action footer
+   meets the bottom border instead of leaving a white strip underneath. */
+#post_categories_fieldset > .smc-card-content,
+#post_topics_fieldset > .smc-card-content,
+#post_tags_fieldset > .smc-card-content {
+    margin-bottom: -14px;
+}
+
+#post_categories_fieldset .admin__field-group-additional {
+    display: flex;
+    justify-content: flex-end;
+    width: calc(100% + 32px) !important;
+    margin: 16px -16px 0 !important;
+    padding: 10px 16px;
+    background: #f6f7f7;
+    border-top: 1px solid #e6e6e6;
+    border-radius: 0 0 4px 4px;
+}
+
+#post_categories_fieldset .admin__field-group-additional .admin__field-control {
+    width: auto !important;
+}
+
+#post_categories_fieldset .admin__field-group-additional button {
+    width: auto !important;
+    white-space: nowrap;
+    padding: 7px 16px;
+    background: #4b70eb;
+    border-color: #4b70eb;
+    color: #fff;
+}
+
+#post_categories_fieldset .admin__field-group-additional button:hover {
+    background: #335eef;
+    border-color: #335eef;
+}
+
+/* ============================================================
+   5. CARD: TOPICS  (#post_topics_fieldset) - same as Categories
+   ============================================================ */
+
+#post_topics_fieldset .admin__field-label,
+#post_topics_fieldset .admin__field > .label {
+    display: none !important;
+}
+
+#post_topics_fieldset .admin__control-grouped {
+    display: block !important;
+}
+
+#post_topics_fieldset .admin__control-grouped > .admin__field:first-child {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+#post_topics_fieldset .admin__field-group-additional {
+    display: flex;
+    justify-content: flex-end;
+    width: calc(100% + 32px) !important;
+    margin: 16px -16px 0 !important;
+    padding: 10px 16px;
+    background: #f6f7f7;
+    border-top: 1px solid #e6e6e6;
+    border-radius: 0 0 4px 4px;
+}
+
+#post_topics_fieldset .admin__field-group-additional .admin__field-control {
+    width: auto !important;
+}
+
+#post_topics_fieldset .admin__field-group-additional button {
+    width: auto !important;
+    white-space: nowrap;
+    padding: 7px 16px;
+    background: #4b70eb;
+    border-color: #4b70eb;
+    color: #fff;
+}
+
+#post_topics_fieldset .admin__field-group-additional button:hover {
+    background: #335eef;
+    border-color: #335eef;
+}
+
+/* ============================================================
+   6. CARD: TAGS  (#post_tags_fieldset) - same as Categories
+   ============================================================ */
+
+#post_tags_fieldset .admin__field-label,
+#post_tags_fieldset .admin__field > .label {
+    display: none !important;
+}
+
+#post_tags_fieldset .admin__control-grouped {
+    display: block !important;
+}
+
+#post_tags_fieldset .admin__control-grouped > .admin__field:first-child {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+#post_tags_fieldset .admin__field-group-additional {
+    display: flex;
+    justify-content: flex-end;
+    width: calc(100% + 32px) !important;
+    margin: 16px -16px 0 !important;
+    padding: 10px 16px;
+    background: #f6f7f7;
+    border-top: 1px solid #e6e6e6;
+    border-radius: 0 0 4px 4px;
+}
+
+#post_tags_fieldset .admin__field-group-additional .admin__field-control {
+    width: auto !important;
+}
+
+#post_tags_fieldset .admin__field-group-additional button {
+    width: auto !important;
+    white-space: nowrap;
+    padding: 7px 16px;
+    background: #4b70eb;
+    border-color: #4b70eb;
+    color: #fff;
+}
+
+#post_tags_fieldset .admin__field-group-additional button:hover {
+    background: #335eef;
+    border-color: #335eef;
+}
+
+/* ============================================================
+   7. CARD: SEO  (#post_seo_fieldset)
+      labels above, full-width inputs, notes underneath
+   ============================================================ */
+
+#post_seo_fieldset input[type="text"],
+#post_seo_fieldset textarea {
+    width: 100% !important;
+}
+
+#post_seo_fieldset textarea {
+    height: 110px;
+}
+
+#post_seo_fieldset .admin__field-note {
+    max-width: 100%;
+}
+
+/* ============================================================
+   8. CARD: PUBLISH  (#post_publish_fieldset)
+      Save Draft left / Preview right, outline blue;
+      every label sits above its full-width control;
+      footer: Move to Bin link left, blue Publish right
+   ============================================================ */
+
+#post_publish_fieldset {
+    padding: 0 10px !important;
+}
+
+#post_publish_fieldset .admin__field {
+    display: block !important;
+    margin: 0 0 10px !important;
+}
+
+#post_publish_fieldset .admin__field-label,
+#post_publish_fieldset .admin__field > .label {
+    display: block !important;
+    padding: 0 0 6px !important;
+    margin: 0 !important;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: left !important;
+    float: none !important;
+    width: 100% !important;
+}
+
+#post_publish_fieldset .admin__field-control,
+#post_publish_fieldset .admin__field > .control {
+    min-width: 0;
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+#post_publish_fieldset .admin__field-control input,
+#post_publish_fieldset .admin__field-control select {
+    width: 100%;
+    min-height: 33px;
+    border-color: #c7c7c7;
+    border-radius: 0;
+}
+
+/* The date picker button is a sibling of the input. Keep both inside the
+   card instead of letting a 100%-wide input push the calendar icon out. */
+#post_publish_fieldset .field-publish_date .admin__field-control {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 34px;
+    align-items: stretch;
+}
+
+#post_publish_fieldset .field-publish_date .admin__field-control > #post_publish_date {
+    grid-column: 1;
+    min-width: 0;
+}
+
+#post_publish_fieldset .field-publish_date .ui-datepicker-trigger {
+    position: static !important;
+    grid-column: 2;
+    width: 34px !important;
+    height: 33px !important;
+    margin: 0 !important;
+    inset: auto !important;
+}
+
+#post_publish_fieldset select[multiple] {
+    height: 210px;
+    min-height: 210px;
+}
+
+#post_publish_fieldset .admin__field.no-label {
+    display: block !important;
+}
+
+#post_publish_fieldset .field-selected_products_positions_holder {
+    display: none !important;
+}
+
+#post_publish_fieldset .field-translation_group_id .admin__field-note {
+    display: none;
+}
+
+.smc-pub-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    height: 39px;
+    padding: 0;
+    width: 100%;
+}
+
+.smc-pub-actions button {
+    height: 39px;
+    padding: 0 16px;
+    background: #fff;
+    border: 1px solid #4b70eb;
+    color: #4b70eb;
+    border-radius: 1px;
+}
+
+.smc-pub-actions button:hover {
+    background: #4b70eb;
+    border-color: #4b70eb;
+    color: #fff;
+}
+
+#post_publish_fieldset .admin__field.field-smc_publish_footer {
+    margin: 0 !important;
+}
+
+.smc-pub-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: calc(100% + 20px);
+    min-height: 56px;
+    margin: 6px -10px 0;
+    padding: 0 10px;
+    background: #f5f7f7;
+    border-top: 1px solid #e3e3e3;
+    border-radius: 0;
+}
+
+.smc-pub-footer a {
+    color: #e02b27;
+}
+
+.smc-pub-footer button {
+    min-width: 73px;
+    height: 39px;
+    background: #4b70eb;
+    border-color: #4b70eb;
+    color: #fff;
+}
+
+.smc-pub-footer button:hover {
+    background: #335eef;
+    border-color: #335eef;
+    color: #fff;
+}
+
+/* ============================================================
+   9. CARD: FEATURED IMAGE  (#post_image_fieldset)
+      the image field spans the card, label hidden (the header
+      already names it)
+   ============================================================ */
+
+#post_image_fieldset .admin__field {
+    display: block !important;
+    margin: 0 !important;
+}
+
+#post_image_fieldset {
+    padding: 0 10px !important;
+}
+
+#post_image_fieldset .admin__field-label,
+#post_image_fieldset .admin__field > .label {
+    display: none !important;
+}
+
+#post_image_fieldset .admin__field-control,
+#post_image_fieldset .admin__field > .control {
+    float: none !important;
+    display: block;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+#post_image_fieldset .smc-image-control {
+    position: relative;
+}
+
+#post_image_fieldset .smc-image-control > #post_image {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+#post_image_fieldset .smc-image-control > .delete-image {
+    display: none;
+}
+
+.smc-image-ui {
+    width: 100%;
+}
+
+.smc-image-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 145px;
+    overflow: hidden;
+    border: 2px dashed #aaa;
+    background: #fff;
+}
+
+.smc-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    color: #4e4b48;
+    background: #fff;
+}
+
+.smc-image-placeholder::before {
+    margin-bottom: 20px;
+    color: #2299ce;
+    content: '\e63c';
+    font-family: 'Admin Icons';
+    font-size: 35px;
+    line-height: 1;
+}
+
+.smc-image-placeholder:hover,
+.smc-image-placeholder:focus {
+    color: #4e4b48;
+    background: #fafafa;
+}
+
+.smc-image-note {
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.smc-image-existing-preview,
+.smc-image-existing-preview img,
+.smc-image-local-preview {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.smc-image-existing-preview {
+    display: block;
+}
+
+.smc-image-existing-preview img,
+.smc-image-local-preview {
+    object-fit: contain;
+}
+
+.smc-image-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+}
+
+.smc-image-actions button,
+.smc-image-actions .smc-image-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    color: #4b70eb;
+    background: transparent;
+    font-family: 'Admin Icons';
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.smc-image-actions button:hover,
+.smc-image-actions button:focus,
+.smc-image-actions .smc-image-add:hover,
+.smc-image-actions .smc-image-add:focus {
+    color: #335eef;
+    background: transparent;
+}
+
+.smc-image-actions button:disabled {
+    color: #b8b8b8;
+    opacity: 1;
+    cursor: default;
+}
+
+.smc-image-add::before {
+    content: '\e61d';
+}
+
+.smc-image-remove::before {
+    content: '\e620';
+}
+
+.smc-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ============================================================
+   10. CARD: DISCUSSION  (#post_discussion_fieldset)
+       visual checkboxes synchronize the real Magento selects
+   ============================================================ */
+
+#post_discussion_fieldset .admin__field {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px !important;
+}
+
+#post_discussion_fieldset .admin__field-label,
+#post_discussion_fieldset .admin__field > .label {
+    flex: 0 0 92px;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-weight: 400;
+    text-align: right !important;
+    float: none !important;
+    width: auto !important;
+}
+
+#post_discussion_fieldset .admin__field-control,
+#post_discussion_fieldset .admin__field > .control {
+    flex: 1 1 auto;
+    min-width: 0;
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+#post_discussion_fieldset select {
+    width: 100%;
+}
+
+#post_discussion_fieldset.smc-discussion-ready {
+    padding: 0 10px 9px !important;
+}
+
+#post_discussion_fieldset .smc-discussion-enhanced {
+    display: block !important;
+    min-height: 22px;
+    margin: 0 !important;
+}
+
+#post_discussion_fieldset .smc-discussion-enhanced > .admin__field-label,
+#post_discussion_fieldset .smc-discussion-enhanced > .label,
+#post_discussion_fieldset .smc-discussion-enhanced select {
+    display: none !important;
+}
+
+#post_discussion_fieldset .smc-discussion-enhanced .admin__field-control,
+#post_discussion_fieldset .smc-discussion-enhanced > .control {
+    width: 100% !important;
+}
+
+.smc-discussion-toggle {
+    display: inline-grid;
+    grid-template-columns: 14px auto;
+    column-gap: 7px;
+    align-items: end;
+    min-height: 22px;
+    color: #5c5955;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 14px;
+    cursor: pointer;
+}
+
+.smc-discussion-toggle input {
+    display: block;
+    align-self: end;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: #4b70eb;
+}
+
+.smc-discussion-toggle span {
+    display: block;
+    line-height: 14px;
+}
+
+/* ============================================================
+   11. CARD: DESIGN  (#post_design_fieldset)
+       "Layout" follows the same label-above-control rhythm
+   ============================================================ */
+
+#post_design_fieldset .admin__field {
+    display: block !important;
+    margin: 0 0 10px !important;
+}
+
+#post_design_fieldset .admin__field-label,
+#post_design_fieldset .admin__field > .label {
+    display: block !important;
+    padding: 0 0 6px !important;
+    margin: 0 !important;
+    font-weight: 400;
+    text-align: left !important;
+    float: none !important;
+    width: 100% !important;
+}
+
+#post_design_fieldset .admin__field-control,
+#post_design_fieldset .admin__field > .control {
+    min-width: 0;
+    float: none !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+#post_design_fieldset select {
+    width: 100%;
+}

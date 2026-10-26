@@ -1,0 +1,205 @@
+<?php
+/**
+ * SMCstylus_Blog – REST API keys.
+ *
+ * @var \SMCstylus\Blog\Block\Adminhtml\Apikey\Index $block
+ * @var \Magento\Framework\Escaper $escaper
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+$fresh = $block->consumeFreshKey();
+$keys = $block->getKeys();
+?>
+<div id="smc-apikey-screen" class="smc-page smc-apikey">
+    <?php if (!$block->isApiEnabled()): ?>
+        <div class="smc-section">
+            <div class="smc-panel smc-apikey-notice">
+                <i class="ri-alert-line"></i>
+                <p>
+                    <?= $escaper->escapeHtml(__('The REST API is switched off, so every route answers 404 and no key works. Keys can still be prepared here.')) ?>
+                    <a href="<?= $escaper->escapeUrl($block->getConfigUrl()) ?>"><?= $escaper->escapeHtml(__('Open the configuration')) ?></a>
+                </p>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <div class="smc-section">
+        <h3><?= $escaper->escapeHtml(__('Generate a key')) ?></h3>
+
+        <div class="smc-panel smc-apikey-generate">
+            <p class="smc-apikey-lead">
+                <?= $escaper->escapeHtml(__('One key per thing that calls the API. Name it so you can tell which is which later, and give it an expiry you will remember to renew.')) ?>
+            </p>
+
+            <form id="smc-apikey-form" action="<?= $escaper->escapeUrl($block->getSaveUrl()) ?>" method="post">
+                <input name="form_key" type="hidden" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+
+                <div class="smc-field">
+                    <label for="smc-apikey-label"><?= $escaper->escapeHtml(__('Name')) ?></label>
+                    <input type="text" id="smc-apikey-label" name="label" required="required" maxlength="255"
+                           placeholder="<?= $escaper->escapeHtmlAttr(__('for example: mobile app')) ?>"/>
+                    <small><?= $escaper->escapeHtml(__('So a single integration can be revoked later without stopping the rest.')) ?></small>
+                </div>
+
+                <div class="smc-field smc-field--narrow">
+                    <label for="smc-apikey-expires-in"><?= $escaper->escapeHtml(__('Expires')) ?></label>
+                    <select id="smc-apikey-expires-in" name="expires_in">
+                        <?php foreach ($block->getExpiryOptions() as $option): ?>
+                            <option value="<?= $escaper->escapeHtmlAttr($option['value']) ?>"
+                                <?= (string)$option['value'] === '90' ? ' selected="selected"' : '' ?>>
+                                <?= $escaper->escapeHtml($option['label']) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <small><?= $escaper->escapeHtml(__('A key that never expires outlives whoever knew about it.')) ?></small>
+                </div>
+
+                <div class="smc-field smc-field--narrow" id="smc-apikey-expires-on-row" style="display:none">
+                    <label for="smc-apikey-expires-on"><?= $escaper->escapeHtml(__('Expiry date')) ?></label>
+                    <input type="date" id="smc-apikey-expires-on" name="expires_on"/>
+                </div>
+
+                <button type="submit" class="smc-btn smc-btn--primary">
+                    <i class="ri-key-2-line"></i><?= $escaper->escapeHtml(__('Generate key')) ?>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="smc-section">
+        <h3><?= $escaper->escapeHtml(__('Keys')) ?></h3>
+
+        <div class="smc-panel smc-apikey-list">
+            <?php if (!$keys->getSize()): ?>
+                <p class="smc-apikey-lead">
+                    <?= $escaper->escapeHtml(__('No keys yet. Generate one above, and read')) ?>
+                    <a href="<?= $escaper->escapeUrl($block->getHelpUrl()) ?>"><?= $escaper->escapeHtml(__('Help > API / REST')) ?></a>
+                    <?= $escaper->escapeHtml(__('for how to send it.')) ?>
+                </p>
+            <?php else: ?>
+                <table class="smc-apikey-table">
+                    <thead>
+                        <tr>
+                            <th><?= $escaper->escapeHtml(__('Name')) ?></th>
+                            <th><?= $escaper->escapeHtml(__('Key')) ?></th>
+                            <th><?= $escaper->escapeHtml(__('Status')) ?></th>
+                            <th><?= $escaper->escapeHtml(__('Expires')) ?></th>
+                            <th><?= $escaper->escapeHtml(__('Last used')) ?></th>
+                            <th><?= $escaper->escapeHtml(__('Generated')) ?></th>
+                            <th class="smc-apikey-table__actions"><?= $escaper->escapeHtml(__('Actions')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($keys as $key): ?>
+                            <tr>
+                                <td><strong><?= $escaper->escapeHtml($key->getLabel()) ?></strong></td>
+                                <td><code><?= $escaper->escapeHtml($key->getMaskedKey()) ?></code></td>
+                                <td>
+                                    <span class="smc-apikey-status smc-apikey-status--<?= $escaper->escapeHtmlAttr($key->isActive() ? 'active' : ($key->isRevoked() ? 'revoked' : 'expired')) ?>">
+                                        <?= $escaper->escapeHtml($key->getStatusLabel()) ?>
+                                    </span>
+                                </td>
+                                <td><?= $escaper->escapeHtml($key->getExpiresAt() ? $block->formatMoment($key->getExpiresAt()) : __('Never')) ?></td>
+                                <td><?= $escaper->escapeHtml($block->formatMoment($key->getLastUsedAt())) ?></td>
+                                <td>
+                                    <?= $escaper->escapeHtml($block->formatMoment($key->getCreatedAt())) ?>
+                                    <?php if ($key->getCreatedBy()): ?>
+                                        <small><?= $escaper->escapeHtml(__('by %1', $key->getCreatedBy())) ?></small>
+                                    <?php endif; ?>
+                                </td>
+                                <td class="smc-apikey-table__actions">
+                                    <?php if (!$key->getRevokedAt()): ?>
+                                        <form class="smc-apikey-rotate" action="<?= $escaper->escapeUrl($block->getSaveUrl()) ?>" method="post">
+                                            <input name="form_key" type="hidden" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+                                            <input type="hidden" name="key_id" value="<?= (int)$key->getId() ?>"/>
+                                            <input type="hidden" name="label" value="<?= $escaper->escapeHtmlAttr($key->getLabel()) ?>"/>
+                                            <input type="hidden" name="rotate" value="1"/>
+                                            <input type="hidden" name="expires_in" value="<?= $key->getExpiresAt() ? '90' : '0' ?>"/>
+                                            <button type="submit" class="smc-btn"
+                                                    data-smc-rotate-name="<?= $escaper->escapeHtmlAttr($key->getLabel()) ?>">
+                                                <?= $escaper->escapeHtml(__('New key')) ?>
+                                            </button>
+                                        </form>
+                                        <form class="smc-apikey-act" action="<?= $escaper->escapeUrl($block->getRevokeUrl((int)$key->getId())) ?>" method="post">
+                                            <input name="form_key" type="hidden" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+                                            <button type="submit" class="smc-apikey-danger"
+                                                    data-smc-confirm="<?= $escaper->escapeHtmlAttr(__('Revoke "%1"? Anything still sending it stops working immediately.', $key->getLabel())) ?>">
+                                                <?= $escaper->escapeHtml(__('Revoke')) ?>
+                                            </button>
+                                        </form>
+                                    <?php else: ?>
+                                        <form class="smc-apikey-act" action="<?= $escaper->escapeUrl($block->getDeleteUrl((int)$key->getId())) ?>" method="post">
+                                            <input name="form_key" type="hidden" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+                                            <button type="submit" class="smc-apikey-danger"
+                                                    data-smc-confirm="<?= $escaper->escapeHtmlAttr(__('Remove the record of "%1"? Its history goes with it.', $key->getLabel())) ?>">
+                                                <?= $escaper->escapeHtml(__('Remove record')) ?>
+                                            </button>
+                                        </form>
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+
+                <p class="smc-apikey-foot">
+                    <?= $escaper->escapeHtml(__('"New key" keeps the name and replaces what the caller sends. A revoked key stops working at once; its record is kept so there is a trace of what existed and when it was last used.')) ?>
+                </p>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
+
+<div id="smc-apikey-confirm" class="smc-apikey-modal" style="display:none">
+    <p id="smc-apikey-confirm-text"></p>
+</div>
+
+<?php if ($fresh !== null): ?>
+    <div id="smc-apikey-reveal" class="smc-apikey-modal" style="display:none">
+        <p>
+            <strong><?= $escaper->escapeHtml(__('Copy it now.')) ?></strong>
+            <?= $escaper->escapeHtml(__('Only a digest of it is stored, so this is the one time it can be shown. If you lose it, generate another.')) ?>
+        </p>
+
+        <div class="smc-apikey-reveal">
+            <code id="smc-apikey-fresh-value"><?= $escaper->escapeHtml($fresh) ?></code>
+            <button type="button" id="smc-apikey-copy" class="smc-btn">
+                <i class="ri-file-copy-line"></i><span><?= $escaper->escapeHtml(__('Copy')) ?></span>
+            </button>
+        </div>
+
+        <p id="smc-apikey-copied" class="smc-apikey-copied" style="display:none"></p>
+
+        <p class="smc-apikey-ack">
+            <label>
+                <input type="checkbox" id="smc-apikey-acknowledged"/>
+                <?= $escaper->escapeHtml(__('I have stored this key somewhere safe')) ?>
+            </label>
+        </p>
+    </div>
+<?php endif; ?>
+
+<script>
+    require(['SMCstylus_Blog/js/api-key-screen'], function (screen) {
+        'use strict';
+
+        screen(<?= /* @noEscape */ json_encode([
+            'hasFreshKey' => $fresh !== null,
+            'copiedText' => (string)__('Copied to the clipboard.'),
+            'selectText' => (string)__('Selected - copy it with your keyboard.'),
+            'revealTitle' => (string)__('Your new key'),
+            'generateTitle' => (string)__('Generate a key?'),
+            'generateText' => (string)__('A new key will be created and shown to you once. Nothing that already works is affected.'),
+            'rotateTitle' => (string)__('Replace this key?'),
+            'rotateText' => (string)__('A new key will be generated for "%1" and shown to you once. The key it uses now stops working immediately, so change the client in the same maintenance window.'),
+            'revokeTitle' => (string)__('Revoke this key?'),
+            'okText' => (string)__('OK'),
+            'cancelText' => (string)__('Cancel'),
+            'doneText' => (string)__('Done'),
+        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
+    });
+</script>

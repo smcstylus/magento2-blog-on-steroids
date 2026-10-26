@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="editor"/>
+    <head>
+        <css src="SMCstylus_Blog::css/post/edit/post.css"/>
+        <css src="SMCstylus_Blog::css/post-product-panel.css"/>
+        <css src="SMCstylus_Blog::css/post-form-cards-v215.css"/>
+    </head>
+    <head>
+        <css src="SMCstylus_Blog::css/admin-modern.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Backend\Block\Template"
+                   name="smcstylus_blog_post_store_terms"
+                   template="SMCstylus_Blog::post/store-terms.phtml"/>
+            <block class="Magento\Backend\Block\Template"
+                   name="smcstylus_blog_post_form_cards"
+                   template="SMCstylus_Blog::post/form-cards.phtml"/>
+        </referenceContainer>
+        <referenceBlock name="page.actions.toolbar">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="smcstylus_blog_post_edit_buttons"
+                   template="SMCstylus_Blog::post/edit-buttons.phtml"
+                   before="-"/>
+        </referenceBlock>
+        <referenceContainer name="content">
+            <block class="SMCstylus\Blog\Block\Adminhtml\Post\Edit" name="smcstylus_blog_post_edit"/>
+        </referenceContainer>
+        <referenceContainer name="left">
+            <block class="SMCstylus\Blog\Block\Adminhtml\Post\Edit\Tabs" name="smcstylus_blog_post_tabs">
+                <block class="SMCstylus\Blog\Block\Adminhtml\Post\Edit\Tab\Post" name="smcstylus_blog_post_edit_tab_post"/>
+                <block class="SMCstylus\Blog\Block\Adminhtml\Post\Edit\Tab\Product" name="smcstylus_blog_post_edit_tab_product"/>
+                <block class="SMCstylus\Blog\Block\Adminhtml\Post\Edit\Tab\History" name="smcstylus_blog_post_edit_tab_history"/>
+                <action method="addTab">
+                    <argument name="name" xsi:type="string">post</argument>
+                    <argument name="block" xsi:type="string">smcstylus_blog_post_edit_tab_post</argument>
+                </action>
+                <action method="addTab">
+                    <argument name="name" xsi:type="string">product</argument>
+                    <argument name="block" xsi:type="string">smcstylus_blog_post_edit_tab_product</argument>
+                </action>
+                <action method="addTab">
+                    <argument name="name" xsi:type="string">history</argument>
+                    <argument name="block" xsi:type="string">smcstylus_blog_post_edit_tab_history</argument>
+                </action>
+            </block>
+            <!-- The related products panel sits under the tab navigation so
+                 the selection stays in sight on every tab. Its value lives in
+                 the form's hidden selected_products_positions input. -->
+            <block class="SMCstylus\Blog\Block\Adminhtml\Post\Edit\Tab\SelectedProducts"
+                   name="smcstylus_blog_post_selected_products"
+                   after="smcstylus_blog_post_tabs"/>
+        </referenceContainer>
+    </body>
+</page>

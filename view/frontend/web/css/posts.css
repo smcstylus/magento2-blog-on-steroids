@@ -1,0 +1,521 @@
+/**
+ * SMCstylus_Blog – Post Grid & Carousel Styling.
+ *
+ * Shared styling for post carousels and grid layouts
+ * (Recent, Popular, Related posts)
+ * Fluid responsive design that adapts to screen size
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/* ============================================================
+ * Post View Container - Grid gutter compensation
+ * ============================================================ */
+.smcstylus_css.post-view {
+    margin-right: -15px;
+    margin-left: -15px;
+}
+
+/* ============================================================
+ * Block Related Container - Proper layout
+ * ============================================================ */
+.block-blog-related {
+    width: 100%;
+    overflow: hidden;
+    clear: both;
+}
+
+.block-blog-related.recent-list,
+.block-blog-related.topic-list,
+.block-blog-related.products-same-post {
+    margin-bottom: 30px;
+}
+
+/* ============================================================
+ * Post Grid Container - Fluid 4 columns
+ * ============================================================ */
+.smc-posts-grid,
+.smc-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 30px;
+    auto-rows: 1fr;
+    overflow: hidden;
+}
+
+/* ============================================================
+ * Grid Item - Equal heights (Posts)
+ * ============================================================ */
+.smc-post-grid-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.smc-post-grid-item .post-item-wraper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* ============================================================
+ * Products Grid Items
+ * ============================================================ */
+.smc-products-grid .product-item,
+.smc-products-grid .product,
+.smc-products-grid .item {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100%;
+}
+
+.smc-products-grid .product-item-info,
+.smc-products-grid .product-info {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100%;
+}
+
+/* ============================================================
+ * Post Image Wrapper - Responsive aspect ratio
+ * ============================================================ */
+.post-image-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f5f5f5;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.post-image-wrapper a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Main Blog-list fallback: preserve the list thumbnail bounds. */
+.post-list-body .post-image .smcblog-post-image-placeholder,
+.post-list-body .post-image img[src*="smcstylus-blog-on-steroids-no-image.svg"] {
+    max-width: 256px;
+    max-height: 250px;
+    object-fit: contain;
+}
+
+.smcblog-list-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin: 0 0 2.4rem;
+    padding: 1.4rem 1.6rem;
+    border: 1px solid #dfe7ee;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f5fafb 0%, #fff 70%);
+    box-shadow: 0 8px 24px rgba(31, 41, 55, .07);
+}
+
+.smcblog-list-filter__summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.smcblog-list-filter__count {
+    color: inherit;
+    font: inherit;
+}
+
+.smcblog-list-filter__actions,
+.smcblog-list-filter__limit {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+}
+
+.smcblog-list-filter__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 0;
+    padding: 4px 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #fff;
+    color: #334155;
+    font-weight: 400;
+    text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.smcblog-list-filter__button:hover,
+.smcblog-list-filter__button:focus {
+    border-color: #1abc9c;
+    color: #117864;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.smcblog-list-filter__button.active {
+    border-color: #1abc9c;
+    background: #1abc9c;
+    color: #fff;
+    font-weight: 700;
+}
+
+.smcblog-list-filter select {
+    min-width: 4.5rem;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+@media (max-width: 768px) {
+    .smcblog-list-filter,
+    .smcblog-list-filter__summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .smcblog-list-filter__actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* Article-content fallbacks retain the author-defined image frame at 50% opacity. */
+.post-post_content img[src*="smcstylus-blog-on-steroids-no-image.svg"] {
+    opacity: 0.5;
+}
+
+.smc-post-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.post-image-wrapper:hover .smc-post-image {
+    transform: scale(1.05);
+}
+
+/* ============================================================
+ * Post Info & Title - Unified sizing
+ * ============================================================ */
+.post-info-wraper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.smc-post-title {
+    margin: 0 !important;
+    padding: 0;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.4;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.smc-post-title a {
+    font-size: 1.2rem !important;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    display: block;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.smc-post-title a:hover {
+    color: #667eea;
+}
+
+/* ============================================================
+ * Carousel Styling - Equal height items
+ * ============================================================ */
+.smc-posts-carousel.owl-carousel {
+    margin-bottom: 30px;
+    width: 100%;
+    overflow-x: visible;
+}
+
+.smc-posts-carousel.owl-carousel .owl-stage-outer {
+    overflow: hidden;
+}
+
+/* Items layout - flex column with equal content stretch */
+.smc-posts-carousel.owl-carousel .item {
+    padding: 0 7.5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+}
+
+.smc-posts-carousel.owl-carousel .post-item-wraper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.smc-posts-carousel.owl-carousel .post-image-wrapper,
+.smc-posts-carousel.owl-carousel .post-info-wraper {
+    flex-shrink: 0;
+}
+
+.smc-posts-carousel.owl-carousel .post-info-wraper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.smc-posts-carousel.owl-carousel .post-image-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f5f5f5;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.smc-posts-carousel.owl-carousel .smc-post-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.smc-posts-carousel.owl-carousel .post-image-wrapper:hover .smc-post-image {
+    transform: scale(1.05);
+}
+
+.smc-posts-carousel.owl-carousel .smc-post-title {
+    margin: 0 !important;
+    padding: 0;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.4;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.smc-posts-carousel.owl-carousel .smc-post-title a {
+    font-size: 1.2rem !important;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    display: block;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.smc-posts-carousel.owl-carousel .smc-post-title a:hover {
+    color: #667eea;
+}
+
+/* ============================================================
+ * Owl Carousel Controls
+ * ============================================================ */
+.smc-posts-carousel.owl-carousel .owl-nav {
+    margin-top: 15px;
+}
+
+.smc-posts-carousel.owl-carousel .owl-nav button {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    color: #333;
+    padding: 8px 12px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.smc-posts-carousel.owl-carousel .owl-nav button:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.smc-posts-carousel.owl-carousel .owl-dots {
+    margin-top: 15px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.smc-posts-carousel.owl-carousel .owl-dot {
+    display: inline-block !important;
+    zoom: 1;
+}
+
+.smc-posts-carousel.owl-carousel .owl-dots .owl-dot span {
+    background: #ddd !important;
+    border-radius: 50%;
+    transition: background 0.2s ease;
+    display: block !important;
+    width: 10px !important;
+    height: 10px !important;
+    margin: 5px 7px !important;
+}
+
+.smc-posts-carousel.owl-carousel .owl-dots .owl-dot:hover span,
+.smc-posts-carousel.owl-carousel .owl-dots .owl-dot.active span {
+    background: #667eea !important;
+}
+
+/* ============================================================
+ * Post content links
+ * ============================================================ */
+.post-post_content a {
+    color: #e53935 !important;
+    text-decoration: none !important;
+    transition: color 0.3s ease, border-bottom-color 0.3s ease;
+    border-bottom: 2px solid transparent !important;
+    font-weight: 500 !important;
+}
+
+.post-post_content a:visited {
+    color: #e53935 !important;
+}
+
+.post-post_content a:hover {
+    color: #b71c1c !important;
+    border-bottom-color: #b71c1c !important;
+    text-decoration: none !important;
+}
+
+.post-post_content a:active {
+    color: #ff5252 !important;
+}
+
+.post-post_content .smcblog-callout {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid;
+    border-radius: 2px;
+}
+
+.post-post_content .smcblog-callout--tip {
+    border-color: #2c7da0;
+    background: #eef8fc;
+}
+
+.post-post_content .smcblog-callout--warning {
+    border-color: #c58016;
+    background: #fff8e8;
+}
+
+/* Keep the blog pager compact without affecting Magento pagers elsewhere. */
+.blog-pager-wrapper .pages strong.page,
+.blog-pager-wrapper .pages a.page,
+.blog-pager-wrapper .pages .action,
+.blog-pager-wrapper .pages .previous,
+.blog-pager-wrapper .pages .next {
+    line-height: normal !important;
+    height: auto !important;
+    font-size: 12px !important;
+}
+
+/* Keep taxonomy sidebars compact while preserving every category and topic. */
+.smcblog-taxonomy-scroll {
+    max-height: calc(var(--smcblog-visible-rows, 12) * 2.25rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-right: .35rem;
+}
+
+.smcblog-taxonomy-scroll .menu-categories {
+    margin: 0 !important;
+}
+
+.smcblog-taxonomy-scroll .category-item {
+    display: flex;
+    align-items: center;
+    min-height: 2.25rem;
+}
+
+.smcblog-taxonomy-scroll .list-categories {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Keep tag clouds compact while leaving up to 21 visual rows available. */
+.smcblog-tag-scroll {
+    max-height: calc(var(--smcblog-visible-rows, 12) * 2rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-right: .35rem;
+}
+
+/* Blog tab presentation formerly held in Blog > Advanced > Custom CSS. */
+.product.info.detailed .product.data.items > .item.title {
+    font-weight: 500;
+    font-size: 18px;
+    padding: 0 !important;
+    margin: 0;
+    color: #9eabac;
+    margin-top: 14px;
+}
+
+.product.info.detailed .product.data.items > .item.title > a:before {
+    content: "";
+    width: 0;
+    height: 0;
+    margin: 0 !important;
+    display: none;
+}
+
+.product.info.detailed .product.data.items > .item.title > .switch {
+    font-weight: 500;
+    font-size: 18px;
+    color: #9eabac;
+    margin-top: 0 !important;
+    text-align: center !important;
+}
+
+.product.data.items > .item.title:not(.disabled) > .switch:active,
+.product.data.items > .item.title.active > .switch,
+.product.data.items > .item.title.active > .switch:focus,
+.product.data.items > .item.title.active > .switch:hover {
+    margin-top: 0 !important;
+    text-align: center !important;
+    font-size: 18px !important;
+}
+
+@media screen and (min-width: 769px) {
+    #maincontent .smcstylus-sidebar .data.item.title .data.switch {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+/* Blog-only mobile content width; this stylesheet loads only on blog routes. */
+@media (max-width: 990px) {
+    main#maincontent {
+        position: relative;
+        box-sizing: border-box;
+        width: 90% !important;
+        margin: 0 auto;
+        padding: 0 10px 0 20px !important;
+    }
+}

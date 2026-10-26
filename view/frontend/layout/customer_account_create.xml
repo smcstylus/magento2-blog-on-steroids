@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog – Frontend Layout.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="fieldset.create.info.additional">
+            <block class="SMCstylus\Blog\Block\Frontend" ifconfig="smcblog/general/customer_approve" name="smcstylus_blog.author.create" as="smcstylus_blog.author.create" template="SMCstylus_Blog::author/create.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

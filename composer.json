@@ -1,0 +1,87 @@
+{
+    "name": "smcstylus/module-blog-on-steroids",
+    "description": "SMCstylus Blog on Steroids (Magento 2) – Full-featured blog extension for Magento 2 with posts, categories, tags, topics, authors, comments, RSS, widgets, and import tools.",
+    "type": "magento2-module",
+    "version": "3.50.8",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-catalog": "*",
+        "magento/module-cms": "*",
+        "magento/module-customer": "*",
+        "magento/module-store": "*",
+        "magento/module-theme": "*",
+        "smcstylus/module-main-core": ">=1.8.9"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "SMCstylus\\Blog\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Mihai Calin Simion",
+            "email": "simion.mihai.calin@gmail.com",
+            "homepage": "https://smcstylus.com",
+            "role": "Lead Developer"
+        },
+        {
+            "name": "SMCstylus Dev Team",
+            "homepage": "https://www.smcstylus.com/",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/smcstylus/magento2-blog-on-steroids/issues",
+        "source": "https://github.com/smcstylus/magento2-blog-on-steroids",
+        "docs": "https://github.com/smcstylus/magento2-blog-on-steroids#readme"
+    },
+    "homepage": "https://github.com/smcstylus/magento2-blog-on-steroids",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "map": [
+            [
+                "*",
+                "SMCstylus/Blog"
+            ]
+        ],
+        "smcstylus": {
+            "release_date": "2026-10-26",
+            "urls": {
+                "repository": "https://github.com/smcstylus/magento2-blog-on-steroids",
+                "product": "https://github.com/smcstylus/magento2-blog-on-steroids",
+                "support": "https://github.com/smcstylus/magento2-blog-on-steroids/issues"
+            },
+            "magento": {
+                "min": "2.4.5",
+                "maxTested": "2.4.6-p15"
+            },
+            "php": {
+                "min": "8.1",
+                "maxTested": "8.2"
+            },
+            "requires": [
+                "SMCstylus_MainCore>=1.8.9"
+            ],
+            "keywords": [
+                "magento2",
+                "blog",
+                "cms",
+                "posts",
+                "categories",
+                "tags",
+                "comments",
+                "rss",
+                "smcstylus",
+                "content management"
+            ]
+        }
+    }
+}

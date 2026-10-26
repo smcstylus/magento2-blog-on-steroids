@@ -1,0 +1,1055 @@
+Awaiting review,En attente
+ID,ID
+ID,ID
+%1 %2,%1 %2
+%1 (ID: %2),%1 (ID: %2)
+About the Author,À propos de l'auteur
+Action,Action
+Action not found.,Action non trouvée.
+Add custom CSS to the blog pages.,Ajouter du CSS personnalisé aux pages du blog.
+Add New Post,Ajouter un nouvel article
+Address,Adresse
+Address Information,Informations d'adresse
+Add to Cart,Ajouter au panier
+Add / Update,Ajouter / Mettre à jour
+Admin Menu Visibility,Visibilité du menu d'administration
+Advanced Settings,Paramètres avancés
+AheadWorks Blog [Magento 1],AheadWorks Blog [Magento 1]
+Allow Comment,Autoriser les commentaires
+Allow update content on existing URL-key,Autoriser la mise à jour du contenu pour une clé URL existante
+Allow Voting for Helpfulness,Autoriser le vote pour l'utilité
+All Store Views,Tous les affichages de magasin
+An error occurred while saving the template.,Une erreur s'est produite lors de l'enregistrement du modèle.
+Apply,Appliquer
+Apply to ALL categories:,Appliquer à TOUTES les catégories:
+Approved,Approuvé
+Archive,Archive
+Are you sure you want to delete this Category?,Êtes-vous sûr de vouloir supprimer cette catégorie?
+A total of %1 category(ies) have been updated.,Un total de %1 catégorie(s) a été mise à jour.
+A total of %1 post(s) have been updated.,Un total de %1 article(s) a été mis à jour.
+A total of %1 record(s) have been removed.,Un total de %1 enregistrement(s) a été supprimé.
+A total of %1 record(s) have been updated.,Un total de %1 enregistrement(s) a été mis à jour.
+A total of %1 tag(s) have been updated.,Un total de %1 balise(s) a été mise à jour.
+A total of %1 topic(s) have been updated.,Un total de %1 sujet(s) a été mis à jour.
+Author,Auteur
+Author Edited Successful,Auteur édité avec succès
+Author Info,Infos auteur
+Author Information,Informations sur l'auteur
+Author Management,Gestion des auteurs
+Author Page,Page de l'auteur
+Authors,Auteurs
+Author to delete was not found.,L'auteur à supprimer n'a pas été trouvé.
+Autodetect,Détection automatique
+Autodetect Mageplaza Data,Détection automatique des données Mageplaza
+Autodetect request failed. Please try again.,La demande de détection automatique a échoué. Réessayez.
+Avatar,Avatar
+Back,Retour
+Back to Categories,Retour aux catégories
+Back to Tags,Retour aux balises
+Back to Topics,Retour aux sujets
+Blog,Blog
+Blog Category to delete was not found.,La catégorie de blog à supprimer n'a pas été trouvée.
+Both Sidebars,Les deux barres latérales
+Browse...,Parcourir...
+By:,Par:
+Cancel,Annuler
+Cannot open uploaded file.,Impossible d'ouvrir le fichier chargé.
+"Can not make import, please check your table prefix OR import type and try again.","Impossible d'effectuer l'importation, veuillez vérifier votre préfixe de table ou votre type d'importation et réessayez."
+Categories,Catégories
+Categories:,Catégories:
+Category,Catégorie
+Category Data,Données de catégorie
+Category information,Informations de catégorie
+Category Information,Informations de catégorie
+Category Page,Page de catégorie
+Check Connection,Vérifier la connexion
+Click to check if Mageplaza Better Blog data exists in the current database and auto-fill the connection fields below.,Cliquez pour vérifier si les données Mageplaza Better Blog existent dans la base de données actuelle et remplissez automatiquement les champs de connexion ci-dessous.
+Cloud: Max Font Size (px),Cloud: Taille de police maximale (px)
+Cloud: Min Font Size (px),Cloud: Taille de police minimale (px)
+Comma-separated keywords for search engines.,Mots clés séparés par des virgules pour les moteurs de recherche.
+Comment,Commentaire
+Comment Details,Détails du commentaire
+Comment Information,Informations de commentaire
+Comments,Commentaires
+Comment to delete was not found.,Le commentaire à supprimer n'a pas été trouvé.
+Compare Products,Comparer les produits
+Confirm Password,Confirmer le mot de passe
+"Connection fields have been filled in. Click ""","Les champs de connexion ont été remplis. Cliquez sur """
+Contact,Contact
+Content,Contenu
+Content Export,Export de contenu
+Content Import,Import de contenu
+"Content import complete: %1 created, %2 updated.","Import de contenu terminé: %1 créé, %2 mis à jour."
+Create an Account,Créer un compte
+Create New Blog Category,Créer une nouvelle catégorie de blog
+Create New Post,Créer un nouvel article
+Create New Tag,Créer une nouvelle balise
+Create New Topic,Créer un nouveau sujet
+Create Tag,Créer une balise
+Created by Admin,Créé par Admin
+Create Topic,Créer un sujet
+CSV,CSV
+CSV File,Fichier CSV
+CSV file is empty or has no header row.,Le fichier CSV est vide ou n'a pas de ligne d'en-tête.
+"CSV import complete: %1 created, %2 updated.","Import CSV terminé: %1 créé, %2 mis à jour."
+CSV: relations use url_key (pipe-separated). JSON: relations use numeric IDs.,CSV: les relations utilisent url_key (séparées par des tuyaux). JSON: les relations utilisent des ID numériques.
+Custom,Personnalisé
+Custom CSS,CSS personnalisé
+Custom Date format,Format de date personnalisé
+Customer,Client
+Customer Register,Enregistrement du client
+Dark,Sombre
+Database Host,Hôte de base de données
+Database Name,Nom de la base de données
+Database Password,Mot de passe de la base de données
+Database User Name,Nom d'utilisateur de la base de données
+Date (newest first),Date (plus récent en premier)
+Date (oldest first),Date (plus ancien en premier)
+Date format,Format de date
+Default Comment,Commentaire par défaut
+Default: Next,Par défaut: Suivant
+Default: Per page,Par défaut: Par page
+Default: Posted in,Par défaut: Publié dans
+Default: Previous,Par défaut: Précédent
+Default: Read More,Par défaut: Lire la suite
+Default: There are no posts at this moment,Par défaut: Il n'y a pas d'articles en ce moment
+Delete,Supprimer
+Delete Category,Supprimer la catégorie
+Delete Image,Supprimer l'image
+Description,Description
+Design,Design
+Detecting…,Détection…
+Did you find it helpful?,Cela vous a-t-il été utile?
+Disable Completely,Désactiver complètement
+Disapproved,Désapprouvé
+Display Name,Nom d'affichage
+Display Name ,Nom d'affichage 
+Display Style,Style d'affichage
+Disqus Comment,Commentaire Disqus
+Download,Télécharger
+Drafts,Brouillons
+Duplicate,Dupliquer
+Edit,Éditer
+Edit Author ',Éditer l'auteur '
+Edit Comment,Éditer le commentaire
+Edit History,Éditer l'historique
+Edit History Post ',Éditer l'historique de l'article '
+Edit Post ',Éditer l'article '
+Edit Post History,Éditer l'historique de l'article
+Edit Tag ',Éditer la balise '
+Edit Template,Éditer le modèle
+Edit Template: %1,Éditer le modèle: %1
+Edit Topic ',Éditer le sujet '
+Email,E-mail
+Enable,Activer
+Entity Type,Type d'entité
+"Error updating category ""","Erreur lors de la mise à jour de la catégorie """
+"Error updating post ""","Erreur lors de la mise à jour de l'article """
+"Error updating tag ""","Erreur lors de la mise à jour de la balise """
+"Error updating topic ""","Erreur lors de la mise à jour du sujet """
+Excel XML,Excel XML
+Expected CSV columns:,Colonnes CSV attendues:
+Export,Exporter
+"Export all posts with tags, topics, categories and products as JSON.","Exporter tous les articles avec des balises, des sujets, des catégories et des produits au format JSON."
+Export Blog Data,Exporter les données du blog
+Export JSON,Exporter JSON
+"Export this post with all its relations (tags, topics, categories, products) as JSON.","Exportez cet article avec toutes ses relations (balises, sujets, catégories, produits) au format JSON."
+Export Type,Type d'exportation
+Facebook,Facebook
+Facebook Link,Lien Facebook
+Facebook URL,URL Facebook
+Failed to update store view.,Échec de la mise à jour de la vue du magasin.
+First Name,Prénom
+Font size for the least-used tag. Used only in Tag Cloud mode.,Taille de police pour la balise la moins utilisée. Utilisé uniquement en mode Tag Cloud.
+Font size for the most-used tag. Used only in Tag Cloud mode.,Taille de police pour la balise la plus utilisée. Utilisé uniquement en mode Tag Cloud.
+Found: ,Trouvé: 
+Full,Plein
+Full URL,URL complète
+General,Général
+Go to Home Page,Aller à la page d'accueil
+Grid,Grille
+Grid View,Affichage en grille
+Group,Groupe
+"Hold Ctrl/Cmd to select multiple store views. Select ""All Store Views"" to assign to all stores.","Maintenez Ctrl/Cmd pour sélectionner plusieurs vues de magasin. Sélectionnez ""Tous les affichages de magasin"" pour attribuer à tous les magasins."
+Home,Accueil
+"If <b>Yes</b>, content will be updated on posts with existing url-key. Select <b>No</b> to add a new post","Si <b>Oui</b>, le contenu sera mis à jour sur les articles avec une clé url existante. Sélectionnez <b>Non</b> pour ajouter un nouvel article"
+"If left empty, the post name will be used as meta title.","S'il est laissé vide, le nom de l'article sera utilisé comme titre meta."
+Image,Image
+Image Path Hint,Indice de chemin d'image
+Import,Importer
+Import Behaviour,Comportement d'importation
+Import Categories,Importer les catégories
+Import Categories from CSV,Importer les catégories à partir de CSV
+Import completed.,L'importation est terminée.
+Import completed. No new records to add.,L'importation est terminée. Aucun nouvel enregistrement à ajouter.
+"Import complete: %1 created, %2 updated.","Importation terminée: %1 créé, %2 mis à jour."
+Import failed: %1,L'importation a échoué: %1
+Import failed. Please check your file.,L'importation a échoué. Veuillez vérifier votre fichier.
+Import JSON,Importer JSON
+Import Setting,Paramètre d'importation
+Import Settings,Paramètres d'importation
+Import Tags,Importer les balises
+Import Tags from CSV,Importer les balises à partir de CSV
+Import Topics,Importer les sujets
+Import Topics from CSV,Importer les sujets à partir de CSV
+Import Type,Type d'importation
+In RSS,En RSS
+In stock,En stock
+Invalid author id %1,ID d'auteur invalide %1
+Invalid category id %1,ID de catégorie invalide %1
+Invalid form key.,Clé de formulaire invalide.
+Invalid form key. Please refresh the page.,Clé de formulaire invalide. Veuillez actualiser la page.
+Invalid JSON file.,Fichier JSON invalide.
+Invalid post id %1,ID d'article invalide %1
+Invalid tag id %1,ID de balise invalide %1
+Invalid topic id %1,ID de sujet invalide %1
+Item,Élément
+Item(s),Élément(s)
+Items %1 to %2 of %3 total,Éléments %1 à %2 sur %3 au total
+Just now,À l'instant
+"Label shown before author name (e.g., ""By:"").","Étiquette affichée avant le nom de l'auteur (par ex., ""Par:"")."
+"Label shown before tags list (e.g., ""Tags:"").","Étiquette affichée avant la liste des balises (par ex., ""Balises:"")."
+Last Name,Nom de famille
+Latest,Dernier
+Layout,Mise en page
+Learn More,En savoir plus
+Left,Gauche
+Left Sidebar,Barre latérale gauche
+Limit of Posts History,Limite de l'historique des articles
+Light,Léger
+Like,J'aime
+LIKE,J'AIME
+DISLIKE,JE N'AIME PAS
+List,Liste
+List Posts from %1,Articles de liste de %1
+List Post Translations,Traduire les articles de liste
+List: simple list of tags. Tag Cloud: tags sized by post count (more posts = larger tag).,Liste: liste simple de balises. Nuage de balises: balises dimensionnées par le nombre d'articles (plus d'articles = balise plus grande).
+List View,Affichage en liste
+Login,Connexion
+Long,Long
+MageFan Blog [Magento 2],MageFan Blog [Magento 2]
+Mageplaza Better Blog [Magento 2],Mageplaza Better Blog [Magento 2]
+Mageplaza Better Blog tables not found. Please run Autodetect first.,Les tables Mageplaza Better Blog introuvables. Veuillez d'abord exécuter Détection automatique.
+Mageplaza Better Blog tables were not found in the current database.,Les tables Mageplaza Better Blog n'ont pas été trouvées dans la base de données actuelle.
+Manage Categories,Gérer les catégories
+Marked as spam,Marqué comme spam
+Maximum 255 characters recommended for search engines.,Maximum 255 caractères recommandés pour les moteurs de recherche.
+Medium,Moyen
+Meta Description,Description Meta
+Meta Keywords,Mots-clés Meta
+Meta Robots,Meta Robots
+Meta Title,Titre Meta
+Modified At,Modifié à
+Modified by,Modifié par
+Modify By:,Modifié par:
+Module Blog is disabled,Le module Blog est désactivé
+Monthly Archive,Archive mensuelle
+Monthy Archive,Archive mensuelle
+My Account,Mon compte
+My Wishlist,Ma liste de souhaits
+Name,Nom
+Name (A → Z),Nom (A → Z)
+Name (Z → A),Nom (Z → A)
+New,Nouveau
+New Author,Nouvel auteur
+New Category,Nouvelle catégorie
+New Child Category,Nouvelle catégorie enfant
+New Child 123 Category,Nouvelle catégorie enfant 123
+New Comment,Nouveau commentaire
+New Post,Nouvel article
+New Root Category,Nouvelle catégorie racine
+New Root 12 Category,Nouvelle catégorie racine 12
+New Tag,Nouvelle balise
+New Template,Nouveau modèle
+New Topic,Nouveau sujet
+Next,Suivant
+No,Non
+No Categories.,Pas de catégories.
+No data received.,Aucune donnée reçue.
+No info,Pas d'info
+No items to compare,Aucun élément à comparer
+No Password,Pas de mot de passe
+No Posts,Pas d'articles
+No Related Posts,Pas d'articles connexes
+No Result Message,Pas de message de résultat
+No results,Aucun résultat
+No Sidebar,Pas de barre latérale
+Not found: ,Non trouvé: 
+Number of Popular Posts,Nombre d'articles populaires
+Number of Related Posts,Nombre d'articles connexes
+Number of Recent Posts,Nombre d'articles récents
+Ok,OK
+On Post View Page,Sur la page de vue d'article
+One of the authors has post. You can not delete this one.,Un des auteurs a un article. Vous ne pouvez pas supprimer celui-ci.
+Orders and Returns,Commandes et retours
+Out of stock,Rupture de stock
+Page,Page
+Pagination value must be a positive integer.,La valeur de pagination doit être un entier positif.
+"Pagination: ""Item"" Text (single)","Pagination: texte ""Élément"" (singulier)"
+"Pagination: ""Item(s)"" Text (multiple)","Pagination: texte ""Élément(s)"" (pluriel)"
+"Pagination: ""Next"" Button Text","Pagination: texte du bouton ""Suivant"""
+"Pagination: ""Per page"" Text","Pagination: texte ""Par page"""
+"Pagination: ""Previous"" Button Text","Pagination: texte du bouton ""Précédent"""
+"Pagination: ""Show"" Text","Pagination: texte ""Afficher"""
+Password,Mot de passe
+Password Strength,Force du mot de passe
+Pending,En attente
+Per page,Par page
+Personal Information,Informations personnelles
+Please correct the data sent.,Veuillez corriger les données envoyées.
+Please select a file.,Veuillez sélectionner un fichier.
+Please select a JSON file.,Veuillez sélectionner un fichier JSON.
+Please select a JSON or CSV file.,Veuillez sélectionner un fichier JSON ou CSV.
+"Please select a region, state or province.","Veuillez sélectionner une région, un état ou une province."
+Please upload a valid CSV file.,Veuillez charger un fichier CSV valide.
+Please upload a valid JSON file.,Veuillez charger un fichier JSON valide.
+Please Select,Veuillez sélectionner
+Popular,Populaire
+Position,Position
+Post,Article
+Post Content,Contenu de l'article
+Post Count (ascending),Nombre d'articles (croissant)
+Post Count (descending),Nombre d'articles (décroissant)
+Post History,Historique de l'article
+Post History to delete was not found.,L'historique de l'article à supprimer n'a pas été trouvé.
+Post History to restore was not found.,L'historique de l'article à restaurer n'a pas été trouvé.
+Posted in,Publié dans
+Posted In Text,Texte publié dans
+Post imported successfully.,L'article a été importé avec succès.
+Post Information,Informations sur l'article
+Post List,Liste d'articles
+Post Name,Nom de l'article
+Post not found.,Article introuvable.
+Post View,Vue d'article
+posts,articles
+Posts,Articles
+Posts has been deleted.,Les articles ont été supprimés.
+Post to delete was not found.,L'article à supprimer n'a pas été trouvé.
+Preview,Aperçu
+Previous,Précédent
+Products,Produits
+Publish Date,Date de publication
+Published,Publié
+Read more,Lire la suite
+Read More,Lire la suite
+Read More Text,Lire plus de texte
+Recent Posts,Articles récents
+Recent Posts & Popular Posts,Articles récents et articles populaires
+Recent Posts > Related Posts > Related Products,Articles récents > Articles connexes > Produits connexes
+Register Successful,Inscription réussie
+Rejected,Rejeté
+Related Posts,Articles connexes
+Related Posts %1,Articles connexes %1
+Related Posts > Recent Posts > Related Products,Articles connexes > Articles récents > Produits connexes
+Related Products,Produits connexes
+Related Products (Drag to Reorder),Produits connexes (Faites glisser pour réorganiser)
+Related Products > Recent Posts > Related Posts,Produits connexes > Articles récents > Articles connexes
+Related Products > Related Posts > Recent Posts,Produits connexes > Articles connexes > Articles récents
+Remove,Supprimer
+Replace,Remplacer
+Reply,Répondre
+Required Fields,Champs obligatoires
+Reset,Réinitialiser
+Restore,Restaurer
+Reverse time,Temps inverse
+Right,Droite
+Right Sidebar,Barre latérale droite
+Sandbox,Sandbox
+Save,Enregistrer
+Save & add History,Enregistrer et ajouter l'historique
+Save and Continue Edit,Enregistrer et continuer l'édition
+Save And Continue Edit,Enregistrer et continuer l'édition
+Save as Draft,Enregistrer en tant que brouillon
+Save Category,Enregistrer la catégorie
+Search,Recherche
+Search blogs here...,Rechercher des blogs ici...
+Search Engine Optimization,Optimisation pour les moteurs de recherche
+Search Placeholder,Placeholder de recherche
+Search Results,Résultats de la recherche
+Search Terms,Termes de recherche
+Select Category,Sélectionner la catégorie
+Select CSV/XML File,Sélectionner le fichier CSV/XML
+Select File (JSON or CSV),Sélectionner le fichier (JSON ou CSV)
+Select JSON File,Sélectionner le fichier JSON
+Select Tag,Sélectionner la balise
+Select Topic,Sélectionner le sujet
+Selected Products,Produits sélectionnés
+Set Store View,Définir la vue du magasin
+Set store view for ALL categories?,Définir la vue du magasin pour TOUTES les catégories?
+Set Store Views for Selected Tags,Définir les vues du magasin pour les balises sélectionnées
+Set Store Views for Selected Topics,Définir les vues du magasin pour les sujets sélectionnés
+Set Store Views — Tags,Définir les vues du magasin — Balises
+Set Store Views — Topics,Définir les vues du magasin — Sujets
+Share this post,Partager cet article
+Short,Court
+Short Description,Description courte
+Show,Afficher
+"Show ""Export"" menu item","Afficher l'élément de menu ""Exporter"""
+"Show ""Import"" menu item","Afficher l'élément de menu ""Importer"""
+Show all (store filtered),Afficher tout (filtré par magasin)
+Show Blog Link in Footer links,Afficher le lien du blog dans les liens de pied de page
+Show Blog Link in Top Menu,Afficher le lien du blog dans le menu supérieur
+Show/Hide related posts tab in product page.,Afficher/Masquer l'onglet des articles connexes dans la page produit.
+Show only those related to current post,Afficher uniquement ceux liés à l'article actuel
+Sign-in Information,Informations de connexion
+Signup Author,Auteur d'inscription
+Sign Up for Newsletter,S'inscrire à la lettre d'information
+Sign Up to be an Author,S'inscrire pour être auteur
+Single Post View,Affichage d'article unique
+Sku,SKU
+SKU: %1,SKU: %1
+Slider,Curseur
+SMCstylus - Blog on Steroids,SMCstylus - Blog on Steroids
+Social,Social
+Something went wrong while deleting the template.,Une erreur s'est produite lors de la suppression du modèle.
+Something went wrong while saving the Author.,Une erreur s'est produite lors de l'enregistrement de l'auteur.
+Something went wrong while saving the category.,Une erreur s'est produite lors de l'enregistrement de la catégorie.
+Something went wrong while saving the Comment.,Une erreur s'est produite lors de l'enregistrement du commentaire.
+Something went wrong while saving the Post.,Une erreur s'est produite lors de l'enregistrement de l'article.
+Something went wrong while saving the Post History.,Une erreur s'est produite lors de l'enregistrement de l'historique de l'article.
+Something went wrong while saving the tag.,Une erreur s'est produite lors de l'enregistrement de la balise.
+Something went wrong while saving the Tag.,Une erreur s'est produite lors de l'enregistrement de la balise.
+Something went wrong while saving the template.,Une erreur s'est produite lors de l'enregistrement du modèle.
+Something went wrong while saving the topic.,Une erreur s'est produite lors de l'enregistrement du sujet.
+Something went wrong while saving the Topic.,Une erreur s'est produite lors de l'enregistrement du sujet.
+Something went wrong while updating status,Une erreur s'est produite lors de la mise à jour du statut
+Something went wrong while updating status for %1.,Une erreur s'est produite lors de la mise à jour du statut pour %1.
+Something wrong when delete Comments.,Une erreur lors de la suppression des commentaires.
+Something wrong when delete Posts.,Une erreur lors de la suppression des articles.
+Something wrong when delete Tag.,Une erreur lors de la suppression de la balise.
+Something wrong when delete Topics.,Une erreur lors de la suppression des sujets.
+"Sorry, but we can't move the Blog Category because we can't find the new parent Blog Category you selected.","Désolé, mais nous ne pouvons pas déplacer la catégorie de blog car nous ne trouvons pas la nouvelle catégorie de blog parent que vous avez sélectionnée."
+Spam,Spam
+Status,Statut
+Store View,Vue du magasin
+Store Views,Vues du magasin
+Street Address %1,Adresse rue %1
+Submit,Soumettre
+Table Prefix,Préfixe de table
+Tag,Balise
+Tag Cloud,Nuage de balises
+Tag Information,Informations de balise
+Tag Page,Page de balise
+Tags,Balises
+Tags:,Balises:
+Tags has been deleted.,Les balises ont été supprimées.
+Tag to delete was not found.,La balise à supprimer n'a pas été trouvée.
+Template has been deleted.,Le modèle a été supprimé.
+Template has been saved.,Le modèle a été enregistré.
+Template saved successfully.,Le modèle a été enregistré avec succès.
+Text for the button to view full comparison.,Texte du bouton pour afficher la comparaison complète.
+Text for the button to view full wishlist.,Texte du bouton pour afficher la liste de souhaits complète.
+The appropriate size is 265px * 250px.,La taille appropriée est 265px * 250px.
+The Author has been deleted.,L'auteur a été supprimé.
+The Author has been saved.,L'auteur a été enregistré.
+The Blog Category has been deleted.,La catégorie de blog a été supprimée.
+The comment has been saved.,Le commentaire a été enregistré.
+The Comment has been deleted.,Le commentaire a été supprimé.
+The post has been deleted.,L'article a été supprimé.
+The Post has been deleted.,L'article a été supprimé.
+The post has been saved.,L'article a été enregistré.
+The Post History has been deleted.,L'historique de l'article a été supprimé.
+The post history has been saved.,L'historique de l'article a été enregistré.
+The post no longer exists.,L'article n'existe plus.
+There are no posts at this moment,Il n'y a pas d'articles en ce moment
+There are no records are updated.,Aucun enregistrement n'a été mis à jour.
+There was a Blog category move error.,Une erreur de déplacement de catégorie de blog s'est produite.
+The ROOT Category can not remove.,La catégorie RACINE ne peut pas être supprimée.
+The Tag has been deleted.,La balise a été supprimée.
+The Tag has been saved.,La balise a été enregistrée.
+The Topic has been deleted.,Le sujet a été supprimé.
+The Topic has been saved.,Le sujet a été enregistré.
+This action is applied to all data,Cette action s'applique à toutes les données
+This author no longer exists.,Cet auteur n'existe plus.
+This category no longer exists.,Cette catégorie n'existe plus.
+This comment no longer exists.,Ce commentaire n'existe plus.
+This History no longer exists.,Cet historique n'existe plus.
+This name will be displayed on frontend,Ce nom sera affiché sur le frontend
+This operation can take a long time,Cette opération peut prendre un certain temps
+This post no longer exists.,Cet article n'existe plus.
+This tag no longer exists.,Cette balise n'existe plus.
+This template no longer exists.,Ce modèle n'existe plus.
+This topic no longer exists.,Ce sujet n'existe plus.
+This will overwrite the current post. Continue?,Cela remplacera l'article actuel. Continuer?
+Thumbnail,Miniature
+Title,Titre
+Title displayed in the sidebar for compare block.,Titre affiché dans la barre latérale du bloc de comparaison.
+Title displayed in the sidebar for wishlist block.,Titre affiché dans la barre latérale du bloc de la liste de souhaits.
+Title format,Format du titre
+Time,Temps
+Title of Comments,Titre des commentaires
+Title of Helpful Vote,Titre du vote utile
+Title of Popular Posts,Titre des articles populaires
+Title of Popular Posts Tab,Titre de l'onglet Articles populaires
+Title of Recent Posts,Titre des articles récents
+Title of Recent Posts Tab,Titre de l'onglet Articles récents
+Topic,Sujet
+Topic Information,Informations du sujet
+Topic Page,Page de sujet
+Topics,Sujets
+Topics has been deleted.,Les sujets ont été supprimés.
+Topic to delete was not found.,Le sujet à supprimer n'a pas été trouvé.
+Total of %1 comments has been deleted.,Un total de %1 commentaire(s) a été supprimé.
+Total Posts,Total des articles
+Translation Group ID,ID du groupe de traduction
+Twitter,Twitter
+Twitter Link,Lien Twitter
+Twitter URL,URL Twitter
+Type comments here...,Tapez les commentaires ici...
+Type of Comment,Type de commentaire
+Unable to generate url key. Please check the setting and try again.,Impossible de générer la clé url. Veuillez vérifier le paramètre et réessayez.
+Unknown,Inconnu
+Upload a CSV file to import categories. Existing categories matched by name will be updated. New entries will be created. The category_id column will be ignored.,Téléchargez un fichier CSV pour importer les catégories. Les catégories existantes correspondant au nom seront mises à jour. De nouvelles entrées seront créées. La colonne category_id sera ignorée.
+Upload a CSV file to import tags. Existing tags matched by name will be updated. New entries will be created. The tag_id column will be ignored.,Téléchargez un fichier CSV pour importer les balises. Les balises existantes correspondant au nom seront mises à jour. De nouvelles entrées seront créées. La colonne tag_id sera ignorée.
+Upload a CSV file to import topics. Existing topics matched by name will be updated. New entries will be created. The topic_id column will be ignored.,Téléchargez un fichier CSV pour importer les sujets. Les sujets existants correspondant au nom seront mis à jour. De nouvelles entrées seront créées. La colonne topic_id sera ignorée.
+URL Key,Clé URL
+URL Suffix,Suffixe URL
+Use the same ID to correlate this category with versions in other languages.,Utilisez le même ID pour corréler cette catégorie avec les versions dans d'autres langues.
+Use the same ID to correlate this post with versions in other languages.,Utilisez le même ID pour corréler cet article avec les versions dans d'autres langues.
+Use the same ID to correlate this tag with versions in other languages.,Utilisez le même ID pour corréler cette balise avec les versions dans d'autres langues.
+Use the same ID to correlate this topic with versions in other languages.,Utilisez le même ID pour corréler ce sujet avec les versions dans d'autres langues.
+View:,Affichage:
+View Compare,Affichage Comparer
+View Compare Button Text,Texte du bouton Affichage Comparer
+View On Front End,Affichage sur le frontend
+View Wishlist,Affichage de la liste de souhaits
+View Wishlist Button Text,Texte du bouton Affichage de la liste de souhaits
+Warning message,Message d'avertissement
+Warning: this will overwrite the current post data.,Avertissement: cela remplacera les données de l'article actuel.
+We can't perform this Blog Category move operation because the parent Blog Category matches the child Blog Category.,Nous ne pouvons pas effectuer cette opération de déplacement de catégorie de blog car la catégorie de blog parent ne correspond pas à la catégorie de blog enfant.
+Wishlist is empty,La liste de souhaits est vide
+Wordpress,Wordpress
+XML,XML
+Yes,Oui
+You can not delete this author. This is the author of %1 post(s),Vous ne pouvez pas supprimer cet auteur. C'est l'auteur de %1 article(s)
+You duplicated the post.,Vous avez dupliqué l'article.
+You moved the Blog category,Vous avez déplacé la catégorie de blog
+Your account must be licensed in order to perform the Post creation and management function,Votre compte doit être sous licence pour effectuer la fonction de création et de gestion d'articles
+Your display name,Votre nom d'affichage
+Your email,Votre e-mail
+Your SQL database Hostname,Nom d'hôte de votre base de données SQL
+Your SQL database name,Nom de votre base de données SQL
+Your SQL database Password,Mot de passe de votre base de données SQL
+Your SQL database User name,Nom d'utilisateur de votre base de données SQL
+Your table prefix name,Nom du préfixe de votre table
+You saved the Blog Category.,Vous avez enregistré la catégorie de blog.
+You saved the category.,Vous avez enregistré la catégorie.
+You saved the tag.,Vous avez enregistré la balise.
+You saved the topic.,Vous avez enregistré le sujet.
+"Show RSS Icon","Afficher l'icône RSS"
+Generate New Key,Générer une nouvelle clé
+REST API Key,Clé API REST
+Restrict API Key to Blog Resources,Restreindre la clé API aux ressources du blog
+"When enabled, the API key only authorizes SMCstylus_Blog ACL resources instead of full admin access.","Lorsqu'elle est activée, la clé API n'autorise que les ressources ACL SMCstylus_Blog au lieu d'un accès administrateur complet."
+The post is back to this revision.,L'article est revenu à cette révision.
+Please write the comment.,Veuillez écrire le commentaire.
+"This email address belongs to a customer account. Please <a href=""%1"">log in</a>.","Cette adresse e-mail appartient à un compte client. Veuillez <a href=""%1"">vous connecter</a>."
+"Please <a href=""%1"">log in</a> or <a href=""%2"">create an account</a> to like or reply.","Veuillez <a href=""%1"">vous connecter</a> ou <a href=""%2"">créer un compte</a> pour aimer ou répondre."
+Thank you. Your comment will appear once it is approved.,Merci. Votre commentaire apparaîtra dès qu'il sera approuvé.
+Use the Theme's Owl Carousel,Utiliser l'Owl Carousel du thème
+"When the theme already loads Owl Carousel (Porto does), the blog's carousels use that copy instead of loading their own, so the page fetches the library once. The blog's carousel styles load either way. Leave it off if the theme has no Owl Carousel.","Lorsque le thème charge déjà Owl Carousel (Porto le fait), les carrousels du blog utilisent cette copie au lieu de charger la leur, et la page ne récupère la bibliothèque qu'une fois. Les styles des carrousels du blog sont chargés dans tous les cas. Laissez désactivé si le thème n'a pas Owl Carousel."
+Theme's Owl Carousel Module,Module Owl Carousel du thème
+The RequireJS name under which the theme loads Owl Carousel. Porto: owl.carousel/owl.carousel.min.,Le nom RequireJS sous lequel le thème charge Owl Carousel. Porto : owl.carousel/owl.carousel.min.
+Enable Blog,Activer le blog
+"Turns the whole blog on or off for this store view. When off, blog pages are not found and the blog links disappear.","Active ou désactive tout le blog pour cette vue de magasin. Désactivé, les pages du blog sont introuvables et les liens vers le blog disparaissent."
+Let Customers Become Authors,Permettre aux clients de devenir auteurs
+Adds an author sign-up option to customer registration and to My Account.,Ajoute une option d'inscription comme auteur à la création de compte client et dans Mon compte.
+Auto-Approve Author Applications,Approuver automatiquement les demandes d'auteur
+Yes: a customer who applies becomes an author at once. No: an admin approves each application.,Oui : le client qui postule devient auteur immédiatement. Non : un administrateur approuve chaque demande.
+Auto-Publish Customer Authors' Posts,Publier automatiquement les articles des auteurs clients
+No: every post a customer author creates or edits stays hidden until an admin enables it.,Non : tout article créé ou modifié par un auteur client reste masqué jusqu'à ce qu'un administrateur l'active.
+Show the blog name as the heading of the blog home page.,Affiche le nom du blog comme titre de la page d'accueil du blog.
+Blog URL Key,Clé URL du blog
+"The part of the address that leads to the blog: ""blog"" gives example.com/blog/. Letters and digits only.",La partie de l'adresse qui mène au blog : « blog » donne exemple.fr/blog/. Lettres et chiffres uniquement.
+"Added to the end of blog addresses: ""html"" gives /blog/post/my-post.html. Enter it without the dot; leave it empty for none.",Ajouté à la fin des adresses du blog : « html » donne /blog/post/mon-article.html. Sans le point ; laissez vide pour aucun.
+"Link only, or link with a drop-down of blog categories. Has no effect when the theme's own mega menu draws the menu.","Lien seul, ou lien avec un menu déroulant des catégories du blog. Sans effet quand le méga-menu du thème dessine le menu."
+Accent Colour,Couleur d'accent
+"Colour of links, buttons and highlights on blog pages.","Couleur des liens, boutons et mises en évidence sur les pages du blog."
+"Font for the blog's content and sidebar; the store's header, menu and footer keep their own. Every font listed supports diacritics.","Police du contenu et de la barre latérale du blog ; l'en-tête, le menu et le pied de page du magasin gardent la leur. Toutes les polices proposées gèrent les accents."
+Posts per Page Options,Choix d'articles par page
+"Choices for how many posts a list page shows, comma-separated, e.g. 10,20,50.","Les choix du nombre d'articles par page de liste, séparés par des virgules, ex. 10,20,50."
+Post List Layout,Présentation de la liste d'articles
+"List or grid, for pages that list posts.","Liste ou grille, pour les pages qui listent des articles."
+Show the RSS feed icon on post lists and post pages.,Affiche l'icône du flux RSS sur les listes d'articles et les pages d'article.
+Recent/Popular sorting and the posts-per-page selector above the posts on the blog home page.,Le tri Récents/Populaires et le sélecteur d'articles par page au-dessus des articles de la page d'accueil du blog.
+Order of Blocks Under the Post,Ordre des blocs sous l'article
+"Order of the Recent and Popular Posts, Related Posts and Products blocks under the post, above the comments.","Ordre des blocs Articles récents et populaires, Articles similaires et Produits sous l'article, au-dessus des commentaires."
+Show Date,Afficher la date
+Show the publish date in the post's info line.,Affiche la date de publication dans la ligne d'informations de l'article.
+Blog Date Format,Format de date du blog
+"Used for every date in the blog: post pages, post lists, sidebar and comments.","Utilisé pour toutes les dates du blog : pages d'article, listes d'articles, barre latérale et commentaires."
+Show Views,Afficher les vues
+Show the view count in the post's info line.,Affiche le nombre de vues dans la ligne d'informations de l'article.
+Views Label,Libellé des vues
+"Text before the view count, e.g. ""Views:"".","Texte avant le nombre de vues, ex. « Vues : »."
+Show Categories,Afficher les catégories
+Show the post's categories in its info line.,Affiche les catégories de l'article dans sa ligne d'informations.
+Categories Label,Libellé des catégories
+"Text before the post's categories, e.g. ""Categories:"".","Texte avant les catégories de l'article, ex. « Catégories : »."
+Show Tags,Afficher les tags
+Show the post's tags in its info line.,Affiche les tags de l'article dans sa ligne d'informations.
+Tags Label,Libellé des tags
+Show Author,Afficher l'auteur
+"Shows the author's name on posts and post lists, and the About the Author box under each post.","Affiche le nom de l'auteur sur les articles et les listes d'articles, ainsi que l'encadré À propos de l'auteur sous chaque article."
+Author Label,Libellé de l'auteur
+Show Last Editor,Afficher le dernier éditeur
+"Shows who last edited the post, when it is not the author. Needs Show Author.","Indique qui a modifié l'article en dernier, quand ce n'est pas l'auteur. Nécessite Afficher l'auteur."
+Last Editor Label,Libellé du dernier éditeur
+"Text before the last editor's name, e.g. ""Edited by:"".","Texte avant le nom du dernier éditeur, ex. « Modifié par : »."
+"Shows ""Was this helpful?"" buttons under each post.",Affiche les boutons « Cet article vous a-t-il été utile ? » sous chaque article.
+Helpful Vote Question,Question du vote
+"The question shown with the vote buttons, e.g. ""Was this post helpful?"".","La question affichée avec les boutons de vote, ex. « Cet article vous a-t-il été utile ? »."
+Customer Groups Who Can Vote,Groupes de clients autorisés à voter
+Only these groups can vote; select NOT LOGGED IN for guests. Select none and everyone can vote.,"Seuls ces groupes peuvent voter ; choisissez NOT LOGGED IN pour les visiteurs. Si aucun n'est choisi, tout le monde peut voter."
+About the Author Heading,Titre de À propos de l'auteur
+Show Related Posts,Afficher les articles similaires
+"Show posts related to the one being read, under the post.",Affiche sous l'article d'autres articles proches de celui qui est lu.
+How many related posts to show under the post.,Combien d'articles similaires afficher sous l'article.
+Find Related Posts By,Trouver les articles similaires par
+"Related posts share at least one topic, category or product with the post being read.","Les articles similaires partagent au moins un sujet, une catégorie ou un produit avec l'article lu."
+Related Posts Layout,Présentation des articles similaires
+Slider or grid.,Carrousel ou grille.
+Related Posts Heading,Titre des articles similaires
+Heading above the related posts under the post.,Titre au-dessus des articles similaires sous l'article.
+Show Recent Posts,Afficher les articles récents
+Show the latest posts under each post.,Affiche les derniers articles sous chaque article.
+How many recent posts to show.,Combien d'articles récents afficher.
+Recent Posts Layout,Présentation des articles récents
+Recent Posts Heading,Titre des articles récents
+Heading above the recent posts under the post.,Titre au-dessus des articles récents sous l'article.
+Show Popular Posts,Afficher les articles populaires
+"Show the most-read posts under each post, after the recent ones.","Affiche les articles les plus lus sous chaque article, après les récents."
+How many popular posts to show.,Combien d'articles populaires afficher.
+Popular Posts Layout,Présentation des articles populaires
+Popular Posts Heading,Titre des articles populaires
+Heading above the popular posts under the post.,Titre au-dessus des articles populaires sous l'article.
+Show Products Linked to the Post,Afficher les produits liés à l'article
+"Show the products picked in the post's Products tab, under the post.",Affiche sous l'article les produits choisis dans l'onglet Products de l'article.
+Number of Products,Nombre de produits
+How many of those products to show.,Combien de ces produits afficher.
+Products Layout,Présentation des produits
+Products Heading,Titre des produits
+Heading above the products under the post.,Titre au-dessus des produits sous l'article.
+Which side of blog pages the sidebar is on. A post with its own layout keeps it.,De quel côté des pages du blog se trouve la barre latérale. Un article avec sa propre mise en page la garde.
+Show Search Box,Afficher la recherche
+A search box in the blog sidebar. It suggests posts by title as the visitor types; Enter or the search button opens the first match.,Un champ de recherche dans la barre latérale du blog. Il propose des articles par titre pendant la saisie ; Entrée ou le bouton de recherche ouvre le premier résultat.
+Max Suggestions,Suggestions maximum
+How many posts are suggested under the search box.,Combien d'articles sont proposés sous le champ de recherche.
+Search Button Tooltip,Info-bulle du bouton de recherche
+Shown when the visitor points at the search button.,Affichée quand le visiteur pointe le bouton de recherche.
+Shown under the search box when no post title matches.,Affiché sous le champ de recherche quand aucun titre d'article ne correspond.
+Show Post Image in Suggestions,Afficher l'image de l'article dans les suggestions
+Summary Length (characters),Longueur du résumé (caractères)
+How many characters of the post summary appear under each suggestion; 0 hides it.,Combien de caractères du résumé de l'article apparaissent sous chaque suggestion ; 0 le masque.
+Minimum Characters,Nombre minimum de caractères
+How many characters the visitor types before suggestions appear.,Combien de caractères le visiteur saisit avant que les suggestions apparaissent.
+Show Monthly Archive in Sidebar,Afficher les archives mensuelles dans la barre latérale
+Lists recent months with their post counts. Month pages stay reachable either way.,Liste les mois récents avec leur nombre d'articles. Les pages des mois restent accessibles dans tous les cas.
+Months to Show,Mois à afficher
+How many of the most recent months are listed.,Combien des mois les plus récents sont listés.
+Month Label Format,Format du mois
+How each month is written in the archive list.,Comment chaque mois est écrit dans la liste des archives.
+A to Z keeps subcategories under their parent; every other order shows a flat list. Date is when the category was created; Post Count counts published posts.,De A à Z garde les sous-catégories sous leur parent ; tout autre ordre affiche une liste simple. La date est celle de création de la catégorie ; le nombre d'articles compte les articles publiés.
+"On a post's page, list only that post's categories. Other pages always list them all.","Sur la page d'un article, ne lister que les catégories de cet article. Les autres pages les listent toujours toutes."
+Date is when the topic was created; Post Count counts published posts.,La date est celle de création du sujet ; le nombre d'articles compte les articles publiés.
+"On a post's page, list only that post's topics. Other pages always list them all.","Sur la page d'un article, ne lister que les sujets de cet article. Les autres pages les listent toujours tous."
+Date is when the tag was created; Post Count counts published posts.,La date est celle de création du tag ; le nombre d'articles compte les articles publiés.
+"On a post's page, list only that post's tags. Other pages always list them all.","Sur la page d'un article, ne lister que les tags de cet article. Les autres pages les listent toujours tous."
+Show Compare Box,Afficher l'encadré de comparaison
+"Lists the products the shopper is comparing, with a link to the comparison page.","Liste les produits que l'acheteur compare, avec un lien vers la page de comparaison."
+Shown when the shopper is comparing no products.,Affiché quand l'acheteur ne compare aucun produit.
+Show Wishlist Box,Afficher l'encadré liste d'envies
+"Lists the products in the shopper's wishlist, with a link to it.","Liste les produits de la liste d'envies de l'acheteur, avec un lien vers celle-ci."
+Shown when the wishlist is empty.,Affiché quand la liste d'envies est vide.
+Word before the posts-per-page selector. On the blog home it is used only when the post list filter is off.,"Mot avant le sélecteur d'articles par page. Sur la page d'accueil du blog, utilisé seulement quand le filtre de la liste est désactivé."
+Text after the posts-per-page selector. On the blog home it is used only when the post list filter is off.,"Texte après le sélecteur d'articles par page. Sur la page d'accueil du blog, utilisé seulement quand le filtre de la liste est désactivé."
+"Pagination: ""Page"" (screen readers)",Pagination : « Page » (lecteurs d'écran)
+Read aloud by screen readers; not shown on screen.,Lu à voix haute par les lecteurs d'écran ; non affiché à l'écran.
+Used in the count line when the list has a single post.,Utilisé dans la ligne de comptage quand la liste contient un seul article.
+Used in the count line when all posts fit on one page.,Utilisé dans la ligne de comptage quand tous les articles tiennent sur une page.
+Pagination: Current Page (screen readers),Pagination : page actuelle (lecteurs d'écran)
+Read aloud by screen readers before the current page number; not shown on screen.,Lu à voix haute par les lecteurs d'écran avant le numéro de la page actuelle ; non affiché à l'écran.
+Shows or hides the Import link in the blog menu. The import page itself stays open to admins allowed to import.,Affiche ou masque le lien Import dans le menu du blog. La page d'import reste ouverte aux administrateurs autorisés à importer.
+Comment System,Système de commentaires
+"Which comments appear under each post: the blog's own, or Disqus. Comments must also be allowed on the post itself (""Allow Comment"" in the post editor).","Quels commentaires apparaissent sous chaque article : ceux du blog, ou Disqus. Les commentaires doivent aussi être autorisés sur l'article (« Allow Comment » dans l'éditeur d'article)."
+Hold Comments for Approval,Retenir les commentaires pour approbation
+The blog's own comments: new ones stay hidden until approved under Manage Comments.,Commentaires du blog : les nouveaux restent masqués jusqu'à leur approbation dans Manage Comments.
+Disqus Shortname,Shortname Disqus
+Share Buttons Label,Libellé des boutons de partage
+Text before the share buttons on the post page. Default: Share this post.,Texte avant les boutons de partage sur la page de l'article. Par défaut : Partager cet article.
+Enable Blog REST API,Activer l'API REST du blog
+"Turns the blog's REST API on or off. When off, its routes answer ""not found"" and API keys sign in nowhere.","Active ou désactive l'API REST du blog. Désactivée, ses routes répondent « introuvable » et les clés API ne connectent plus nulle part."
+Custom JavaScript,JavaScript personnalisé
+"JavaScript added to every blog page: the code only, without script tags.","JavaScript ajouté à chaque page du blog : le code seul, sans balises script."
+"Download all saved Blog settings (every website and store view) as a JSON file, or upload such a file to replace them. Settings still at their defaults are not included.","Téléchargez tous les réglages enregistrés du blog (tous les sites et vues de magasin) en fichier JSON, ou chargez un tel fichier pour les remplacer. Les réglages restés par défaut ne sont pas inclus."
+"Your Disqus site's shortname (Disqus admin > Settings > General); <a href=""https://disqus.com/admin/create/"" target=""_blank"">create one</a>. Without it no Disqus comments load.","Le shortname de votre site Disqus (Disqus admin > Settings > General) ; <a href=""https://disqus.com/admin/create/"" target=""_blank"">créez-en un</a>. Sans lui, aucun commentaire Disqus ne se charge."
+Post Page,Page de l'article
+Post Details,Détails de l'article
+Recent and Popular Posts,Articles récents et populaires
+Products in the Post,Produits dans l'article
+Social Sharing,Partage sur les réseaux sociaux
+X,X
+Share Button (Phone Share Menu),Bouton de partage (menu du téléphone)
+"A Share button first: on phones and tablets it opens the visitor's own share menu, with every app they have - TikTok, WhatsApp, Messenger, Instagram and more. On a computer without one it copies the post's link.","Un bouton Partager en premier : sur téléphones et tablettes il ouvre le menu de partage du visiteur, avec toutes ses applications - TikTok, WhatsApp, Messenger, Instagram et d'autres. Sur un ordinateur qui n'en a pas, il copie le lien de l'article."
+Share on WhatsApp,Partager sur WhatsApp
+Sends the post's title and link in a WhatsApp message.,Envoie le titre et le lien de l'article dans un message WhatsApp.
+Share on Pinterest,Partager sur Pinterest
+Pins the post's image with its title and link.,Épingle l'image de l'article avec son titre et son lien.
+Share on LinkedIn,Partager sur LinkedIn
+Shares the post's link on LinkedIn.,Partage le lien de l'article sur LinkedIn.
+Share on Telegram,Partager sur Telegram
+Sends the post's title and link in a Telegram message.,Envoie le titre et le lien de l'article dans un message Telegram.
+Share by Email,Partager par e-mail
+Opens the visitor's email app with the post's title and link.,Ouvre l'application e-mail du visiteur avec le titre et le lien de l'article.
+Share on Facebook,Partager sur Facebook
+Share on X,Partager sur X
+Share,Partager
+Link copied,Lien copié
+Don't Count My Views,Ne pas compter mes vues
+"Open the link for each store view once, in each browser you use: from then on your visits from that browser do not count as post views. Blog authors signed in on the store are never counted.","Ouvrez une fois le lien de chaque vue de magasin, dans chaque navigateur que vous utilisez : ensuite, vos visites depuis ce navigateur ne comptent plus comme vues d'article. Les auteurs du blog connectés sur la boutique ne sont jamais comptés."
+Don't count my views,Ne pas compter mes vues
+Count them again,Les compter à nouveau
+This browser counts post views again.,Ce navigateur compte de nouveau les vues des articles.
+Your visits from this browser no longer count as post views.,Vos visites depuis ce navigateur ne comptent plus comme vues d'article.
+Articles about %1,Articles sur %1
+Articles About a Product,Articles sur un produit
+"Texts of the Articles About This Product widget, which lists on a product page the posts that have the product in their Products tab. Which of them show is chosen in the widget itself.","Textes du widget Articles sur ce produit, qui affiche sur la page produit les articles ayant ce produit dans leur onglet Produits. Le choix de ceux qui s'affichent se fait dans le widget."
+No Articles Text,Texte sans article
+Number of Articles Text,Texte du nombre d'articles
+See All Link Text,Texte du lien Voir tout
+"Shown when no post is about the product, if the widget's ""no_article_text"" is on.","Affiché quand aucun article ne porte sur le produit, si l'option « no_article_text » du widget est activée."
+"%1 stands for the number. Shown when more than one post is about the product, if the widget's ""articles_count"" is on.","%1 représente le nombre. Affiché quand plus d'un article porte sur le produit, si l'option « articles_count » du widget est activée."
+"The link to the page with every post about the product. Shown when more than one post is about it, if the widget's ""show_all"" is on.","Le lien vers la page de tous les articles sur le produit. Affiché quand plus d'un article porte sur lui, si l'option « show_all » du widget est activée."
+No articles about this product yet.,Aucun article sur ce produit pour le moment.
+%1 articles about this product,%1 articles sur ce produit
+See all articles about this product,Voir tous les articles sur ce produit
+Show Number of Articles,Afficher le nombre d'articles
+"Show ""See All"" Link",Afficher le lien « Voir tout »
+Show Text When There Are None,Afficher un texte quand il n'y en a aucun
+When more than one post is about the product. The text is set under Blog > Articles About a Product.,Quand plus d'un article porte sur le produit. Le texte se règle sous Blog > Articles sur un produit.
+"A link to the page with every post about the product, when more than one is about it.","Un lien vers la page de tous les articles sur le produit, quand plus d'un porte sur lui."
+Instead of showing nothing when no post is about the product.,Au lieu de ne rien afficher quand aucun article ne porte sur le produit.
+Under Similar Products (Blog),Sous les produits similaires (Blog)
+List with Thumbnails,Liste avec vignettes
+Carousel,Carrousel
+"List: the titles, one under another. List with Thumbnails: each title beside a 120x120 image. Carousel: image and title, like the similar products.","Liste : les titres, l'un sous l'autre. Liste avec vignettes : chaque titre à côté d'une image de 120x120. Carrousel : image et titre, comme les produits similaires."
+Getting started,Premiers pas
+"The Blog is managed from `Content > Blog on Steroids`; its configuration is at `Stores > Configuration > SMCstylus > Blog on Steroids`. Select the intended configuration scope before changing a value: Default, Website or one Store View.","Le blog se gère depuis `Content > Blog on Steroids` ; sa configuration se trouve dans `Stores > Configuration > SMCstylus > Blog on Steroids`. Sélectionnez la portée de configuration voulue avant de modifier une valeur : Par défaut, Site web ou une vue du magasin."
+Open **General** and enable the Blog for the intended scope.,Ouvrez **Général** et activez le blog pour la portée voulue.
+"In **Display**, set the route, optional URL suffix, blog name and storefront links.","Dans **Affichage**, définissez la route, le suffixe d'URL facultatif, le nom du blog et les liens de la boutique."
+"Create categories, then create a post and assign its categories, tags, topics, author and store views.","Créez des catégories, puis créez un article et associez-lui ses catégories, balises, sujets, auteur et vues du magasin."
+Leave **URL Suffix** empty unless the published URLs are meant to end in `.html`. Changing it changes the public URL of every Blog page for that scope.,"Laissez **Suffixe URL** vide, sauf si les URL publiées doivent se terminer par `.html`. Le modifier change l'URL publique de chaque page du blog pour cette portée."
+Settings reference,Référence des réglages
+"Most Blog settings are scope-aware. A Store View value overrides its Website or Default value, which lets each language or market use a different route, name, sidebar and storefront behaviour.","La plupart des réglages du blog dépendent de la portée. La valeur d'une vue du magasin remplace celle de son site web ou la valeur par défaut, ce qui permet à chaque langue ou marché d'avoir sa propre route, son nom, sa barre latérale et son comportement en boutique."
+Setting,Réglage
+What it controls,Ce qu'il contrôle
+Turns Blog storefront routes and links on or off for the selected scope.,Active ou désactive les routes et les liens du blog en boutique pour la portée sélectionnée.
+Blog URL Key and URL Suffix,Clé URL du blog et Suffixe URL
+The public Blog path and optional ending. Empty suffix means no ending.,Le chemin public du blog et sa terminaison facultative. Un suffixe vide signifie aucune terminaison.
+Display,Affichage
+Blog Name and menu links,Nom du blog et liens de menu
+The configured name used by the breadcrumb and optional top/footer navigation links.,"Le nom configuré, utilisé par le fil d'Ariane et par les liens de navigation facultatifs du haut et du pied de page."
+Blog title and list controls,Titre du blog et contrôles de la liste
+"Show the Blog heading, the complete article-list filter, and its count/first-publication date independently. The filter provides Recent/Popular sorting and the page-size selector.","Affichez séparément le titre du blog, le filtre complet de la liste d'articles, ainsi que son nombre d'articles et sa date de première publication. Le filtre propose le tri Récents/Populaires et le sélecteur de taille de page."
+RSS icon,Icône RSS
+Optional feed icon on the post list. It is disabled by default.,Icône de flux facultative sur la liste d'articles. Désactivée par défaut.
+Optional native or Disqus comments. New posts and the feature are disabled by default.,Commentaires natifs ou Disqus facultatifs. Les nouveaux articles et la fonctionnalité sont désactivés par défaut.
+"Yes when the theme already loads Owl Carousel (Porto does): the blog then loads none of its own Owl files, on any page, and its carousels run on the theme's.","Oui lorsque le thème charge déjà Owl Carousel (c'est le cas de Porto) : le blog ne charge alors aucun de ses propres fichiers Owl, sur aucune page, et ses carrousels fonctionnent avec ceux du thème."
+"The most-viewed posts beside the recent ones, by real view counts. Off by default.","Les articles les plus consultés à côté des plus récents, d'après le nombre réel de vues. Désactivé par défaut."
+Share buttons,Boutons de partage
+"One Yes/No per button, one under another, each with its own Use Default/Use Website box, so every store view chooses its own. The Share button opens the phone's own share menu (TikTok, Messenger, Instagram and the rest); on a computer it copies the link.","Un Oui/Non par bouton, l'un sous l'autre, chacun avec sa propre case Utiliser la valeur par défaut/Utiliser la valeur du site web, de sorte que chaque vue du magasin choisit pour elle-même. Le bouton Partager ouvre le menu de partage propre au téléphone (TikTok, Messenger, Instagram et les autres) ; sur un ordinateur, il copie le lien."
+Helpful votes,Votes utiles
+"Readers mark a post helpful or not. One vote each: clicking the same button again takes it back, the other one changes it. No customer group chosen means everyone may vote.","Les lecteurs indiquent si un article est utile ou non. Un seul vote chacun : cliquer de nouveau sur le même bouton l'annule, l'autre bouton le modifie. Si aucun groupe de clients n'est choisi, tout le monde peut voter."
+"Signed-in blog authors are never counted. For staff, open the link for each store view in the browser you work in; it marks that browser so its visits stop counting, and the other link counts it again.","Les auteurs du blog connectés ne sont jamais comptés. Pour l'équipe, ouvrez le lien de chaque vue du magasin dans le navigateur que vous utilisez : il marque ce navigateur pour que ses visites ne soient plus comptées, et l'autre lien les compte de nouveau."
+"The texts of the Articles About This Product widget, per store view: none yet, the number, and the ""see all"" link. See **Storefront placement**.","Les textes du widget Articles sur ce produit, par vue du magasin : aucun pour l'instant, le nombre, et le lien « voir tout ». Voir **Emplacement en boutique**."
+Sidebar cards,Cartes de la barre latérale
+"Enable each widget and choose whether Categories, Topics and Tags use compact scrolling plus the visible-row limit.","Activez chaque widget et choisissez si Catégories, Sujets et Balises utilisent le défilement compact ainsi que la limite de lignes visibles."
+Sidebar,Barre latérale
+Settings transfer,Transfert des réglages
+Export all saved `smcblog` settings or import a JSON snapshot that replaces them at every scope.,Exportez tous les réglages `smcblog` enregistrés ou importez un instantané JSON qui les remplace à toutes les portées.
+"Opens the Blog REST routes. While it is off they answer 404, so a closed API does not announce itself. See **API / REST**.","Ouvre les routes REST du blog. Tant qu'il est désactivé, elles répondent 404, afin qu'une API fermée ne s'annonce pas. Voir **API / REST**."
+REST API Keys,Clés d'API REST
+"A way through to `Content > Blog on Steroids > REST API Keys`, where keys are generated, given an expiry and revoked. Keys are no longer a configuration value.","Un accès à `Content > Blog on Steroids > REST API Keys`, où les clés sont générées, dotées d'une expiration et révoquées. Les clés ne sont plus une valeur de configuration."
+"Keep this on. With it off the key authorises every admin REST resource on the installation, not only the Blog.","Laissez cette option activée. Désactivée, la clé autorise toutes les ressources REST d'administration de l'installation, pas seulement le blog."
+"Export a settings snapshot before a broad configuration change. Import is intentionally global: it replaces saved Blog values at Default, Website and Store View scopes in one operation.","Exportez un instantané des réglages avant toute modification importante de la configuration. L'import est volontairement global : il remplace en une seule opération les valeurs enregistrées du blog aux portées Par défaut, Site web et Vue du magasin."
+"Categories, tags, topics and URL keys","Catégories, balises, sujets et clés URL"
+"Use categories for the primary structure, tags for keywords and topics for editorial collections. Categories form a tree; tags and topics are flat lists. The **Posts (n)** tab on any of these records shows its related posts.","Utilisez les catégories pour la structure principale, les balises pour les mots-clés et les sujets pour les collections éditoriales. Les catégories forment une arborescence ; les balises et les sujets sont des listes à plat. L'onglet **Articles (n)** de chacun de ces enregistrements affiche les articles associés."
+"Use **Add Bulk Categories**, **Add Bulk Tags** or **Add Bulk Topics** above the relevant grid to create up to 100 terms per operation. Comma is the default separator; new lines are also supported. The Original, UPPERCASE, LOWERCASE and title-capitalization buttons always convert the unchanged pasted text. Empty entries are ignored, surrounding spaces are removed, and existing names are skipped only when the same term exists in the current taxonomy and overlaps a selected Store View.","Utilisez **Ajouter des catégories en masse**, **Ajouter des balises en masse** ou **Ajouter des sujets en masse** au-dessus de la grille concernée pour créer jusqu'à 100 termes par opération. La virgule est le séparateur par défaut ; les retours à la ligne sont également pris en charge. Les boutons Original, MAJUSCULES, minuscules et capitalisation des titres convertissent toujours le texte collé non modifié. Les entrées vides sont ignorées, les espaces autour sont supprimés, et les noms existants ne sont ignorés que lorsque le même terme existe dans la taxonomie actuelle et recoupe une vue du magasin sélectionnée."
+"Terms are store-aware. The same URL key may be used on different Store Views, for example `royal` in FR and RO. In a given store, an exact store-specific record wins; a Global record is only the fallback when no store-specific record exists.","Les termes dépendent du magasin. La même clé URL peut être utilisée dans différentes vues du magasin, par exemple `royal` en FR et en RO. Dans un magasin donné, un enregistrement spécifique à ce magasin l'emporte ; un enregistrement Global n'est qu'un repli lorsqu'il n'existe aucun enregistrement spécifique au magasin."
+"A URL key must still be unique among records that overlap in the same store scope. When a key conflicts there, correct the duplicate rather than relying on a numeric suffix.","Une clé URL doit rester unique parmi les enregistrements qui se recoupent dans la même portée de magasin. En cas de conflit, corrigez le doublon plutôt que de compter sur un suffixe numérique."
+"Writing, publishing and restoring posts","Rédiger, publier et restaurer des articles"
+Open `Content > Blog on Steroids > Manage Posts` and choose **Add New**.,Ouvrez `Content > Blog on Steroids > Manage Posts` et choisissez **Ajouter**.
+Write the body with TinyMCE. Use the separate **Style** field above Content for post-specific CSS; it is rendered after the article content styles.,Rédigez le corps avec TinyMCE. Utilisez le champ distinct **Style** au-dessus de Contenu pour le CSS propre à l'article ; il est rendu après les styles du contenu de l'article.
+"Set the title, URL key, featured image, SEO fields, status, date, author, terms and store views.","Définissez le titre, la clé URL, l'image à la une, les champs SEO, le statut, la date, l'auteur, les termes et les vues du magasin."
+Set **Translation Group ID** when translated posts must be linked as one editorial group.,Renseignez **ID du groupe de traduction** lorsque des articles traduits doivent être liés en un seul groupe éditorial.
+Each save records a revision up to the configured history limit. Open the History tab to inspect or restore an earlier revision. Use **Bin** for recoverable removal; restore a post there or empty the Bin only when it is no longer needed.,"Chaque enregistrement crée une révision, dans la limite d'historique configurée. Ouvrez l'onglet Historique pour consulter ou restaurer une révision antérieure. Utilisez **Corbeille** pour une suppression récupérable ; restaurez-y un article, ou videz la corbeille seulement lorsqu'elle n'est plus nécessaire."
+"A featured image is optional. If it or a local WYSIWYG image is unavailable, the storefront preserves the intended image frame with the Blog fallback instead of breaking the article layout.","Une image à la une est facultative. Si elle ou une image WYSIWYG locale est indisponible, la boutique conserve le cadre d'image prévu avec l'image de repli du blog au lieu de casser la mise en page de l'article."
+Storefront placement and sidebar,Emplacement en boutique et barre latérale
+"The main post list can show a compact header with the article count and first publication date, Recent/Popular controls and a page-size selector. The Blog title, complete header and count/date text each have an independent Display setting.","La liste principale des articles peut afficher un en-tête compact avec le nombre d'articles et la date de première publication, des contrôles Récents/Populaires et un sélecteur de taille de page. Le titre du blog, l'en-tête complet et le texte nombre/date ont chacun un réglage d'affichage indépendant."
+"Use the Blog widget in a CMS page, CMS block or layout position. Insert it from the editor widget picker, or use the directive:","Utilisez le widget Blog dans une page CMS, un bloc CMS ou une position de mise en page. Insérez-le depuis le sélecteur de widgets de l'éditeur, ou utilisez la directive :"
+Parameter,Paramètre
+What it does,Ce qu'il fait
+Heading above the list. Leave empty for no heading.,Titre au-dessus de la liste. Laissez vide pour ne pas afficher de titre.
+How many posts to show.,Nombre d'articles à afficher.
+"Recent, most viewed or a specific list.","Récents, les plus consultés ou une liste précise."
+Restrict to one category. Omit for all categories.,Limiter à une catégorie. Omettez pour toutes les catégories.
+Frontend template. `widget/posts.phtml` is supplied by the module.,Modèle de la boutique. `widget/posts.phtml` est fourni par le module.
+Articles about a product,Articles sur un produit
+"The **Articles About This Product** widget shows, on a product page, the published posts that have that product in their **Products** tab. Anywhere else, or when no post has the product, it shows nothing, not even its title.","Le widget **Articles sur ce produit** affiche, sur une page produit, les articles publiés qui ont ce produit dans leur onglet **Produits**. Partout ailleurs, ou lorsqu'aucun article n'a le produit, il n'affiche rien, pas même son titre."
+"Open a post, go to its **Products** tab, tick the products the post talks about and save.","Ouvrez un article, allez dans son onglet **Produits**, cochez les produits dont l'article parle et enregistrez."
+"Put the widget where it should appear. Under the similar products: in **Content > Widgets > Add Widget**, choose **SMCstylus Blog: Articles About This Product** and the theme, display it on **All Product Types** in the container **Under Similar Products (Blog)**, and set its options. Or in a product tab: in **Tab Manager**, add a tab of type **Text / WYSIWYG** and paste the directive below as its content.","Placez le widget à l'endroit où il doit apparaître. Sous les produits similaires : dans **Content > Widgets > Add Widget**, choisissez **SMCstylus Blog: Articles About This Product** et le thème, affichez-le sur **Tous les types de produits** dans le conteneur **Under Similar Products (Blog)**, et définissez ses options. Ou dans un onglet produit : dans **Tab Manager**, ajoutez un onglet de type **Text / WYSIWYG** et collez la directive ci-dessous comme contenu."
+Open the product on the storefront: the posts that have it are listed there.,Ouvrez le produit en boutique : les articles qui le concernent y sont listés.
+"The block under the similar products, step by step","Le bloc sous les produits similaires, pas à pas"
+Go to `Content > Widgets` and choose **Add Widget**.,Allez dans `Content > Widgets` et choisissez **Ajouter un widget**.
+**Type**: SMCstylus Blog: Articles About This Product. **Design Theme**: the store's theme. Press **Continue**.,**Type** : SMCstylus Blog: Articles About This Product. **Design Theme** : le thème du magasin. Cliquez sur **Continuer**.
+"**Widget Title** is only its name in the admin. Under **Assign to Store Views**, pick the store views it is for; a store view needs its own widget when its title should read in its own language.","**Titre du widget** n'est que son nom dans l'administration. Sous **Attribuer aux vues du magasin**, choisissez les vues du magasin concernées ; une vue du magasin a besoin de son propre widget lorsque son titre doit être lu dans sa propre langue."
+"Under **Layout Updates**, **Add Layout Update**: **Display on** All Product Types, **Products** All, **Container** Under Similar Products (Blog).","Sous **Mises à jour de la mise en page**, **Ajouter une mise à jour de la mise en page** : **Afficher sur** Tous les types de produits, **Produits** Tous, **Conteneur** Under Similar Products (Blog)."
+"Under **Widget Options**: the heading in **Title** (empty for none), how many posts, **Display** (List, List with Thumbnails or Carousel), and whether to show the number, the ""see all"" link and the text when there are none.","Sous **Options du widget** : le titre dans **Titre** (vide pour aucun), le nombre d'articles, **Affichage** (Liste, Liste avec miniatures ou Carrousel), et s'il faut afficher le nombre, le lien « voir tout » et le texte lorsqu'il n'y en a aucun."
+"Save, then refresh the Page Cache in `System > Cache Management`, and open a product that a post lists.","Enregistrez, puis actualisez le cache des pages dans `System > Cache Management`, et ouvrez un produit mentionné par un article."
+"The carousel runs on the theme's Owl Carousel when **Use the Theme's Owl Carousel** is Yes in **Display**, on the Blog's own otherwise, so it works without Porto too.","Le carrousel fonctionne avec l'Owl Carousel du thème lorsque **Utiliser l'Owl Carousel du thème** est sur Oui dans **Affichage**, et avec celui du blog sinon ; il fonctionne donc aussi sans Porto."
+How many posts to list.,Nombre d'articles à lister.
+"`list`: the titles, one under another. `thumbs`: each title and its description beside a 120x120 image. `carousel`: image and title, like the similar products, the full title on hover.","`list` : les titres, l'un sous l'autre. `thumbs` : chaque titre et sa description à côté d'une image 120x120. `carousel` : image et titre, comme les produits similaires, titre complet au survol."
+"1 or yes: the number of posts about the product, e.g. ""6 articles about this product"".","1 ou yes : le nombre d'articles sur le produit, p. ex. « 6 articles sur ce produit »."
+"1 or yes: a link to the page with every post about the product, `/blog/product/<product url key>`.","1 ou yes : un lien vers la page avec tous les articles sur le produit, `/blog/product/<product url key>`."
+"1 or yes: a text when no post is about the product, instead of nothing.","1 ou yes : un texte lorsqu'aucun article ne concerne le produit, au lieu de rien."
+"The number and the link show only when more than one post is about the product, on one line under the posts, the number first. Their texts, and the one for none, are set per store view under **Articles About a Product**; left at the default they read in the store's language.","Le nombre et le lien ne s'affichent que lorsque plus d'un article concerne le produit, sur une seule ligne sous les articles, le nombre en premier. Leurs textes, et celui pour l'absence d'article, se définissent par vue du magasin sous **Articles sur un produit** ; laissés par défaut, ils sont lus dans la langue du magasin."
+"A Tab Manager tab is shown even when the widget inside it has nothing to list. If most products have no posts, the widget under the similar products is the tidier choice, since it disappears on its own.","Un onglet Tab Manager s'affiche même lorsque le widget qu'il contient n'a rien à lister. Si la plupart des produits n'ont aucun article, le widget sous les produits similaires est le choix le plus propre, puisqu'il disparaît de lui-même."
+"Sidebar widgets are enabled individually in **Sidebar**. Categories, Topics and Tags can use a fixed-height native-scroll card; frontend terms with no published post for the current store are hidden.","Les widgets de la barre latérale s'activent individuellement dans **Barre latérale**. Catégories, Sujets et Balises peuvent utiliser une carte à hauteur fixe avec défilement natif ; les termes de la boutique sans article publié pour le magasin actuel sont masqués."
+"The **Compare** and **Wishlist** boxes in the sidebar list the products the shopper is comparing or has saved to their wishlist, with a link to the comparison page or the wishlist. They bring a reader who browsed the shop back to the products they were weighing up. Both are off by default.","Les boîtes **Comparer** et **Liste de souhaits** de la barre latérale listent les produits que l'acheteur compare ou a enregistrés dans sa liste de souhaits, avec un lien vers la page de comparaison ou la liste de souhaits. Elles ramènent un lecteur qui a parcouru la boutique vers les produits qu'il hésitait à choisir. Les deux sont désactivées par défaut."
+RSS and comments,RSS et commentaires
+RSS and comments are opt-in. Enable the RSS icon in **Display** and enable comments in **Comments** only when the store needs them.,Le RSS et les commentaires sont optionnels. Activez l'icône RSS dans **Affichage** et les commentaires dans **Commentaires** uniquement lorsque la boutique en a besoin.
+Comment system,Système de commentaires
+What it needs,Ce qu'il faut
+Moderation,Modération
+Native,Natif
+No external service.,Aucun service externe.
+`Content > Blog on Steroids > Manage Comments`.,`Content > Blog on Steroids > Manage Comments`.
+The Disqus unique forum name.,Le nom de forum unique Disqus.
+The Disqus dashboard.,Le tableau de bord Disqus.
+"Import, export and backups","Import, export et sauvegardes"
+"There are three separate things here, and they are easy to confuse. **Exporting and re-importing your own content** moves posts between environments. **Importing another blog** reads WordPress, AheadWorks, MageFan or Mageplaza directly out of its database. **Transferring settings** moves the configuration and no content at all.","Il y a ici trois choses distinctes, faciles à confondre. **Exporter puis réimporter votre propre contenu** déplace des articles entre environnements. **Importer un autre blog** lit WordPress, AheadWorks, MageFan ou Mageplaza directement dans sa base de données. **Transférer les réglages** déplace la configuration et aucun contenu."
+"Your own content, out and back","Votre propre contenu, à l'aller et au retour"
+"Every grid - Posts, Categories, Tags, Topics - has its own **Export CSV** button, and the Posts grid also offers **Export All** as CSV or JSON. Each of these writes a file the matching Import button reads back, so an export is also a backup you can restore.","Chaque grille - Articles, Catégories, Balises, Sujets - a son propre bouton **Exporter CSV**, et la grille des articles propose aussi **Tout exporter** en CSV ou en JSON. Chacun écrit un fichier que le bouton Importer correspondant relit ; un export est donc aussi une sauvegarde que vous pouvez restaurer."
+Format,Format
+What it holds,Ce qu'il contient
+Use it for,À utiliser pour
+CSV per entity,CSV par entité
+"Every column the table has, one record per row.","Toutes les colonnes de la table, un enregistrement par ligne."
+"Editing in a spreadsheet, or moving one kind of record.","Modifier dans un tableur, ou déplacer un seul type d'enregistrement."
+All posts as JSON,Tous les articles en JSON
+"Everything CSV holds, plus the post body and the links to tags, topics, categories and products.","Tout ce que contient le CSV, plus le corps de l'article et les liens vers les balises, sujets, catégories et produits."
+"A real backup, or moving posts between installations.","Une vraie sauvegarde, ou déplacer des articles entre installations."
+"Use JSON when you want a post to arrive complete. CSV carries the columns of the post table, so what it cannot carry is the relations - which tags, topics, categories and products a post is attached to. Those live in their own tables and only the JSON export writes them.","Utilisez le JSON lorsque vous voulez qu'un article arrive complet. Le CSV porte les colonnes de la table des articles ; ce qu'il ne peut donc pas porter, ce sont les relations - quelles balises, quels sujets, catégories et produits sont rattachés à un article. Elles vivent dans leurs propres tables et seul l'export JSON les écrit."
+"An empty cell in a CSV means ""no value"", and is stored as such rather than as zero. Importing a file you exported changes nothing about the records already there: that is checked, not assumed.","Une cellule vide dans un CSV signifie « aucune valeur » et est enregistrée comme telle, et non comme zéro. Importer un fichier que vous avez exporté ne change rien aux enregistrements déjà présents : cela est vérifié, non présumé."
+Importing another blog,Importer un autre blog
+"`Content > Blog on Steroids > Import` reads another blog straight out of its database. The menu entry is hidden unless **Show ""Import"" menu item** is set to Yes in `Advanced Settings`.","`Content > Blog on Steroids > Import` lit un autre blog directement dans sa base de données. L'entrée de menu est masquée, sauf si **Afficher l'élément de menu « Importer »** est sur Oui dans `Advanced Settings`."
+Source,Source
+What it copies,Ce qu'il copie
+Connection,Connexion
+WordPress,WordPress
+"Posts, tags, categories, authors, comments, and the links between them.","Articles, balises, catégories, auteurs, commentaires, et les liens entre eux."
+Its own database.,Sa propre base de données.
+"Posts, tags, categories, authors, comments, and the category-to-post links.","Articles, balises, catégories, auteurs, commentaires, et les liens catégorie-article."
+"Posts, tags, categories, authors, comments.","Articles, balises, catégories, auteurs, commentaires."
+"Authors, posts, tags, **topics**, categories, comments.","Auteurs, articles, balises, **sujets**, catégories, commentaires."
+This installation's own database. No connection details needed - use **Autodetect**.,La propre base de données de cette installation. Aucun détail de connexion requis - utilisez **Détection automatique**.
+"For the first three, fill in **Database Host**, **Database Name**, **Database User Name**, **Database Password** and the **Table Prefix** the other blog uses. The database user needs read access only. If the other site is on another machine, its MySQL has to accept a connection from this one, which is usually what fails first.","Pour les trois premiers, renseignez **Hôte de base de données**, **Nom de la base de données**, **Nom d'utilisateur de la base de données**, **Mot de passe de la base de données** et le **Préfixe de table** utilisé par l'autre blog. L'utilisateur de base de données n'a besoin que d'un accès en lecture. Si l'autre site est sur une autre machine, son MySQL doit accepter une connexion depuis celle-ci, ce qui est généralement la première chose qui échoue."
+Take a database backup of **this** installation. Not of the one you are importing from - of this one.,Faites une sauvegarde de la base de données de **cette** installation. Pas de celle depuis laquelle vous importez - de celle-ci.
+"Choose the source and fill in the connection. For Mageplaza, press **Autodetect** instead and let it find the tables.","Choisissez la source et renseignez la connexion. Pour Mageplaza, cliquez plutôt sur **Détection automatique** et laissez-le trouver les tables."
+Choose **Import Behaviour**. See the table below; this is the field that can remove content.,Choisissez le **Comportement d'importation**. Voir le tableau ci-dessous ; c'est le champ qui peut supprimer du contenu.
+Set **Allow update content on existing URL-key**. Yes overwrites a post that already has that URL key; No creates a second post instead.,Définissez **Autoriser la mise à jour du contenu pour une clé URL existante**. Oui écrase un article qui a déjà cette clé URL ; Non crée plutôt un second article.
+"Run it, and read the result. It reports how many records of each kind it added, and names any record whose content is worth looking at before the page goes live.","Lancez-le et lisez le résultat. Il indique combien d'enregistrements de chaque type il a ajoutés, et nomme tout enregistrement dont le contenu mérite d'être examiné avant la mise en ligne de la page."
+Open a handful of the imported posts on the storefront. Images and links are the parts that need attention.,Ouvrez quelques articles importés en boutique. Les images et les liens sont les éléments qui demandent de l'attention.
+"Adds what is new and leaves everything else alone. The safe one, and the one to use unless you know you want another.","Ajoute ce qui est nouveau et laisse tout le reste intact. Le plus sûr, à utiliser sauf si vous savez que vous voulez un autre comportement."
+"Removes what a previous import from this same kind of source brought in, then imports again. Posts you wrote here are not touched - only records carrying an import stamp from that source type.","Supprime ce qu'un import précédent depuis ce même type de source a apporté, puis importe de nouveau. Les articles que vous avez écrits ici ne sont pas touchés - seulement les enregistrements portant une marque d'import de ce type de source."
+"Removes what a previous import from this kind of source brought in, and imports nothing. This is how you undo an import that went wrong.","Supprime ce qu'un import précédent depuis ce type de source a apporté, et n'importe rien. C'est ainsi que vous annulez un import qui s'est mal passé."
+"**Replace** and **Delete** match on the kind of source, not on the particular database. If you have imported from two different WordPress sites, running either against one of them removes the records from both. Add / Update is the only behaviour that cannot remove anything.","**Remplacer** et **Supprimer** correspondent au type de source, et non à la base de données précise. Si vous avez importé depuis deux sites WordPress différents, lancer l'un ou l'autre sur l'un d'eux supprime les enregistrements des deux. Ajouter / Mettre à jour est le seul comportement qui ne peut rien supprimer."
+"Run an external import on staging before you run it anywhere that matters. Old posts routinely carry the previous theme's markup and absolute links back to the site they came from; WordPress image URLs are rewritten to this installation's media folder, but the files themselves still have to be copied across.","Lancez un import externe sur la préproduction avant de le lancer là où cela compte. Les anciens articles contiennent couramment le balisage du thème précédent et des liens absolus vers le site d'origine ; les URL d'images WordPress sont réécrites vers le dossier média de cette installation, mais les fichiers eux-mêmes doivent encore être copiés."
+What an import tells you about the content,Ce qu'un import vous dit du contenu
+"Every import - a file you uploaded or another blog's database - reads each record before storing it and reports anything in it that can run in a reader's browser: a script or iframe loaded from another host, named by host; `eval()`, `atob()`, `new Function()`, `document.cookie`; inline `onerror=`-style handlers; `javascript:` links; a `<base>` tag; a PHP open tag; a long base64 blob; a link hidden inside invisible text.","Chaque import - un fichier que vous avez chargé ou la base de données d'un autre blog - lit chaque enregistrement avant de le stocker et signale tout ce qui peut s'exécuter dans le navigateur d'un lecteur : un script ou un iframe chargé depuis un autre hôte, nommé par hôte ; `eval()`, `atob()`, `new Function()`, `document.cookie` ; des gestionnaires en ligne de type `onerror=` ; des liens `javascript:` ; une balise `<base>` ; une balise ouvrante PHP ; un long bloc base64 ; un lien caché dans du texte invisible."
+"**Nothing is removed or rewritten.** JavaScript you put in a post yourself is legitimate, and a post exported with a script in it imports back exactly as it left. The report exists because an import is the one moment content arrives from a system nobody here administers - a database compromised years ago hands over its payload looking like any other post. The message tells you which records to look at; the judgement is yours.","**Rien n'est supprimé ni réécrit.** Le JavaScript que vous placez vous-même dans un article est légitime, et un article exporté avec un script s'importe exactement comme il est parti. Le rapport existe parce qu'un import est le seul moment où du contenu arrive d'un système que personne ici n'administre - une base de données compromise il y a des années livre sa charge utile sous l'apparence d'un article comme les autres. Le message vous indique quels enregistrements examiner ; le jugement vous appartient."
+"Content cannot cause an SQL injection here. Injection comes from how a query is built, not from what is stored in it, and every query the Blog builds binds its parameters.","Le contenu ne peut pas provoquer d'injection SQL ici. L'injection vient de la façon dont une requête est construite, non de ce qu'elle contient, et chaque requête construite par le blog lie ses paramètres."
+"Settings, separately","Les réglages, séparément"
+"`Advanced Settings > Import / Export Settings` downloads every explicitly saved Blog setting, at the default, website and store scopes, as one JSON file. Importing that file **replaces all of them** - it is a migration tool, not a merge. Export before a migration; import only into an environment whose Blog configuration you mean to overwrite.","`Advanced Settings > Import / Export Settings` télécharge chaque réglage du blog explicitement enregistré, aux portées par défaut, site web et magasin, dans un seul fichier JSON. Importer ce fichier **les remplace tous** - c'est un outil de migration, non une fusion. Exportez avant une migration ; n'importez que dans un environnement dont vous voulez écraser la configuration du blog."
+"REST API keys are deliberately **not** in the settings export. Only a digest of a key is stored, so an exported key could never be used again - and if it could, stage and live would be accepting the same credential. Generate separate keys in each environment.","Les clés d'API REST ne figurent volontairement **pas** dans l'export des réglages. Seule l'empreinte d'une clé est stockée, donc une clé exportée ne pourrait plus jamais servir - et si elle le pouvait, la préproduction et la production accepteraient le même identifiant. Générez des clés distinctes dans chaque environnement."
+API / REST,API / REST
+"The Blog publishes 46 REST routes under `/rest/V1/smcstylus_blog/`. They are closed until you open them, they authenticate with a key of their own rather than an administrator account, and by default that key reaches the Blog and nothing else.","Le blog publie 46 routes REST sous `/rest/V1/smcstylus_blog/`. Elles sont fermées tant que vous ne les ouvrez pas, elles s'authentifient avec une clé qui leur est propre plutôt qu'avec un compte administrateur, et par défaut cette clé atteint le blog et rien d'autre."
+Switching it on,L'activer
+Open `Stores > Configuration > SMCstylus > Blog on Steroids > Advanced Settings`.,Ouvrez `Stores > Configuration > SMCstylus > Blog on Steroids > Advanced Settings`.
+"Set **Enable Blog REST API** to Yes. Until you do, every route answers `404` - not `401` - so a closed API does not announce that it exists.","Réglez **Activer l'API REST du blog** sur Oui. Tant que ce n'est pas fait, chaque route répond `404` - et non `401` - afin qu'une API fermée n'annonce pas son existence."
+Leave **Restrict API Key to Blog Resources** set to Yes unless you have a reason not to.,"Laissez **Restreindre la clé API aux ressources du blog** sur Oui, sauf raison contraire."
+Flush the configuration cache.,Videz le cache de configuration.
+"Go to `Content > Blog on Steroids > REST API Keys` and generate a key. Name it after whatever will use it, and choose how long it should last.","Allez dans `Content > Blog on Steroids > REST API Keys` et générez une clé. Nommez-la d'après ce qui l'utilisera, et choisissez sa durée de validité."
+"Copy the key from the panel that appears and store it with your other credentials. **It is shown once.** Only a digest of it is kept, so there is nothing left to show you afterwards - the screen can only ever show its first and last few characters, enough to recognise which key is which.","Copiez la clé depuis le panneau qui apparaît et conservez-la avec vos autres identifiants. **Elle n'est affichée qu'une fois.** Seule son empreinte est conservée, il n'y a donc plus rien à vous montrer ensuite - l'écran ne peut jamais afficher que ses premiers et derniers caractères, de quoi reconnaître quelle clé est laquelle."
+"The key is a credential, not an identifier. Anyone holding it can create, change and delete Blog content. Send it only over HTTPS, keep it out of URLs and front-end code, and treat it the way you would treat an administrator password.","La clé est un identifiant de connexion, non un simple repère. Quiconque la détient peut créer, modifier et supprimer du contenu du blog. Envoyez-la uniquement en HTTPS, gardez-la hors des URL et du code front-end, et traitez-la comme un mot de passe administrateur."
+"Generate one key per thing that calls the API. Then a single integration can be cut off without stopping the others, and the **Last used** column tells you which keys are still in service and which can be retired.","Générez une clé par élément qui appelle l'API. Ainsi, une intégration peut être coupée sans arrêter les autres, et la colonne **Dernière utilisation** indique quelles clés sont encore en service et lesquelles peuvent être retirées."
+"**Restrict API Key to Blog Resources** should stay on. With it off, the key authorises every admin REST resource on the installation - customers and orders included - which is what the setting's own description means by ""full admin access"".","**Restreindre la clé API aux ressources du blog** doit rester activé. Désactivé, la clé autorise toutes les ressources REST d'administration de l'installation - clients et commandes compris - ce que la description du réglage appelle elle-même « accès administrateur complet »."
+Authenticating a request,Authentifier une requête
+"Send the key in an `X-Api-Key` header. No token call, no administrator account and no OAuth handshake is involved.","Envoyez la clé dans un en-tête `X-Api-Key`. Aucun appel de jeton, aucun compte administrateur et aucune négociation OAuth n'est nécessaire."
+Response,Réponse
+What it means,Ce que cela signifie
+"`404` with ""no route matches""",`404` avec « no route matches »
+"**Enable Blog REST API** is off, or the path is wrong. Check the setting first.","**Activer l'API REST du blog** est désactivé, ou le chemin est incorrect. Vérifiez d'abord le réglage."
+"`401` ""The consumer isn't authorized""",`401` « The consumer isn't authorized »
+"No key, a wrong key, or a Blog key asking for something outside the Blog while the restrict setting is on.","Pas de clé, une mauvaise clé, ou une clé du blog demandant quelque chose en dehors du blog alors que le réglage de restriction est activé."
+`400` with a message,`400` avec un message
+"The request was understood and refused - a post without a name or author, or one naming a category that does not exist. The message says which.","La requête a été comprise et refusée - un article sans nom ni auteur, ou un article nommant une catégorie qui n'existe pas. Le message indique laquelle."
+`200` with `false`,`200` avec `false`
+"A delete for an id that does not exist. It is not an error, and nothing was deleted.","Une suppression pour un identifiant qui n'existe pas. Ce n'est pas une erreur, et rien n'a été supprimé."
+Reading,Lecture
+"Each entity has a plain route that returns everything, a `/view/:id` route for one record, and a `/list` route that takes Magento's standard `searchCriteria` and returns the usual `items` / `search_criteria` / `total_count` envelope.","Chaque entité a une route simple qui renvoie tout, une route `/view/:id` pour un enregistrement, et une route `/list` qui accepte le `searchCriteria` standard de Magento et renvoie l'enveloppe habituelle `items` / `search_criteria` / `total_count`."
+"Creating, changing and removing","Créer, modifier et supprimer"
+"Writing uses `/create`, `/update/:id` and `/delete/:id` rather than the bare path. A create returns the stored record, an update returns it as it now stands, and a delete returns `true` or `false`.","L'écriture utilise `/create`, `/update/:id` et `/delete/:id` plutôt que le chemin nu. Une création renvoie l'enregistrement stocké, une mise à jour le renvoie dans son état actuel, et une suppression renvoie `true` ou `false`."
+"Name a post's categories, tags and topics with `category_ids`, `tag_ids` and `topic_ids` - an array of ids, or a comma separated string. Those are the names the API exposes. When you read a post back, the same fields tell you what it is actually attached to.","Nommez les catégories, balises et sujets d'un article avec `category_ids`, `tag_ids` et `topic_ids` - un tableau d'identifiants, ou une chaîne séparée par des virgules. Ce sont les noms exposés par l'API. Lorsque vous relisez un article, les mêmes champs vous indiquent à quoi il est réellement rattaché."
+"A post is refused unless it has a name and an `author_id` that exists, and every category, tag and topic it names exists too. An author id is the author's own id, which is the same number as the administrator's user id for authors created from the admin panel.","Un article est refusé s'il n'a pas de nom, s'il n'a pas d'`author_id` existant, ou si une catégorie, une balise ou un sujet qu'il nomme n'existe pas. L'identifiant d'un auteur est l'identifiant propre de l'auteur, qui est le même nombre que l'identifiant d'utilisateur administrateur pour les auteurs créés depuis le panneau d'administration."
+"A created post is disabled unless you say `""enabled"": 1`, is visible to every store unless you give `store_ids`, gets `INDEX,FOLLOW` for robots and `empty` for its layout, and is stamped with the current time as its publish date if you do not supply one. A created tag, topic or category is enabled by default; a category with no `parent_id` hangs under the root.","Un article créé est désactivé, sauf si vous indiquez `""enabled"": 1`, est visible dans tous les magasins sauf si vous donnez `store_ids`, reçoit `INDEX,FOLLOW` pour les robots et `empty` pour sa mise en page, et est horodaté à l'heure actuelle comme date de publication si vous n'en fournissez pas. Une balise, un sujet ou une catégorie créé est activé par défaut ; une catégorie sans `parent_id` se place sous la racine."
+Every route,Toutes les routes
+Method,Méthode
+Route under `/rest/V1/smcstylus_blog`,Route sous `/rest/V1/smcstylus_blog`
+What it answers,Ce qu'elle renvoie
+Every published post.,Tous les articles publiés.
+"Posts, by `searchCriteria`.","Les articles, selon `searchCriteria`."
+One post.,Un article.
+The posts related to one post.,Les articles liés à un article.
+The products attached to one post.,Les produits rattachés à un article.
+The categories one post belongs to.,Les catégories auxquelles appartient un article.
+The comments on one post.,Les commentaires d'un article.
+The likes on one post.,Les mentions « j'aime » d'un article.
+"Posts by one author, by id.","Les articles d'un auteur, par identifiant."
+"Posts by one author, by name.","Les articles d'un auteur, par nom."
+"Posts carrying one tag, by name.","Les articles portant une balise, par nom."
+Creates a post.,Crée un article.
+Changes a post.,Modifie un article.
+Removes a post.,Supprime un article.
+Adds a comment to a post.,Ajoute un commentaire à un article.
+Every comment.,Tous les commentaires.
+"Comments, by `searchCriteria`.","Les commentaires, selon `searchCriteria`."
+One comment.,Un commentaire.
+Every category.,Toutes les catégories.
+"Categories, by `searchCriteria`.","Les catégories, selon `searchCriteria`."
+One category.,Une catégorie.
+"Posts in one category, by id.","Les articles d'une catégorie, par identifiant."
+"Posts in one category, by url key.","Les articles d'une catégorie, par clé URL."
+Creates a category.,Crée une catégorie.
+Changes a category.,Modifie une catégorie.
+Removes a category and everything below it.,Supprime une catégorie et tout ce qui se trouve en dessous.
+Every tag.,Toutes les balises.
+"Tags, by `searchCriteria`.","Les balises, selon `searchCriteria`."
+One tag.,Une balise.
+Creates a tag.,Crée une balise.
+Changes a tag.,Modifie une balise.
+Removes a tag.,Supprime une balise.
+Every topic.,Tous les sujets.
+"Topics, by `searchCriteria`.","Les sujets, selon `searchCriteria`."
+One topic.,Un sujet.
+Posts under one topic.,Les articles d'un sujet.
+Creates a topic.,Crée un sujet.
+Changes a topic.,Modifie un sujet.
+Removes a topic.,Supprime un sujet.
+Every author.,Tous les auteurs.
+Creates an author. A customer may be an author only once.,Crée un auteur. Un client ne peut être auteur qu'une seule fois.
+Changes an author.,Modifie un auteur.
+Removes an author.,Supprime un auteur.
+The months that have posts.,Les mois qui ont des articles.
+The posts published in one month.,Les articles publiés au cours d'un mois.
+The storefront configuration the Blog is running with.,La configuration de la boutique avec laquelle le blog fonctionne.
+Looking after the keys,Gérer les clés
+Everything below is on `Content > Blog on Steroids > REST API Keys`.,Tout ce qui suit se trouve dans `Content > Blog on Steroids > REST API Keys`.
+Column,Colonne
+What it tells you,Ce qu'elle indique
+"What the key is for. Yours to choose, and the only way to tell keys apart.","À quoi sert la clé. À vous de choisir, et c'est le seul moyen de distinguer les clés."
+Key,Clé
+"Its first and last characters, which is all that can be shown. Enough to match a key you hold against a row here.","Ses premiers et derniers caractères, tout ce qui peut être affiché. De quoi faire correspondre une clé que vous détenez à une ligne d'ici."
+"Active, Expired or Revoked. Only an Active key authenticates anything.","Active, Expirée ou Révoquée. Seule une clé Active authentifie quoi que ce soit."
+Expires,Expire
+"When it stops working by itself, or Never.","Quand elle cesse de fonctionner d'elle-même, ou Jamais."
+Last used,Dernière utilisation
+When a request last arrived with it. Empty means it has never been used - which is worth asking about.,Quand une requête est arrivée avec elle pour la dernière fois. Vide signifie qu'elle n'a jamais été utilisée - ce qui mérite qu'on s'interroge.
+Generated,Générée
+"When it was made, and by which administrator.","Quand elle a été créée, et par quel administrateur."
+"**New key** keeps the name and replaces the key. The old one stops working immediately, so change the client in the same maintenance window. The replacement is shown once, like the first one.","**Nouvelle clé** conserve le nom et remplace la clé. L'ancienne cesse de fonctionner immédiatement, modifiez donc le client dans la même fenêtre de maintenance. La clé de remplacement n'est affichée qu'une fois, comme la première."
+"**Revoke** stops one key at once and leaves everything else working. The row stays, so you keep the record of what existed and when it was last used.","**Révoquer** arrête une clé immédiatement et laisse tout le reste fonctionner. La ligne reste, vous gardez donc la trace de ce qui existait et de la dernière utilisation."
+**Remove record** is only offered for a key that is already revoked. Removing an active key would stop it working with nothing left to say why.,**Supprimer l'enregistrement** n'est proposé que pour une clé déjà révoquée. Supprimer une clé active l'empêcherait de fonctionner sans rien laisser pour expliquer pourquoi.
+"**Expiry** is set when the key is generated: 7, 30, 60, 90 days, a year, a date of your choosing, or never. A key that never expires is a credential that outlives whoever knew about it.","**Expiration** se définit à la génération de la clé : 7, 30, 60, 90 jours, un an, une date de votre choix, ou jamais. Une clé qui n'expire jamais est un identifiant qui survit à quiconque en avait connaissance."
+"**To close the API entirely**, set **Enable Blog REST API** to No. Every route goes back to `404` at once, whatever key is sent.","**Pour fermer complètement l'API**, réglez **Activer l'API REST du blog** sur Non. Chaque route revient aussitôt à `404`, quelle que soit la clé envoyée."
+"What is stored is a SHA-256 digest of the key and its first and last few characters - never the key. A copy of the database yields nothing a caller could use. A key is read from a header rather than a query string, so it does not reach web-server access logs either.","Ce qui est stocké est une empreinte SHA-256 de la clé et ses premiers et derniers caractères - jamais la clé. Une copie de la base de données ne donne rien qu'un appelant puisse utiliser. Une clé est lue depuis un en-tête plutôt que depuis une chaîne de requête, de sorte qu'elle n'atteint pas non plus les journaux d'accès du serveur web."
+"Do not put the key in a browser, a mobile app or anything else you hand to a user: a credential shipped to a client is a published credential. Call the Blog API from your own server and let your own front end talk to that.","Ne placez pas la clé dans un navigateur, une application mobile ou tout ce que vous remettez à un utilisateur : un identifiant livré à un client est un identifiant publié. Appelez l'API du blog depuis votre propre serveur et laissez votre propre front-end s'adresser à lui."
+Troubleshooting,Dépannage
+Symptom,Symptôme
+Cause and fix,Cause et solution
+`/blog` returns 404,`/blog` renvoie 404
+"Check Blog Enable, Blog URL Key and URL Suffix for the active store scope, then clean configuration and page cache.","Vérifiez Activer le blog, Clé URL du blog et Suffixe URL pour la portée de magasin active, puis videz le cache de configuration et le cache des pages."
+A post is missing,Un article est absent
+"Check status, publish date and store assignment. It may be scheduled, in Bin, disabled or assigned to another store.","Vérifiez le statut, la date de publication et l'affectation au magasin. Il peut être planifié, dans la corbeille, désactivé ou affecté à un autre magasin."
+A term opens the wrong page,Un terme ouvre la mauvaise page
+Check URL key and store assignment. A matching store-specific term takes precedence over the Global fallback.,Vérifiez la clé URL et l'affectation au magasin. Un terme spécifique au magasin correspondant l'emporte sur le repli Global.
+A sidebar term is hidden,Un terme de la barre latérale est masqué
+"The frontend hides categories, topics and tags with zero published posts in the current store.","La boutique masque les catégories, sujets et balises sans article publié dans le magasin actuel."
+A just-saved post is not visible,Un article tout juste enregistré n'est pas visible
+"A post save invalidates the Blog full-page cache tag. If another cache or CDN is in front of Magento, purge that layer as well.","Enregistrer un article invalide la balise de cache de page complète du blog. Si un autre cache ou un CDN se trouve devant Magento, purgez aussi cette couche."
+Import or Export is missing,L'import ou l'export est absent
+Check **Admin Menu Visibility** and the administrator ACL role.,Vérifiez **Visibilité du menu d'administration** et le rôle ACL de l'administrateur.
+Posts and revisions,Articles et révisions
+"TinyMCE writing, post-specific CSS, translation groups, scheduling, featured images, revision history and a recoverable Bin.","Rédaction avec TinyMCE, CSS propre à l'article, groupes de traduction, planification, images à la une, historique des révisions et corbeille récupérable."
+"Categories, tags and topics","Catégories, balises et sujets"
+"Store-aware editorial terms with trimmed validation, capitalization tools and duplicate-safe bulk creation limited to 100 entries.","Termes éditoriaux dépendant du magasin, avec validation par suppression des espaces, outils de capitalisation et création en masse sans doublons limitée à 100 entrées."
+Customer-linked authors with profiles and their own post archives.,"Auteurs liés à des clients, avec profils et leurs propres archives d'articles."
+Store-aware URLs,URL dépendant du magasin
+The same URL key can be used on separate stores; store records override the global fallback.,La même clé URL peut être utilisée dans des magasins distincts ; les enregistrements du magasin remplacent le repli global.
+Storefront,Boutique
+SEO and routing,SEO et routage
+"Editable URL keys, meta fields, canonical URLs, route and suffix settings per scope.","Clés URL modifiables, champs méta, URL canoniques, réglages de route et de suffixe par portée."
+"Post list, sidebar and widgets","Liste d'articles, barre latérale et widgets"
+"A configurable Recent/Popular list header and page size, plus taxonomy and archive widgets with compact native scrolling.","Un en-tête de liste Récents/Populaires et une taille de page configurables, ainsi que des widgets de taxonomie et d'archives avec défilement natif compact."
+Optional RSS plus native or Disqus comments; both are disabled by default.,RSS facultatif et commentaires natifs ou Disqus ; les deux sont désactivés par défaut.
+Resilient media,Médias résilients
+Missing post or WYSIWYG images fall back safely without breaking the article layout.,Les images d'articles ou WYSIWYG manquantes se replient proprement sans casser la mise en page de l'article.
+Readers and products,Lecteurs et produits
+"A widget lists on each product page the posts about it, with their number, a page with all of them and a text when there are none, under the similar products or in a product tab.","Un widget liste sur chaque page produit les articles qui en parlent, avec leur nombre, une page avec tous et un texte lorsqu'il n'y en a aucun, sous les produits similaires ou dans un onglet produit."
+Sharing,Partage
+"The phone's own share menu, then WhatsApp, Facebook, X, Pinterest, LinkedIn, Telegram and email, each switched on or off per store view.","Le menu de partage propre au téléphone, puis WhatsApp, Facebook, X, Pinterest, LinkedIn, Telegram et e-mail, chacun activé ou désactivé par vue du magasin."
+"One vote per reader, which a second click takes back or changes, limited to chosen customer groups if needed.","Un vote par lecteur, qu'un second clic annule ou modifie, limité à des groupes de clients choisis si nécessaire."
+Honest view counts,Nombre de vues honnête
+"Blog authors and the browsers staff mark are not counted, so Popular Posts reflect real readers.","Les auteurs du blog et les navigateurs marqués par l'équipe ne sont pas comptés, de sorte que les articles populaires reflètent de vrais lecteurs."
+Operations,Opérations
+Content import and export,Import et export de contenu
+"Import supported blog platforms and export filtered post, category, tag and topic data.","Importez depuis les plateformes de blog prises en charge et exportez des données filtrées d'articles, de catégories, de balises et de sujets."
+"Export or atomically restore every Blog setting across Default, Website and Store View scopes.","Exportez ou restaurez de façon atomique tous les réglages du blog aux portées Par défaut, Site web et Vue du magasin."
+Safe deletion,Suppression sûre
+"Move posts to Bin, restore them when needed, or empty the Bin deliberately.","Déplacez les articles dans la corbeille, restaurez-les au besoin, ou videz la corbeille délibérément."
+Fresh pages,Pages à jour
+"Saving a post invalidates its Blog cache tags, so listings refresh without a manual Magento cache flush.","Enregistrer un article invalide ses balises de cache du blog, de sorte que les listes se rafraîchissent sans vider manuellement le cache de Magento."
+Configure the store scope,Configurer la portée du magasin
+"Choose the scope, enable the Blog, then set its route, URL suffix, name and sidebar behaviour.","Choisissez la portée, activez le blog, puis définissez sa route, son suffixe d'URL, son nom et le comportement de la barre latérale."
+Open settings,Ouvrir les réglages
+Build the taxonomy,Construire la taxonomie
+"Create categories first, then use tags and topics for cross-cutting editorial groups.","Créez d'abord les catégories, puis utilisez les balises et les sujets pour des groupes éditoriaux transversaux."
+Manage categories,Gérer les catégories
+Add taxonomy in bulk,Ajouter la taxonomie en masse
+"Paste up to 100 comma- or line-separated names, optionally normalize capitalization, then review the per-Store View duplicate report.","Collez jusqu'à 100 noms séparés par des virgules ou des retours à la ligne, normalisez éventuellement la capitalisation, puis examinez le rapport de doublons par vue du magasin."
+Open taxonomy,Ouvrir la taxonomie
+Add authors,Ajouter des auteurs
+Link an author to a customer account before assigning that author to posts.,Liez un auteur à un compte client avant d'affecter cet auteur à des articles.
+Manage authors,Gérer les auteurs
+Write and publish,Rédiger et publier
+"Use the editor, assign store-aware terms, review SEO fields and publish or schedule the post.","Utilisez l'éditeur, affectez des termes dépendant du magasin, vérifiez les champs SEO, puis publiez ou planifiez l'article."
+Manage posts,Gérer les articles
+My Blog,Mon blog
+"Yes: customers can ask to become authors, and ""My Blog"" in My Account lets approved authors write and manage their posts. No: none of it for any customer, approved authors included; the posts they published stay.","Oui : les clients peuvent demander à devenir auteurs, et « Mon blog » dans leur compte permet aux auteurs approuvés d'écrire et de gérer leurs articles. Non : rien de tout cela pour aucun client, auteurs approuvés compris ; les articles qu'ils ont publiés restent."
+"Yes: an author sign-up option in customer registration, and ""My Blog"" in My Account, where authors write and manage their posts. No: none of it, for any customer, approved authors included; their published posts stay.","Oui : une option d'inscription comme auteur à l'inscription du client, et « Mon blog » dans son compte, où les auteurs écrivent et gèrent leurs articles. Non : rien de tout cela, pour aucun client, auteurs approuvés compris ; leurs articles publiés restent."
+Become an Author,Devenir auteur
+Built with %1 from %2,Réalisé avec %1 par %2
+"The container comes with the Blog, not with the theme, so it exists on any theme. It sits right after the theme's similar-products block when that block is named `pattern.related`, and at the end of the product page otherwise.","Le conteneur est fourni par le Blog, pas par le thème : il existe donc avec n'importe quel thème. Il se place juste après le bloc de produits similaires du thème lorsque celui-ci s'appelle `pattern.related`, sinon à la fin de la page produit."
+"Scheduled Posts","Articles programmés"
+"Show Scheduled Posts On Time","Afficher les articles programmés à l'heure"
+"A post with a future publish date stays hidden until then. Blog pages are cached, so without this it shows up in the lists only when the page cache expires or is cleared. <strong>Yes</strong> runs a cron job every 5 minutes that clears the cache of posts whose time has come. Leave <strong>No</strong> if you do not schedule posts: the job is then not run at all. Needs Magento's cron.","Un article dont la date de publication est future reste masqué jusque-là. Les pages du blog sont en cache : sans cette option, il n'apparaît dans les listes qu'à l'expiration ou au vidage du cache des pages. <strong>Oui</strong> exécute toutes les 5 minutes une tâche cron qui vide le cache des articles dont l'heure est venue. Laissez <strong>Non</strong> si vous ne programmez pas d'articles : la tâche n'est alors pas exécutée du tout. Nécessite le cron de Magento."
+"XML Sitemap","Plan du site XML"
+"Add the Blog to the XML Sitemap","Ajouter le blog au plan du site XML"
+"The blog's home page, its published posts and its categories go into the sitemap Magento generates (<strong>Marketing &gt; Site Map</strong>). A scheduled post is added once its publish date has come.","La page d'accueil du blog, ses articles publiés et ses catégories entrent dans le plan du site généré par Magento (<strong>Marketing &gt; Site Map</strong>). Un article programmé y est ajouté une fois sa date de publication arrivée."
+"Priority","Priorité"
+"Frequency","Fréquence"
+"Valid values range from 0.0 to 1.0.","Les valeurs valides vont de 0.0 à 1.0."
+"Publish immediately or schedule a future date. A scheduled post stays hidden until its publish time, its own address included. With **Scheduled Posts > Show Scheduled Posts On Time** on, it appears in the lists within five minutes of that time; otherwise when the page cache next expires.","Publiez immédiatement ou programmez une date future. Un article programmé reste masqué jusqu'à son heure de publication, y compris à sa propre adresse. Avec **Articles programmés > Afficher les articles programmés à l'heure** activé, il apparaît dans les listes dans les cinq minutes qui suivent ; sinon, à la prochaine expiration du cache des pages."
+"A post with a future publish date stays hidden, its own address included. Yes: a cron job every 5 minutes clears the cache when its time comes, so it appears in the lists right away. No: the job does not run at all.","Un article dont la date de publication est future reste masqué, y compris à sa propre adresse. Oui : une tâche cron toutes les 5 minutes vide le cache quand son heure arrive, il apparaît alors aussitôt dans les listes. Non : la tâche ne s'exécute pas du tout."
+"The blog's home page, published posts and categories in Magento's XML sitemap, with their own priority and frequency. On by default.","La page d'accueil du blog, les articles publiés et les catégories dans le plan du site XML de Magento, avec leur propre priorité et fréquence. Activé par défaut."
+"Blog on Steroids","Blog on Steroids"

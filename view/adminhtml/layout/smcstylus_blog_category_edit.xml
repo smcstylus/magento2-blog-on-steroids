@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="editor"/>
+    <head>
+        <css src="SMCstylus_Blog::css/admin-modern.css"/>
+    </head>
+    <body>
+        <referenceBlock name="page.actions.toolbar">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="smcstylus_blog_category_header_buttons"
+                   template="SMCstylus_Blog::category/header-buttons.phtml"
+                   before="-"/>
+        </referenceBlock>
+        <referenceContainer name="content">
+            <block class="SMCstylus\Blog\Block\Adminhtml\Category\Edit" name="smcstylus.blog.category.edit" template="category/edit.phtml"/>
+        </referenceContainer>
+        <referenceContainer name="left" htmlClass="admin__scope-old" htmlTag="div"/>
+        <referenceContainer name="left">
+            <block class="Magento\Backend\Block\Store\Switcher" name="smcstylus.blog.category.store.switcher" template="Magento_Backend::store/switcher.phtml">
+                <action method="setUseConfirm">
+                    <argument name="useConfirm" xsi:type="boolean">false</argument>
+                </action>
+                <action method="setShowManageStoresLink">
+                    <argument name="link" xsi:type="number">0</argument>
+                </action>
+            </block>
+            <block class="SMCstylus\Blog\Block\Adminhtml\Category\Tree" name="smcstylus.blog.category.tree" template="Magento_Catalog::catalog/category/tree.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,43 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Widget Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\MonthlyArchive\Widget;
+use Magento\Framework\Escaper;
+
+/** @var Widget $block */
+/** @var Escaper $escaper */
+$dateArrayCount  = $block->getDateArrayCount();
+$dateArrayUnique = $block->getDateArrayUnique();
+$dateLabel       = $block->getDateLabel();
+
+if ($block->isEnable() && $dateArrayUnique) : ?>
+    <div class="smcstylus-sidebar smcstylus_css">
+        <div class="row">
+            <div class="block-title col-xs-12 sidebar-archives">
+                <p class="block-smcstylus-sidebar-heading" role="heading"
+                   aria-level="2"><?= $escaper->escapeHtml($block->helperData->getBlogConfig('sidebar/monthly_archive/title') ?: __('Monthly Archive')) ?></p>
+            </div>
+            <div class="col-xs-12">
+                <ul class="menu-archives">
+                    <?php $size = $block->getDateCount() ?>
+                    <?php for ($i = 0; $i < $size; $i++) : ?>
+                        <li class="archive-item">
+                            <a class="list-archives"
+                               href="<?= $escaper->escapeUrl($block->getMonthlyUrl(date("Y-m", $block->dateTime->timestamp($dateArrayUnique[$i])))) ?>">
+                                <i class="ri-calendar-line" aria-hidden="true"></i>&nbsp;&nbsp;
+                                <?= $escaper->escapeHtml($dateLabel[$i] . '   (' . $dateArrayCount[$i] . ')') ?>
+                            </a>
+                        </li>
+                    <?php endfor; ?>
+                </ul>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>

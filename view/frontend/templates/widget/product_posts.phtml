@@ -1,0 +1,109 @@
+<?php
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/** @var \SMCstylus\Blog\Block\Widget\ProductPosts $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+if (!$block->getProductId()) {
+    return;
+}
+$posts = $block->getCollection();
+$total = $block->getTotal();
+// With no post about the product: nothing at all, or the "no articles" text.
+if (!$total && !$block->isOn('no_article_text')) {
+    return;
+}
+$display = $block->getDisplay();
+$title = (string)$block->getTitle();
+// The count and the link to every post matter only once there is more than one.
+$footer = [];
+if ($total > 1 && $block->isOn('articles_count')) {
+    $footer[] = '<span class="smcstylus-product-posts-count">'
+        . $escaper->escapeHtml(str_replace('%1', (string)$total, $block->getText('count_text', '%1 articles about this product')))
+        . '</span>';
+}
+if ($total > 1 && $block->isOn('show_all') && $block->getShowAllUrl()) {
+    $footer[] = '<a class="smcstylus-product-posts-all" href="' . $escaper->escapeUrl($block->getShowAllUrl()) . '">'
+        . $escaper->escapeHtml($block->getText('show_all_text', 'See all articles about this product'))
+        . '</a>';
+}
+$carouselId = 'smcstylus-product-posts-' . $block->getProductId() . '-' . substr(md5((string)$block->getNameInLayout()), 0, 6);
+?>
+<?php // similar_products: the theme's own section look, so the heading matches "Similar products". ?>
+<div class="similar_products smcstylus-product-posts smcstylus-product-posts--<?= /* @noEscape */ $display ?><?= $title === '' ? ' smcstylus-product-posts--untitled' : '' ?>">
+    <?php if ($title !== '') : ?>
+        <h3><?= $escaper->escapeHtml($title) ?></h3>
+    <?php endif; ?>
+    <?php if (!$total) : ?>
+        <p class="smcstylus-product-posts-none"><?= $escaper->escapeHtml($block->getText('no_posts_text', 'No articles about this product yet.')) ?></p>
+    <?php elseif ($display === 'carousel') : ?>
+        <?php $owl = $block->getOwlCarousel(); $themeOwl = $owl->getModuleName() !== $owl::OWN_MODULE; ?>
+        <?= $block->getLayout()->createBlock(\Magento\Framework\View\Element\Template::class)
+            ->setTemplate('SMCstylus_Blog::html/owl_css.phtml')->setData('owl_carousel', $owl)->toHtml() ?>
+        <div id="<?= /* @noEscape */ $carouselId ?>" class="products list items product-items owl-carousel">
+            <?php foreach ($posts as $post) : ?>
+                <?php $url = $escaper->escapeUrl($post->getUrl()); $name = $escaper->escapeHtmlAttr($post->getName()); ?>
+                <div class="post-list-item smcstylus-product-posts-slide">
+                    <a href="<?= /* @noEscape */ $url ?>" title="<?= /* @noEscape */ $name ?>">
+                        <img src="<?= $escaper->escapeUrl($block->resizeImage($post->getImage(), '400x')) ?>"
+                             alt="<?= /* @noEscape */ $name ?>" loading="lazy"/>
+                        <span class="smcstylus-product-posts-name"><?= $escaper->escapeHtml($post->getName()) ?></span>
+                    </a>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <script>
+            require(['jquery', <?= /* @noEscape */ $owl->getModuleNameJson() ?>], function ($) {
+                var $carousel = $('#<?= /* @noEscape */ $carouselId ?>');
+                // The theme starts every .owl-carousel on the page with these same options when it
+                // shows its similar products; Owl starts an element only once, whichever comes first.
+                if (!$carousel.data('owl.carousel')) {
+                    $carousel.owlCarousel({
+                        autoplay: false,
+                        loop: false,
+                        navRewind: true,
+                        margin: 10,
+                        nav: true,
+                        <?php if ($themeOwl) : ?>
+                        navText: ["<em class='porto-icon-left-open-huge'></em>", "<em class='porto-icon-right-open-huge'></em>"],
+                        <?php endif; ?>
+                        dots: true,
+                        responsive: {0: {items: 2}, 768: {items: 3}, 992: {items: 4}, 1200: {items: 5}}
+                    });
+                }
+            });
+        </script>
+    <?php else : ?>
+        <ul class="smcstylus-product-posts-list">
+            <?php foreach ($posts as $post) : ?>
+                <?php $url = $escaper->escapeUrl($post->getUrl()); $name = $escaper->escapeHtmlAttr($post->getName()); ?>
+                <li class="post-list-item">
+                    <?php if ($display === 'thumbs') : ?>
+                        <a class="smcstylus-product-posts-thumb" href="<?= /* @noEscape */ $url ?>" tabindex="-1">
+                            <img src="<?= $escaper->escapeUrl($block->resizeImage($post->getImage(), '240x')) ?>"
+                                 alt="<?= /* @noEscape */ $name ?>" loading="lazy" width="120" height="120"/>
+                        </a>
+                    <?php endif; ?>
+                    <?php if ($display === 'thumbs') : ?>
+                        <div class="smcstylus-product-posts-text">
+                            <a class="smcstylus-product-posts-name" href="<?= /* @noEscape */ $url ?>"><?= $escaper->escapeHtml($post->getName()) ?></a>
+                            <p class="smcstylus-product-posts-desc"><?= $escaper->escapeHtml(trim(strip_tags((string)$post->getShortDescription()))) ?></p>
+                        </div>
+                    <?php else : ?>
+                        <a class="smcstylus-product-posts-name" href="<?= /* @noEscape */ $url ?>"><?= $escaper->escapeHtml($post->getName()) ?></a>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+    <?php if ($footer) : ?>
+        <p class="smcstylus-product-posts-footer"><?= /* @noEscape */ implode(' <span class="smcstylus-product-posts-sep">|</span> ', $footer) ?></p>
+    <?php endif; ?>
+</div>

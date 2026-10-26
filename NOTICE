@@ -1,0 +1,25 @@
+SMCstylus_Blog
+Copyright (c) 2026 Mihai Calin Simion (SMCstylus, https://smcstylus.com)
+Licensed under the MIT License; see LICENSE.
+
+This module includes parts that come from others, each under its own licence:
+
+view/frontend/web/css/ui-select.css
+    Rules from Magento's admin theme (Magento/backend) that style Magento_Ui's
+    ui-select element, so it looks the same in the storefront's post form for
+    authors - only those the blog uses, each scoped to the blog's own elements.
+    Copyright (c) Magento, Inc. Used under the Academic Free License 3.0
+    (AFL-3.0): https://opensource.org/licenses/AFL-3.0
+
+view/adminhtml/web/template/grid/listing.html
+    Magento_Ui's listing table template (Magento/Ui), with one row added inside
+    the header for the filter inputs.
+    Copyright (c) Magento, Inc. Used under the Academic Free License 3.0
+    (AFL-3.0): https://opensource.org/licenses/AFL-3.0
+
+view/base/web/media/images/user-line.svg
+    The "user-line" icon from Remix Icon (https://remixicon.com), used as the
+    default author picture. Released under the Remix Icon License 1.0.
+
+The module also uses libraries shipped by SMCstylus_MainCore (Remix Icon,
+Owl Carousel, jQuery Autocomplete); their licences come with that module.

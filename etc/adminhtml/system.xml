@@ -1,0 +1,804 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog – XML Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smcblog" translate="label" type="text" sortOrder="300" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Blog on Steroids</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_Blog::configuration</resource>
+            <group id="general" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="head" translate="label comment" type="button" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <frontend_model>SMCstylus\MainCore\Block\Adminhtml\System\Config\Head</frontend_model>
+                    <comment><![CDATA[
+                        <ul class="smcstylus-head">
+                            <li><a href="https://github.com/smcstylus/magento2-blog-on-steroids/issues" target="_blank">Technical Support</a> </li>
+                            <li><strong><a href="https://github.com/smcstylus?tab=repositories&q=magento-" target="_blank">Find more extensions</a></strong> </li>
+
+                        </ul>]]></comment>
+                </field>
+                <field id="enabled" translate="label comment" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable Blog</label>
+                    <comment>Turns the whole blog on or off for this store view. When off, blog pages are not found and the blog links disappear.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="customer_approve" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                    <label>Let Customers Become Authors</label>
+                    <comment>Yes: an author sign-up option in customer registration, and "My Blog" in My Account, where authors write and manage their posts. No: none of it, for any customer, approved authors included; their published posts stay.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="auto_approve" translate="label comment" type="select" sortOrder="55" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                    <label>Auto-Approve Author Applications</label>
+                    <comment>Yes: a customer who applies becomes an author at once. No: an admin approves each application.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="auto_post" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                    <label>Auto-Publish Customer Authors' Posts</label>
+                    <comment>No: every post a customer author creates or edits stays hidden until an admin enables it.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="history_limit" translate="label comment" type="text" sortOrder="65" showInDefault="1" canRestore="1">
+                    <label>Recent Revisions Kept per Post</label>
+                    <validate>validate-digits</validate>
+                    <comment>How many recent revisions to keep for each post. The post's original revision is always kept as well, so 10 means the original plus the 10 most recent. Leave empty to use the default of 10.</comment>
+                </field>
+            </group>
+            <group id="display" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Display</label>
+                <field id="name" translate="label comment" type="text" sortOrder="11" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Blog Name</label>
+                </field>
+                <field id="show_blog_title" translate="label comment" type="select" sortOrder="12" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show Blog Title Above Post List</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Show the blog name as the heading of the blog home page.</comment>
+                </field>
+                <field id="url_prefix" translate="label comment" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Blog URL Key</label>
+                    <comment>The part of the address that leads to the blog: "blog" gives example.com/blog/. Letters and digits only.</comment>
+                    <validate>validate-alphanum</validate>
+                </field>
+                <field id="url_suffix" translate="label comment" type="text" sortOrder="16" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>URL Suffix</label>
+                    <comment>Added to the end of blog addresses: "html" gives /blog/post/my-post.html. Enter it without the dot; leave it empty for none.</comment>
+                    <validate>validate-alphanum</validate>
+                </field>
+                <field id="toplinks" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show Blog Link in Top Menu</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="topmenu_style" translate="label comment" type="select" sortOrder="21" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Blog Menu Style</label>
+                    <source_model>SMCstylus\Blog\Model\Config\Source\MenuStyle</source_model>
+                    <comment>Link only, or link with a drop-down of blog categories. Has no effect when the theme's own mega menu draws the menu.</comment>
+                    <depends>
+                        <field id="toplinks">1</field>
+                    </depends>
+                </field>
+                <field id="footer" translate="label comment" type="select" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show Blog Link in Footer links</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="font_color" translate="label comment" type="text" sortOrder="30" showInWebsite="1" showInStore="1" showInDefault="1" canRestore="1">
+                    <label>Accent Colour</label>
+                    <comment>Colour of links, buttons and highlights on blog pages.</comment>
+                    <frontend_model>SMCstylus\MainCore\Block\Adminhtml\System\Config\ColorPicker</frontend_model>
+                </field>
+                <field id="google_font" translate="label comment" type="select" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Blog Font (Google Fonts)</label>
+                    <source_model>SMCstylus\Blog\Model\Config\Source\GoogleFonts</source_model>
+                    <comment>Font for the blog's content and sidebar; the store's header, menu and footer keep their own. Every font listed supports diacritics.</comment>
+                </field>
+                <field id="pagination" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                    <label>Posts per Page Options</label>
+                    <comment>Choices for how many posts a list page shows, comma-separated, e.g. 10,20,50.</comment>
+                    <backend_model>SMCstylus\Blog\Model\Config\Backend\Pagination</backend_model>
+                </field>
+                <field id="display_style" translate="label comment" type="select" sortOrder="45" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                    <label>Post List Layout</label>
+                    <comment>List or grid, for pages that list posts.</comment>
+                    <source_model>SMCstylus\Blog\Model\Config\Source\DisplayType</source_model>
+                </field>
+                <field id="show_rss" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show RSS Icon</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Show the RSS feed icon on post lists and post pages.</comment>
+                </field>
+                <field id="show_post_filter" translate="label comment" type="select" sortOrder="55" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show Post List Filter</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Recent/Popular sorting and the posts-per-page selector above the posts on the blog home page.</comment>
+                </field>
+                <field id="show_post_count" translate="label comment" type="select" sortOrder="56" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show Article Count</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Show or hide the article count and first publication date in the post-list filter.</comment>
+                    <depends>
+                        <field id="show_post_filter">1</field>
+                    </depends>
+                </field>
+                <field id="use_theme_owl_carousel" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Use the Theme's Owl Carousel</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When the theme already loads Owl Carousel (Porto does), the blog's carousels use that copy instead of loading their own, so the page fetches the library once. The blog's carousel styles load either way. Leave it off if the theme has no Owl Carousel.</comment>
+                </field>
+                <field id="theme_owl_carousel_module" translate="label comment" type="text" sortOrder="61" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Theme's Owl Carousel Module</label>
+                    <comment>The RequireJS name under which the theme loads Owl Carousel. Porto: owl.carousel/owl.carousel.min.</comment>
+                    <depends>
+                        <field id="use_theme_owl_carousel">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="post_view_content" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Post Page</label>
+                <group id="post_view" translate="label" showInDefault="1" sortOrder="10" showInWebsite="1" showInStore="1">
+                    <label>Post Details</label>
+                    <field id="display_order" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Order of Blocks Under the Post</label>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\DisplayOrder</source_model>
+                        <comment>Order of the Recent and Popular Posts, Related Posts and Products blocks under the post, above the comments.</comment>
+                    </field>
+                    <field id="display_date" translate="label comment" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Date</label>
+                        <comment>Show the publish date in the post's info line.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="date_type" translate="label comment" type="select" sortOrder="16" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Blog Date Format</label>
+                        <comment>Used for every date in the blog: post pages, post lists, sidebar and comments.</comment>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\DateFormat\Type</source_model>
+                    </field>
+                    <field id="date_format_custom" translate="label comment" type="text" sortOrder="17" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Custom Date format</label>
+                        <comment>Only used if "Custom" is selected in Date format. See PHP date() documentation for patterns.</comment>
+                        <depends>
+                            <field id="date_type">custom</field>
+                        </depends>
+                    </field>
+                    <field id="display_views" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Views</label>
+                        <comment>Show the view count in the post's info line.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="exclude_views" translate="label comment" type="text" sortOrder="22" showInDefault="1" showInWebsite="0" showInStore="0">
+                        <label>Don't Count My Views</label>
+                        <frontend_model>SMCstylus\Blog\Block\Adminhtml\System\Config\ExcludeViews</frontend_model>
+                        <comment>Open the link for each store view once, in each browser you use: from then on your visits from that browser do not count as post views. Blog authors signed in on the store are never counted.</comment>
+                    </field>
+                    <field id="title_views" translate="label comment" type="text" sortOrder="21" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Views Label</label>
+                        <comment>Text before the view count, e.g. "Views:".</comment>
+                        <depends>
+                            <field id="display_views">1</field>
+                        </depends>
+                    </field>
+                    <field id="display_categories" translate="label comment" type="select" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Categories</label>
+                        <comment>Show the post's categories in its info line.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="title_categories" translate="label comment" type="text" sortOrder="26" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Categories Label</label>
+                        <comment>Text before the post's categories, e.g. "Categories:".</comment>
+                        <depends>
+                            <field id="display_categories">1</field>
+                        </depends>
+                    </field>
+                    <field id="display_tags" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Tags</label>
+                        <comment>Show the post's tags in its info line.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="title_tags" translate="label comment" type="text" sortOrder="31" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Tags Label</label>
+                        <comment>Label shown before tags list (e.g., "Tags:").</comment>
+                        <depends>
+                            <field id="display_tags">1</field>
+                        </depends>
+                    </field>
+                    <field id="display_author" translate="label comment" type="select" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Author</label>
+                        <comment>Shows the author's name on posts and post lists, and the About the Author box under each post.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="title_author_label" translate="label comment" type="text" sortOrder="36" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Author Label</label>
+                        <comment>Label shown before author name (e.g., "By:").</comment>
+                        <depends>
+                            <field id="display_author">1</field>
+                        </depends>
+                    </field>
+                    <field id="display_modifier" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Last Editor</label>
+                        <comment>Shows who last edited the post, when it is not the author. Needs Show Author.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="title_modifier_label" translate="label comment" type="text" sortOrder="41" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Last Editor Label</label>
+                        <comment>Text before the last editor's name, e.g. "Edited by:".</comment>
+                        <depends>
+                            <field id="display_modifier">1</field>
+                        </depends>
+                    </field>
+                    <field id="is_review" translate="label comment" type="select" sortOrder="45" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Allow Voting for Helpfulness</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <comment>Shows "Was this helpful?" buttons under each post.</comment>
+                    </field>
+                    <field id="review_mode" translate="label comment" type="multiselect" sortOrder="47" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Customer Groups Who Can Vote</label>
+                        <source_model>Magento\Customer\Model\ResourceModel\Group\Collection</source_model>
+                        <comment>Only these groups can vote; select NOT LOGGED IN for guests. Select none and everyone can vote.</comment>
+                        <depends>
+                            <field id="is_review">1</field>
+                        </depends>
+                    </field>
+                    <field id="title_author" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>About the Author Heading</label>
+                    </field>
+                    <field id="title_helpful" translate="label comment" type="text" sortOrder="46" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Helpful Vote Question</label>
+                        <comment>The question shown with the vote buttons, e.g. "Was this post helpful?".</comment>
+                        <depends>
+                            <field id="is_review">1</field>
+                        </depends>
+                    </field>
+                </group>
+                <group id="related_posts" translate="label" showInDefault="1" sortOrder="20" showInWebsite="1" showInStore="1">
+                    <label>Related Posts</label>
+                    <field id="enable_post" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Related Posts</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <comment>Show posts related to the one being read, under the post.</comment>
+                    </field>
+                    <field id="related_post" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                        <label>Number of Related Posts</label>
+                        <comment>How many related posts to show under the post.</comment>
+                        <validate>validate-digits</validate>
+                    </field>
+                    <field id="related_filter_type" translate="label comment" type="select" sortOrder="25" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                        <label>Find Related Posts By</label>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\RelatedPostFilterType</source_model>
+                        <comment>Related posts share at least one topic, category or product with the post being read.</comment>
+                    </field>
+                    <field id="related_mode" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                        <label>Related Posts Layout</label>
+                        <comment>Slider or grid.</comment>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\RelatedMode</source_model>
+                    </field>
+                    <field id="title" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Related Posts Heading</label>
+                        <comment>Heading above the related posts under the post.</comment>
+                    </field>
+                </group>
+                <group id="recent_posts" translate="label" showInDefault="1" sortOrder="25" showInWebsite="1" showInStore="1">
+                    <label>Recent and Popular Posts</label>
+                    <field id="enable_recent" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Recent Posts</label>
+                        <comment>Show the latest posts under each post.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="recent_post" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                        <label>Number of Recent Posts</label>
+                        <comment>How many recent posts to show.</comment>
+                        <validate>validate-digits</validate>
+                    </field>
+                    <field id="recent_mode" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                        <label>Recent Posts Layout</label>
+                        <comment>Slider or grid.</comment>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\RelatedMode</source_model>
+                    </field>
+                    <field id="title_recent" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Recent Posts Heading</label>
+                        <comment>Heading above the recent posts under the post.</comment>
+                    </field>
+                    <field id="enable_popular" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Popular Posts</label>
+                        <comment>Show the most-read posts under each post, after the recent ones.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="popular_post" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                        <label>Number of Popular Posts</label>
+                        <comment>How many popular posts to show.</comment>
+                        <validate>validate-digits</validate>
+                    </field>
+                    <field id="popular_mode" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                        <label>Popular Posts Layout</label>
+                        <comment>Slider or grid.</comment>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\RelatedMode</source_model>
+                    </field>
+                    <field id="title_popular" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Popular Posts Heading</label>
+                        <comment>Heading above the popular posts under the post.</comment>
+                    </field>
+                </group>
+                <group id="post_products" translate="label" showInDefault="1" sortOrder="30" showInWebsite="1" showInStore="1">
+                    <label>Products in the Post</label>
+                    <field id="enable_product" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Products Linked to the Post</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <comment>Show the products picked in the post's Products tab, under the post.</comment>
+                    </field>
+                    <field id="product_limit" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Number of Products</label>
+                        <validate>validate-digits</validate>
+                        <comment>How many of those products to show.</comment>
+                    </field>
+                    <field id="related_mode" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInStore="1" showInWebsite="1" canRestore="1">
+                        <label>Products Layout</label>
+                        <comment>Slider or grid.</comment>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\RelatedMode</source_model>
+                    </field>
+                    <field id="title" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Products Heading</label>
+                        <comment>Heading above the products under the post.</comment>
+                    </field>
+                </group>
+            </group>
+            <group id="sidebar" translate="label" type="text" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Sidebar</label>
+                <field id="sidebar_left_right" translate="label comment" type="select" sortOrder="1" showInDefault="20" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Sidebar Location</label>
+                    <comment>Which side of blog pages the sidebar is on. A post with its own layout keeps it.</comment>
+                    <source_model>SMCstylus\Blog\Model\Config\Source\SideBarLR</source_model>
+                </field>
+                <group id="search" translate="label" showInDefault="1" sortOrder="5" showInWebsite="1" showInStore="1">
+                    <label>Search</label>
+                    <field id="enable_search" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Search Box</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <comment>A search box in the blog sidebar. It suggests posts by title as the visitor types; Enter or the search button opens the first match.</comment>
+                    </field>
+                    <field id="search_limit" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Max Suggestions</label>
+                        <comment>How many posts are suggested under the search box.</comment>
+                        <validate>validate-digits</validate>
+                    </field>
+                    <field id="label" translate="label comment" type="text" sortOrder="22" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Search Button Tooltip</label>
+                        <comment>Shown when the visitor points at the search button.</comment>
+                    </field>
+                    <field id="placeholder" translate="label comment" type="text" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Search Placeholder</label>
+                    </field>
+                    <field id="no_result" translate="label comment" type="text" sortOrder="28" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>No Result Message</label>
+                        <comment>Shown under the search box when no post title matches.</comment>
+                    </field>
+                    <field id="min_chars" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Minimum Characters</label>
+                        <comment>How many characters the visitor types before suggestions appear.</comment>
+                        <validate>validate-digits</validate>
+                    </field>
+                    <field id="show_image" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Post Image in Suggestions</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="description" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Summary Length (characters)</label>
+                        <comment>How many characters of the post summary appear under each suggestion; 0 hides it.</comment>
+                        <validate>validate-digits</validate>
+                    </field>
+                </group>
+                <group id="recent_post" translate="label" showInDefault="1" sortOrder="10" showInWebsite="1" showInStore="1">
+                    <label>Recent Posts &amp; Popular Posts</label>
+                    <field id="enable_widget" translate="label" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Enable</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="number_recent_posts" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Number of Recent Posts</label>
+                        <validate>validate-digits</validate>
+                    </field>
+                    <field id="title_recent" translate="label comment" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Title of Recent Posts Tab</label>
+                        <comment>Label shown on the Latest/Recent tab.</comment>
+                    </field>
+                    <field id="number_mostview_posts" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Number of Popular Posts</label>
+                        <validate>validate-digits</validate>
+                    </field>
+                    <field id="title_popular" translate="label comment" type="text" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Title of Popular Posts Tab</label>
+                        <comment>Label shown on the Popular/Most Viewed tab.</comment>
+                    </field>
+                </group>
+                <group id="monthly_archive" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Monthly Archive</label>
+                    <field id="enable_monthly" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Monthly Archive in Sidebar</label>
+                        <comment>Lists recent months with their post counts. Month pages stay reachable either way.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="title" translate="label comment" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Title</label>
+                    </field>
+                    <field id="number_records" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Months to Show</label>
+                        <comment>How many of the most recent months are listed.</comment>
+                        <validate>validate-digits</validate>
+                    </field>
+                    <field id="date_type_monthly" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Month Label Format</label>
+                        <comment>How each month is written in the archive list.</comment>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\DateFormat\TypeMonth</source_model>
+                    </field>
+                </group>
+                <group id="category_sidebar" translate="label" showInDefault="1" sortOrder="25" showInWebsite="1" showInStore="1">
+                    <label>Categories</label>
+                    <field id="scrollable_card" translate="label comment" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Use Scrollable Card</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <comment>Keep the category list compact and scroll within the card.</comment>
+                    </field>
+                    <field id="sort_order" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Sort Order</label>
+                        <comment>A to Z keeps subcategories under their parent; every other order shows a flat list. Date is when the category was created; Post Count counts published posts.</comment>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\SortOrder</source_model>
+                    </field>
+                    <field id="title" translate="label comment" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Title</label>
+                    </field>
+                    <field id="post_view_filter" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>On Post View Page</label>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\PostViewFilter</source_model>
+                        <comment>On a post's page, list only that post's categories. Other pages always list them all.</comment>
+                    </field>
+                    <field id="visible_rows" translate="label comment" type="text" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Visible Rows</label>
+                        <backend_model>SMCstylus\Blog\Model\Config\Backend\VisibleRows</backend_model>
+                        <validate>validate-digits</validate>
+                        <comment>Number of visible rows in the scrollable card (5–50).</comment>
+                        <depends><field id="scrollable_card">1</field></depends>
+                    </field>
+                </group>
+                <group id="topic_sidebar" translate="label" showInDefault="1" sortOrder="30" showInWebsite="1" showInStore="1">
+                    <label>Topics</label>
+                    <field id="scrollable_card" translate="label comment" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Use Scrollable Card</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <comment>Keep the topic list compact and scroll within the card.</comment>
+                    </field>
+                    <field id="sort_order" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Sort Order</label>
+                        <comment>Date is when the topic was created; Post Count counts published posts.</comment>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\SortOrder</source_model>
+                    </field>
+                    <field id="title" translate="label comment" type="text" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Title</label>
+                    </field>
+                    <field id="post_view_filter" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>On Post View Page</label>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\PostViewFilter</source_model>
+                        <comment>On a post's page, list only that post's topics. Other pages always list them all.</comment>
+                    </field>
+                    <field id="visible_rows" translate="label comment" type="text" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Visible Rows</label>
+                        <backend_model>SMCstylus\Blog\Model\Config\Backend\VisibleRows</backend_model>
+                        <validate>validate-digits</validate>
+                        <comment>Number of visible rows in the scrollable card (5–50).</comment>
+                        <depends><field id="scrollable_card">1</field></depends>
+                    </field>
+                </group>
+                <group id="tag_sidebar" translate="label" showInDefault="1" sortOrder="35" showInWebsite="1" showInStore="1">
+                    <label>Tags</label>
+                    <field id="scrollable_card" translate="label comment" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Use Scrollable Card</label>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                        <comment>Keep the tag list compact and scroll within the card.</comment>
+                    </field>
+                    <field id="sort_order" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Sort Order</label>
+                        <comment>Date is when the tag was created; Post Count counts published posts.</comment>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\SortOrder</source_model>
+                    </field>
+                    <field id="title" translate="label comment" type="text" sortOrder="12" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Title</label>
+                    </field>
+                    <field id="display_style" translate="label comment" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Display Style</label>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\TagDisplayStyle</source_model>
+                        <comment>List: simple list of tags. Tag Cloud: tags sized by post count (more posts = larger tag).</comment>
+                    </field>
+                    <field id="cloud_min_size" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Cloud: Min Font Size (px)</label>
+                        <validate>validate-digits</validate>
+                        <comment>Font size for the least-used tag. Used only in Tag Cloud mode.</comment>
+                        <depends><field id="display_style">cloud</field></depends>
+                    </field>
+                    <field id="cloud_max_size" translate="label comment" type="text" sortOrder="25" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Cloud: Max Font Size (px)</label>
+                        <validate>validate-digits</validate>
+                        <comment>Font size for the most-used tag. Used only in Tag Cloud mode.</comment>
+                        <depends><field id="display_style">cloud</field></depends>
+                    </field>
+                    <field id="post_view_filter" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>On Post View Page</label>
+                        <source_model>SMCstylus\Blog\Model\Config\Source\PostViewFilter</source_model>
+                        <comment>On a post's page, list only that post's tags. Other pages always list them all.</comment>
+                    </field>
+                    <field id="visible_rows" translate="label comment" type="text" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Visible Rows</label>
+                        <backend_model>SMCstylus\Blog\Model\Config\Backend\VisibleRows</backend_model>
+                        <validate>validate-digits</validate>
+                        <comment>Number of visible rows in the scrollable card (5–50).</comment>
+                        <depends><field id="scrollable_card">1</field></depends>
+                    </field>
+                </group>
+                <group id="compare_sidebar" translate="label" showInDefault="1" sortOrder="40" showInWebsite="1" showInStore="1">
+                    <label>Compare Products</label>
+                    <field id="enable_compare" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Compare Box</label>
+                        <comment>Lists the products the shopper is comparing, with a link to the comparison page.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="title_compare" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Block Title</label>
+                        <comment>Title displayed in the sidebar for compare block.</comment>
+                    </field>
+                    <field id="empty_text_compare" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Empty Message</label>
+                        <comment>Shown when the shopper is comparing no products.</comment>
+                    </field>
+                    <field id="button_text_compare" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>View Compare Button Text</label>
+                        <comment>Text for the button to view full comparison.</comment>
+                    </field>
+                </group>
+                <group id="wishlist_sidebar" translate="label" showInDefault="1" sortOrder="45" showInWebsite="1" showInStore="1">
+                    <label>Wishlist</label>
+                    <field id="enable_wishlist" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Show Wishlist Box</label>
+                        <comment>Lists the products in the shopper's wishlist, with a link to it.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
+                    <field id="title_wishlist" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Block Title</label>
+                        <comment>Title displayed in the sidebar for wishlist block.</comment>
+                    </field>
+                    <field id="empty_text_wishlist" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Empty Message</label>
+                        <comment>Shown when the wishlist is empty.</comment>
+                    </field>
+                    <field id="button_text_wishlist" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>View Wishlist Button Text</label>
+                        <comment>Text for the button to view full wishlist.</comment>
+                    </field>
+                </group>
+            </group>
+            <group id="product_posts" translate="label comment" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Articles About a Product</label>
+                <comment>Texts of the Articles About This Product widget, which lists on a product page the posts that have the product in their Products tab. Which of them show is chosen in the widget itself.</comment>
+                <field id="no_posts_text" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>No Articles Text</label>
+                    <comment>Shown when no post is about the product, if the widget's "no_article_text" is on.</comment>
+                </field>
+                <field id="count_text" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Number of Articles Text</label>
+                    <comment>%1 stands for the number. Shown when more than one post is about the product, if the widget's "articles_count" is on.</comment>
+                </field>
+                <field id="show_all_text" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>See All Link Text</label>
+                    <comment>The link to the page with every post about the product. Shown when more than one post is about it, if the widget's "show_all" is on.</comment>
+                </field>
+            </group>
+            <group id="list_post_content" translate="label" type="text" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>List Post Content</label>
+                <group id="list_post" translate="label" showInDefault="1" sortOrder="10" showInWebsite="1" showInStore="1">
+                    <label>List Post Translations</label>
+                    <field id="read_more_text" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Read More Text</label>
+                        <comment>Default: Read More</comment>
+                    </field>
+                    <field id="no_posts_text" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>No Posts Found Text</label>
+                        <comment>Default: There are no posts at this moment</comment>
+                    </field>
+                    <field id="posted_in_text" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Posted In Text</label>
+                        <comment>Default: Posted in</comment>
+                    </field>
+                    <field id="pagination_text" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Pagination: "Show" Text</label>
+                        <comment>Word before the posts-per-page selector. On the blog home it is used only when the post list filter is off.</comment>
+                    </field>
+                    <field id="per_page_text" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Pagination: "per page" Text</label>
+                        <comment>Text after the posts-per-page selector. On the blog home it is used only when the post list filter is off.</comment>
+                    </field>
+                    <field id="page_text" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Pagination: "Page" (screen readers)</label>
+                        <comment>Read aloud by screen readers; not shown on screen.</comment>
+                    </field>
+                    <field id="item_text" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Pagination: "Item" Text (single)</label>
+                        <comment>Used in the count line when the list has a single post.</comment>
+                    </field>
+                    <field id="items_text" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Pagination: "Item(s)" Text (multiple)</label>
+                        <comment>Used in the count line when all posts fit on one page.</comment>
+                    </field>
+                    <field id="previous_text" translate="label comment" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Pagination: "Previous" Button Text</label>
+                        <comment>Default: Previous</comment>
+                    </field>
+                    <field id="next_text" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Pagination: "Next" Button Text</label>
+                        <comment>Default: Next</comment>
+                    </field>
+                    <field id="current_page_text" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Pagination: Current Page (screen readers)</label>
+                        <comment>Read aloud by screen readers before the current page number; not shown on screen.</comment>
+                    </field>
+                </group>
+            </group>
+            <group id="menu_visibility" translate="label" type="text" sortOrder="8" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Admin Menu Visibility</label>
+                <field id="show_import" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Show "Import" menu item</label>
+                    <comment>Shows or hides the Import link in the blog menu. The import page itself stays open to admins allowed to import.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="comment" translate="label" type="text" sortOrder="13" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Comments</label>
+                <field id="type" translate="label comment" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Comment System</label>
+                    <source_model>SMCstylus\Blog\Model\Config\Source\Comments\Type</source_model>
+                    <comment>Which comments appear under each post: the blog's own, or Disqus. Comments must also be allowed on the post itself ("Allow Comment" in the post editor).</comment>
+                </field>
+                <field id="title" translate="label comment" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Title of Comments</label>
+                </field>
+                <field id="need_approve" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Hold Comments for Approval</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>The blog's own comments: new ones stay hidden until approved under Manage Comments.</comment>
+                    <depends>
+                        <field id="type">1</field>
+                    </depends>
+                </field>
+                <field id="rate_limit" translate="label comment" type="select" sortOrder="12" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Comment Rate Limit</label>
+                    <source_model>SMCstylus\Blog\Model\Config\Source\Comments\RateLimit</source_model>
+                    <comment>Minimum time between comment submissions from the same user. Prevents spam.</comment>
+                    <depends>
+                        <field id="type">1</field>
+                    </depends>
+                </field>
+                <field id="disqus" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Disqus Shortname</label>
+                    <comment><![CDATA[Your Disqus site's shortname (Disqus admin > Settings > General); <a href="https://disqus.com/admin/create/" target="_blank">create one</a>. Without it no Disqus comments load.]]></comment>
+                    <depends>
+                        <field id="type">3</field>
+                    </depends>
+</field>
+            </group>
+            <group id="platforms" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Social Sharing</label>
+                <field id="share_label" translate="label comment" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Share Buttons Label</label>
+                    <comment>Text before the share buttons on the post page. Default: Share this post.</comment>
+                </field>
+                <field id="native_share" translate="label comment" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Share Button (Phone Share Menu)</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>A Share button first: on phones and tablets it opens the visitor's own share menu, with every app they have - TikTok, WhatsApp, Messenger, Instagram and more. On a computer without one it copies the post's link.</comment>
+                </field>
+                <field id="whatsapp_share" translate="label comment" type="select" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Share on WhatsApp</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Sends the post's title and link in a WhatsApp message.</comment>
+                </field>
+                <field id="facebook_share" translate="label" type="select" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Share on Facebook</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="x_share" translate="label" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Share on X</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="pinterest_share" translate="label comment" type="select" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Share on Pinterest</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Pins the post's image with its title and link.</comment>
+                </field>
+                <field id="linkedin_share" translate="label comment" type="select" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Share on LinkedIn</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Shares the post's link on LinkedIn.</comment>
+                </field>
+                <field id="telegram_share" translate="label comment" type="select" sortOrder="8" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Share on Telegram</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Sends the post's title and link in a Telegram message.</comment>
+                </field>
+                <field id="email_share" translate="label comment" type="select" sortOrder="9" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Share by Email</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Opens the visitor's email app with the post's title and link.</comment>
+                </field>
+            </group>
+            <group id="scheduled_posts" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Scheduled Posts</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Show Scheduled Posts On Time</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>SMCstylus\Blog\Model\Config\Backend\ScheduledPostsCron</backend_model>
+                    <comment><![CDATA[A post with a future publish date stays hidden until then. Blog pages are cached, so without this it shows up in the lists only when the page cache expires or is cleared. <strong>Yes</strong> runs a cron job every 5 minutes that clears the cache of posts whose time has come. Leave <strong>No</strong> if you do not schedule posts: the job is then not run at all. Needs Magento's cron.]]></comment>
+                </field>
+            </group>
+            <group id="sitemap" translate="label" type="text" sortOrder="95" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>XML Sitemap</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Add the Blog to the XML Sitemap</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[The blog's home page, its published posts and its categories go into the sitemap Magento generates (<strong>Marketing &gt; Site Map</strong>). A scheduled post is added once its publish date has come.]]></comment>
+                </field>
+                <field id="priority" translate="label comment" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Priority</label>
+                    <backend_model>Magento\Sitemap\Model\Config\Backend\Priority</backend_model>
+                    <comment>Valid values range from 0.0 to 1.0.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="changefreq" translate="label" type="select" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Frequency</label>
+                    <source_model>Magento\Sitemap\Model\Config\Source\Frequency</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="advanced" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Advanced Settings</label>
+                <field id="api_enabled" translate="label comment" type="select" sortOrder="3" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Enable Blog REST API</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Turns the blog's REST API on or off. When off, its routes answer "not found" and API keys sign in nowhere.</comment>
+                </field>
+                <field id="api_keys_link" translate="label comment" sortOrder="6" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>REST API Keys</label>
+                    <frontend_model>SMCstylus\Blog\Block\Adminhtml\System\Config\ApiKeysLink</frontend_model>
+                    <comment><![CDATA[Keys are generated and revoked under <strong>Content &gt; Blog on Steroids &gt; REST API Keys</strong>. Each one is shown once and stored only as a digest, so a copy of the database yields no usable key.]]></comment>
+                    <depends>
+                        <field id="api_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="api_restrict_acl" translate="label comment" type="select" sortOrder="7" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Restrict API Key to Blog Resources</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Keep this enabled. The key then authorizes <code>SMCstylus_Blog::</code> resources and nothing else. Disabled, it authorizes <strong>every</strong> admin REST resource on this installation, customers and orders included.]]></comment>
+                    <depends>
+                        <field id="api_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="custom_css" translate="label comment" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Custom CSS</label>
+                    <comment>Add custom CSS to the blog pages.</comment>
+                </field>
+                <field id="custom_js" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Custom JavaScript</label>
+                    <comment>JavaScript added to every blog page: the code only, without script tags.</comment>
+                </field>
+                <field id="settings_transfer" translate="label comment" type="note" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Import / Export Settings</label>
+                    <frontend_model>SMCstylus\Blog\Block\Adminhtml\System\Config\SettingsTransfer</frontend_model>
+                    <comment>Download all saved Blog settings (every website and store view) as a JSON file, or upload such a file to replace them. Settings still at their defaults are not included.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

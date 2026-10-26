@@ -1,0 +1,1069 @@
+Awaiting review,În așteptare
+ID,ID
+%1 %2,%1 %2
+%1 (ID: %2),%1 (ID: %2)
+About the Author,Despre autor
+Action,Acțiune
+Action not found.,Acțiune nu a fost găsită.
+Add custom CSS to the blog pages.,Adăugați CSS personalizat la paginile de blog.
+Add New Post,Adăugați articol nou
+Address,Adresă
+Address Information,Informații de adresă
+Add to Cart,Adăugați în coș
+Add / Update,Adăugare / Actualizare
+Admin Menu Visibility,Vizibilitatea meniului de administrare
+Advanced Settings,Setări avansate
+AheadWorks Blog [Magento 1],AheadWorks Blog [Magento 1]
+Allow Comment,Permiteți comentarii
+Allow update content on existing URL-key,Permiteți actualizarea conținutului pentru URL-key existent
+Allow Voting for Helpfulness,Permiteți votarea pentru utilitate
+All Store Views,Toate vizualizările magazinului
+An error occurred while saving the template.,A apărut o eroare la salvarea șablonului.
+Apply,Aplicați
+Apply to ALL categories:,Aplicați la TOATE categoriile:
+Approved,Aprobat
+Archive,Arhivă
+Are you sure you want to delete this Category?,Sunteți sigur că doriți să ștergeți această categorie?
+A total of %1 category(ies) have been updated.,Un total de %1 categorie(i) au fost actualizate.
+A total of %1 post(s) have been updated.,Un total de %1 articol(e) au fost actualizate.
+A total of %1 record(s) have been removed.,Un total de %1 înregistrare(i) au fost eliminate.
+A total of %1 record(s) have been updated.,Un total de %1 înregistrare(i) au fost actualizate.
+A total of %1 tag(s) have been updated.,Un total de %1 etichetă(e) au fost actualizate.
+A total of %1 topic(s) have been updated.,Un total de %1 subiect(e) au fost actualizate.
+Author,Autor
+Author Edited Successful,Autorul a fost editat cu succes
+Author Info,Informații despre autor
+Author Information,Informații despre autor
+Author Management,Gestionarea autorilor
+Author Page,Pagina autorului
+Authors,Autori
+Author to delete was not found.,Autorul de șters nu a fost găsit.
+Autodetect,Detectare automată
+Autodetect Mageplaza Data,Detectare automată a datelor Mageplaza
+Autodetect request failed. Please try again.,Cererea de detectare automată a eșuat. Încercați din nou.
+Avatar,Avatar
+Back,Înapoi
+Back to Categories,Înapoi la categorii
+Back to Tags,Înapoi la etichete
+Back to Topics,Înapoi la subiecte
+Block Title,Block Title
+Blog,Blog
+Blog Category to delete was not found.,Categoria de blog de șters nu a fost găsită.
+Blog Name,Blog Name
+Both Sidebars,Ambele bare laterale
+Browse...,Răsfoi...
+By:,De:
+Cancel,Anulare
+"Can not make import, please check your table prefix OR import type and try again.","Nu se poate face importul, verificați prefixul tabelului sau tipul de import și încercați din nou."
+Cannot open uploaded file.,Nu se poate deschide fișierul încărcat.
+Categories,Categorii
+Categories:,Categorii:
+Category,Categorie
+Category Data,Date categorie
+Category information,Informații categorie
+Category Information,Informații categorie
+Category Page,Pagina categoriei
+Check Connection,Verificați conexiunea
+Click to check if Mageplaza Better Blog data exists in the current database and auto-fill the connection fields below.,Faceți clic pentru a verifica dacă datele Mageplaza Better Blog există în baza de date curentă și completați automat câmpurile de conexiune de mai jos.
+Cloud: Max Font Size (px),Nor: Dimensiune maximă font (px)
+Cloud: Min Font Size (px),Nor: Dimensiune minimă font (px)
+Comma-separated keywords for search engines.,Cuvinte cheie separate prin virgulă pentru motoarele de căutare.
+Comment,Comentariu
+Comment Details,Detalii comentariu
+Comment Information,Informații comentariu
+Comments,Comentarii
+Comment to delete was not found.,Comentariul de șters nu a fost găsit.
+Compare Products,Comparați produsele
+Confirm Password,Confirmați parola
+"Connection fields have been filled in. Click ""Check Connection"" to proceed.","Connection fields have been filled in. Click ""Check Connection"" to proceed."
+Contact,Contact
+Content,Conținut
+Content Export,Exportare conținut
+Content Import,Import conținut
+"Content import complete: %1 created, %2 updated.","Import conținut complet: %1 creat, %2 actualizat."
+Create an Account,Creați un cont
+Created by Admin,Creat de admin
+Create New Blog Category,Creați o nouă categorie de blog
+Create New Post,Creați articol nou
+Create New Tag,Creați etichetă nouă
+Create New Topic,Creați subiect nou
+Create Tag,Creați etichetă
+Create Topic,Creați subiect
+CSV,CSV
+CSV File,Fișier CSV
+CSV file is empty or has no header row.,Fișierul CSV este gol sau nu are rând de antet.
+"CSV import complete: %1 created, %2 updated.","Import CSV complet: %1 creat, %2 actualizat."
+CSV: relations use url_key (pipe-separated). JSON: relations use numeric IDs.,CSV: relații utilizează url_key (separate prin bară). JSON: relații utilizează ID-uri numerice.
+Custom,Personalizat
+Custom CSS,CSS personalizat
+Custom Date format,Format de dată personalizat
+Customer,Client
+Customer Register,Înregistrare client
+Dark,Întunecat
+Database Host,Gazdă bază de date
+Database Name,Nume bază de date
+Database Password,Parolă bază de date
+Database User Name,Nume utilizator bază de date
+Date format,Format de dată
+Date (newest first),Dată (cele mai noi mai întâi)
+Date (oldest first),Dată (cele mai vechi mai întâi)
+Default Comment,Comentariu implicit
+Default: Next,Implicit: Următor
+Default: Posted in,Implicit: Postat în
+Default: Previous,Implicit: Anterior
+Default: Read More,Implicit: Citește mai mult
+Default: There are no posts at this moment,Implicit: Nu sunt articole în acest moment
+Delete,Șterge
+Delete Category,Ștergeți categoria
+Delete Image,Ștergeți imaginea
+Description,Descriere
+Design,Design
+Detecting…,Se detectează…
+Did you find it helpful?,V-a fost de ajutor?
+Disable Completely,Dezactivați complet
+Disapproved,Dezaprobat
+DISLIKE,NU-MI PLACE
+Display,Display
+Display Name,Nume afișare
+Display Name ,Nume de afișare 
+Display Style,Stil de afișare
+Disqus Comment,Comentariu Disqus
+Download,Descarcă
+Drafts,Ciorne
+Duplicate,Duplicare
+Edit,Editare
+Edit Comment,Editare comentariu
+Edit History,Editare istoric
+Edit Post History,Editare istoric articol
+Edit Template,Editare șablon
+Edit Template: %1,Editare șablon: %1
+Email,E-mail
+Empty Message,Empty Message
+Enable,Activare
+Entity Type,Tip entitate
+"Error updating category ""%1"": %2","Error updating category ""%1"": %2"
+"Error updating post ""%1"": %2","Error updating post ""%1"": %2"
+"Error updating tag ""%1"": %2","Error updating tag ""%1"": %2"
+"Error updating topic ""%1"": %2","Error updating topic ""%1"": %2"
+Excel XML,XML Excel
+Expected CSV columns:,Coloane CSV așteptate:
+Export,Export
+"Export all posts with tags, topics, categories and products as JSON.","Exportați toate articolele cu etichete, subiecte, categorii și produse ca JSON."
+Export Blog Data,Exportare date blog
+Export JSON,Export JSON
+"Export this post with all its relations (tags, topics, categories, products) as JSON.","Exportați acest articol cu toate relațiile sale (etichete, subiecte, categorii, produse) ca JSON."
+Export Type,Tip export
+Facebook,Facebook
+Facebook Link,Link Facebook
+Facebook URL,URL Facebook
+Failed to update store view.,Eșec la actualizarea vizualizării magazinului.
+First Name,Prenume
+Font size for the least-used tag. Used only in Tag Cloud mode.,Dimensiune font pentru eticheta cea mai puțin utilizată. Utilizat doar în modul Tag Cloud.
+Font size for the most-used tag. Used only in Tag Cloud mode.,Dimensiune font pentru eticheta cea mai utilizată. Utilizat doar în modul Tag Cloud.
+Found: ,Găsit: 
+Full,Complet
+Full URL,URL complet
+General,General
+Go to Home Page,Mergeți la pagina de start
+Grid,Grilă
+Grid View,Vizualizare grilă
+Group,Grup
+"Hold Ctrl/Cmd to select multiple store views. Select ""All Store Views"" to assign to all stores.","Ține apăsat Ctrl/Cmd pentru a selecta mai multe vizualizări de magazin. Selectează ""Toate vizualizările magazinului"" pentru a atribui tuturor magazinelor."
+Home,Acasă
+Marked as spam,Marcat ca spam
+Rejected,Respins
+"| <i class=""ri-thumb-up-line"" aria-hidden=""true""></i> %1","| <i class=""ri-thumb-up-line"" aria-hidden=""true""></i> %1"
+"| <i class=""ri-user-line"" aria-hidden=""true""></i> %1","| <i class=""ri-user-line"" aria-hidden=""true""></i> %1"
+ID,ID
+"If <b>Yes</b>, content will be updated on posts with existing url-key. Select <b>No</b> to add a new post","Dacă <b>Da</b>, conținutul va fi actualizat pe articolele cu url-key existent. Selectați <b>Nu</b> pentru a adăuga un nou articol"
+"If left empty, the post name will be used as meta title.","Dacă se lasă gol, numele articolului va fi utilizat ca titlu meta."
+Image,Imagine
+Image Path Hint,Indiciu cale imagine
+ Import, Import
+Import,Import
+Import Behaviour,Comportament import
+Import Categories,Importare categorii
+Import Categories from CSV,Importare categorii din CSV
+"Import complete: %1 created, %2 updated.","Import complet: %1 creat, %2 actualizat."
+Import completed.,Importul a fost finalizat.
+Import completed. No new records to add.,Importul a fost finalizat. Nicio înregistrare nouă de adăugat.
+Import failed: %1,Importul a eșuat: %1
+Import failed. Please check your file.,Importul a eșuat. Verificați fișierul.
+Import JSON,Import JSON
+Import Setting,Setare import
+Import Settings,Setări import
+Import Tags,Importare etichete
+Import Tags from CSV,Importare etichete din CSV
+Import Topics,Importare subiecte
+Import Topics from CSV,Importare subiecte din CSV
+Import Type,Tip import
+In RSS,În RSS
+In stock,În stoc
+Invalid author id %1,ID autor invalid %1
+Invalid category id %1,ID categorie invalid %1
+Invalid form key.,Cheie formular nevalidă.
+Invalid form key. Please refresh the page.,Cheie formular nevalidă. Vă rugăm să reîncărcați pagina.
+Invalid JSON file.,Fișier JSON nevalid.
+Invalid post id %1,ID articol invalid %1
+Invalid tag id %1,ID etichetă invalid %1
+Invalid topic id %1,ID subiect invalid %1
+Item,Element
+Item(s),Element(e)
+Items %1 to %2 of %3 total,Elemente %1 la %2 din %3 total
+Just now,Chiar acum
+"Label shown before author name (e.g., ""By:"").","Etichetă afișată înainte de numele autorului (de ex., ""De:"")."
+"Label shown before tags list (e.g., ""Tags:"").","Etichetă afișată înainte de lista etihetelor (de ex., ""Etichete:"")."
+Label shown on the Latest/Recent tab.,Label shown on the Latest/Recent tab.
+Label shown on the Popular/Most Viewed tab.,Label shown on the Popular/Most Viewed tab.
+Last Name,Nume de familie
+Latest,Cel mai recent
+Layout,Aspect
+Learn More,Aflaţi mai multe
+Left,Stânga
+Left Sidebar,Bara laterală stângă
+Light,Ușor
+Like,Apreciază
+LIKE,APRECIAZĂ
+Limit number of post history,Limit number of post history
+Limit of Posts History,Limită istoric articole
+List,Listă
+List Post Content,List Post Content
+List Posts from %1,Articole din lista %1
+List Post Translations,Traduceți lista articolelor
+List: simple list of tags. Tag Cloud: tags sized by post count (more posts = larger tag).,Listă: listă simplă de etichete. Nor de etichete: etichete dimensionate după numărul de articole (mai multe articole = etichetă mai mare).
+List View,Vizualizare listă
+Login,Autentificare
+Long,Lung
+MageFan Blog [Magento 2],MageFan Blog [Magento 2]
+Mageplaza Better Blog [Magento 2],Mageplaza Better Blog [Magento 2]
+Mageplaza Better Blog tables not found. Please run Autodetect first.,Tabelele Mageplaza Better Blog nu au fost găsite. Vă rugăm să rulați mai întâi Detectare automată.
+Mageplaza Better Blog tables were not found in the current database.,Tabelele Mageplaza Better Blog nu au fost găsite în baza de date curentă.
+Manage Categories,Gestionare categorii
+Maximum 255 characters recommended for search engines.,Maxim 255 caractere recomandate pentru motoarele de căutare.
+Medium,Mediu
+Meta Description,Descriere Meta
+Meta Keywords,Meta cuvinte cheie
+Meta Robots,Meta Roboti
+Meta Title,Titlu Meta
+Modified At,Modificat la
+Modified by,Modificat de
+Modify By:,Modificat de:
+Module Blog is disabled,Modulul Blog este dezactivat
+Monthly Archive,Arhivă lunară
+Monthy Archive,Arhivă lunară
+My Account,Contul meu
+My Wishlist,Lista mea de dorințe
+Name,Nume
+Name (A → Z),Nume (A → Z)
+Name (Z → A),Nume (Z → A)
+New,Nou
+New Author,Autor nou
+New Category,Categorie nouă
+New Child 123 Category,Categorie copil nouă 123
+New Child Category,Categorie copil nouă
+New Comment,Comentariu nou
+New Post,Articol nou
+New Root 12 Category,Categorie rădăcină nouă 12
+New Root Category,Categorie rădăcină nouă
+New Tag,Etichetă nouă
+New Template,Șablon nou
+New Topic,Subiect nou
+Next,Următor
+No,Nu
+No Categories.,Fără categorii.
+No data received.,Nicio dată primită.
+No info,Nicio informație
+No items to compare,Niciun element de comparat
+No Password,Fără parolă
+No Posts,Niciun articol
+No Posts Found Text,No Posts Found Text
+No Related Posts,Niciun articol legat
+No Result Message,Mesaj fără rezultat
+No results,Niciun rezultat
+No Sidebar,Fără bară laterală
+Not found: ,Nu a fost găsit: 
+Number of Popular Posts,Numărul articolelor populare
+Number of Recent Posts,Numărul articolelor recente
+Number of related posts in post view page (related posts share the same topics).,Number of related posts in post view page (related posts share the same topics).
+Ok,OK
+One of the authors has post. You can not delete this one.,Unul dintre autori are articol. Nu puteți șterge acesta.
+"Only used if ""Custom"" is selected in Date format. See PHP date() documentation for patterns.","Only used if ""Custom"" is selected in Date format. See PHP date() documentation for patterns."
+On Post View Page,Pe pagina de vizualizare articol
+Orders and Returns,Comenzi și returnări
+Out of stock,Stoc epuizat
+Page,Pagină
+"Pagination: ""Item(s)"" Text (multiple)","Paginare: text ""Element(e)"" (plural)"
+"Pagination: ""Item"" Text (single)","Paginare: text ""Element"" (singular)"
+"Pagination: ""Next"" Button Text","Paginare: text butonului ""Următor"""
+"Pagination: ""per page"" Text","Pagination: ""per page"" Text"
+"Pagination: ""Previous"" Button Text","Paginare: text butonului ""Anterior"""
+"Pagination: ""Show"" Text","Paginare: text ""Afișare"""
+Pagination value must be a positive integer.,Valoarea paginării trebuie să fie un întreg pozitiv.
+Password,Parolă
+Password Strength,Forță parolă
+Pending,În așteptare
+per page,per page
+Personal Information,Informații personale
+Please correct the data sent.,Vă rugăm să corectați datele trimise.
+-- Please Select --,-- Please Select --
+Please select a file.,Vă rugăm să selectați un fișier.
+Please select a JSON file.,Vă rugăm să selectați un fișier JSON.
+Please select a JSON or CSV file.,Vă rugăm să selectați un fișier JSON sau CSV.
+"Please select a region, state or province.","Vă rugăm să selectați o regiune, stat sau provincie."
+Please upload a valid CSV file.,Vă rugăm să încărcați un fișier CSV valid.
+Please upload a valid JSON file.,Vă rugăm să încărcați un fișier JSON valid.
+Popular,Popular
+Position,Poziție
+Post,Articol
+Post Content,Conținut articol
+Post Count (ascending),Numărare articole (crescător)
+Post Count (descending),Numărare articole (descrescător)
+Posted in,Postat în
+Posted In Text,Text postat în
+Post History,Istoric articol
+Post History to delete was not found.,Istoricul articolului de șters nu a fost găsit.
+Post History to restore was not found.,Istoricul articolului de restaurat nu a fost găsit.
+Post imported successfully.,Articolul a fost importat cu succes.
+Post Information,Informații articol
+Post List,Lista articolelor
+Post Name,Nume articol
+Post not found.,Articolul nu a fost găsit.
+posts,articole
+Posts,Articole
+Posts has been deleted.,Articolele au fost șterse.
+Post to delete was not found.,Articolul de șters nu a fost găsit.
+Post View,Vizualizare articol
+Post View Content,Post View Content
+Preview,Previzualizare
+Previous,Anterior
+Products,Produse
+Publish Date,Data publicării
+Published,Publicat
+Read more,Citeste mai mult
+Read More,Cititi mai mult
+Read More Text,Cititi mai mult text
+Recent Posts,Articole recente
+Recent Posts &amp; Popular Posts,Recent Posts &amp; Popular Posts
+Recent Posts > Related Posts > Related Products,Articole recente > Articole conexe > Produse conexe
+Register Successful,Înregistrare reușită
+Related Posts,Articole conexe
+Related Posts %1,Articole conexe %1
+Related Posts > Recent Posts > Related Products,Articole conexe > Articole recente > Produse conexe
+Related Products,Produse conexe
+Related Products (Drag to Reorder),Produse conexe (Trageți pentru a reordona)
+Related Products > Recent Posts > Related Posts,Produse conexe > Articole recente > Articole conexe
+Related Products > Related Posts > Recent Posts,Produse conexe > Articole conexe > Articole recente
+Remove,Eliminare
+Replace,Înlocuire
+Reply,Răspuns
+* Required Fields,* Required Fields
+Reset,Resetare
+Restore,Restaurare
+Reverse time,Timp invers
+Right,Dreapta
+Right Sidebar,Bara laterală dreaptă
+Save,Salvare
+Save & add History,Save & add History
+Save and Continue Edit,Salvare și continuare editare
+Save And Continue Edit,Salvare și continuare editare
+Save as Draft,Salvare ca ciornă
+Save Category,Salvare categorie
+Search,Căutare
+Search blogs here...,Căutați bloguri aici...
+Search Engine Optimization,Optimizare motor de căutare
+Search Placeholder,Placeholder căutare
+Search Results,Rezultate căutare
+Search Terms,Termeni de căutare
+Select Category,Selectați categoria
+Select CSV/XML File,Selectați fișier CSV/XML
+Selected Products,Produse selectate
+Select File (JSON or CSV),Selectați fișier (JSON sau CSV)
+Select JSON File,Selectați fișier JSON
+Select Tag,Selectați eticheta
+Select Topic,Selectați subiectul
+Set Store View,Setare vizualizare magazine
+Set store view for ALL categories?,Setare vizualizare magazine pentru TOATE categoriile?
+Set Store Views for Selected Tags,Setare vizualizări magazine pentru etihetele selectate
+Set Store Views for Selected Topics,Setare vizualizări magazine pentru subiectele selectate
+Set Store Views — Tags,Setare vizualizări magazine — Etichete
+Set Store Views — Topics,Setare vizualizări magazine — Subiecte
+Share this post,Partajați acest articol
+Short,Scurt
+Short Description,Descriere scurtă
+Show,Afişare
+Show all (store filtered),Afișare toate (filtrare magazine)
+Show Blog Link in Footer links,Afișare link blog în legăturile de subsol
+Show Blog Link in Top Menu,Afișare link blog în meniu superior
+"Show ""Export"" menu item","Afișare element meniu ""Export"""
+"Show ""Import"" menu item","Afișare element meniu ""Import"""
+Show only those related to current post,Afișare doar cele legate de articolul curent
+Sidebar,Sidebar
+Sidebar Location,Sidebar Location
+Sign-in Information,Informații autentificare
+Signup Author,Autor înregistrare
+Sign Up for Newsletter,Înregistrare pentru buletinul informativ
+Sign Up to be an Author,Înregistrare pentru a fi autor
+Single Post View,Vizualizare articol unic
+Sku,SKU
+SKU: %1,SKU: %1
+Slider,Slider
+SMCstylus - Blog on Steroids,SMCstylus - Blog on Steroids
+Social,Social
+Something went wrong while deleting the template.,Ceva nu a funcționat corect la ștergerea șablonului.
+Something went wrong while saving the Author.,Ceva nu a funcționat corect la salvarea autorului.
+Something went wrong while saving the category.,Ceva nu a funcționat corect la salvarea categoriei.
+Something went wrong while saving the Comment.,Ceva nu a funcționat corect la salvarea comentariului.
+Something went wrong while saving the Post.,Ceva nu a funcționat corect la salvarea articolului.
+Something went wrong while saving the Post History.,Ceva nu a funcționat corect la salvarea istoricului articolului.
+Something went wrong while saving the tag.,Ceva nu a funcționat corect la salvarea etihetei.
+Something went wrong while saving the Tag.,Ceva nu a funcționat corect la salvarea etihetei.
+Something went wrong while saving the template.,Ceva nu a funcționat corect la salvarea șablonului.
+Something went wrong while saving the topic.,Ceva nu a funcționat corect la salvarea subiectului.
+Something went wrong while saving the Topic.,Ceva nu a funcționat corect la salvarea subiectului.
+Something went wrong while updating status,Ceva nu a funcționat corect la actualizarea stării
+Something went wrong while updating status for %1.,Ceva nu a funcționat corect la actualizarea stării pentru %1.
+Something wrong when delete Comments.,Ceva nu a funcționat corect la ștergerea comentariilor.
+Something wrong when delete Posts.,Ceva nu a funcționat corect la ștergerea articolelor.
+Something wrong when delete Tag.,Ceva nu a funcționat corect la ștergerea etihetei.
+Something wrong when delete Topics.,Ceva nu a funcționat corect la ștergerea subiectelor.
+Sort Order,Sort Order
+Spam,Spam
+Status,Stare
+Store View,Vizualizare magazine
+Store Views,Vizualizări magazine
+Street Address %1,Adresa strada %1
+Submit,Trimitere
+Table Prefix,Prefix tabel
+Tag,Etichetă
+Tag Cloud,Nor de etichete
+Tag Information,Informații etichetă
+Tag Page,Pagina etihetei
+Tags,Etichete
+Tags:,Etichete:
+Tags has been deleted.,Etihetele au fost șterse.
+Tag to delete was not found.,Eticheta de șters nu a fost găsită.
+Template has been deleted.,Șablonul a fost șters.
+Template has been saved.,Șablonul a fost salvat.
+Template saved successfully.,Șablonul a fost salvat cu succes.
+Text for the button to view full comparison.,Text pentru butonul de vizualizare comparație completă.
+Text for the button to view full wishlist.,Text pentru butonul de vizualizare listă de dorințe completă.
+The appropriate size is 265px * 250px.,Dimensiunea corespunzătoare este 265px * 250px.
+The Author has been deleted.,Autorul a fost șters.
+The Author has been saved.,Autorul a fost salvat.
+The Blog Category has been deleted.,Categoria de blog a fost ștearsă.
+The Comment has been deleted.,Comentariul a fost șters.
+The comment has been saved.,Comentariul a fost salvat.
+The post has been deleted.,Articolul a fost șters.
+The Post has been deleted.,Articolul a fost șters.
+The post has been saved.,Articolul a fost salvat.
+The Post History has been deleted.,Istoricul articolului a fost șters.
+The post history has been saved.,Istoricul articolului a fost salvat.
+The post no longer exists.,Articolul nu mai există.
+There are no posts at this moment,Nu sunt articole în acest moment
+There are no records are updated.,Nu sunt înregistrări actualizate.
+There was a Blog category move error.,A apărut o eroare la mutarea categoriei de blog.
+The ROOT Category can not remove.,Categoria RĂDĂCINĂ nu poate fi eliminată.
+The Tag has been deleted.,Eticheta a fost ștearsă.
+The Tag has been saved.,Eticheta a fost salvată.
+The Topic has been deleted.,Subiectul a fost șters.
+The Topic has been saved.,Subiectul a fost salvat.
+This action is applied to all data,Această acțiune se aplică tuturor datelor
+This author no longer exists.,Acest autor nu mai există.
+This category no longer exists.,Această categorie nu mai există.
+This comment no longer exists.,Acest comentariu nu mai există.
+This History no longer exists.,Acest istoric nu mai există.
+This name will be displayed on frontend,Acest nume va fi afișat pe frontend
+This operation can take a long time,Această operație poate dura mult timp
+This post no longer exists.,Acest articol nu mai există.
+This tag no longer exists.,Această etichetă nu mai există.
+This template no longer exists.,Acest șablon nu mai există.
+This topic no longer exists.,Acest subiect nu mai există.
+This will overwrite the current post. Continue?,Aceasta va suprascrie articolul curent. Continuați?
+Thumbnail,Miniatură
+Time,Timp
+Title,Titlu
+Title displayed in the sidebar for compare block.,Titlu afișat în bara laterală pentru blocul de comparare.
+Title displayed in the sidebar for wishlist block.,Titlu afișat în bara laterală pentru blocul de liste de dorințe.
+Title of Comments,Titlu al comentariilor
+Title of Popular Posts,Titlu al articolelor populare
+Title of Popular Posts Tab,Titlu al filei Articole populare
+Title of Recent Posts,Titlu al articolelor recente
+Title of Recent Posts Tab,Titlu al filei Articole recente
+Topic,Subiect
+Topic Information,Informații subiect
+Topic Page,Pagina subiectului
+Topics,Subiecte
+Topics has been deleted.,Subiectele au fost șterse.
+Topic to delete was not found.,Subiectul de șters nu a fost găsit.
+Total of %1 comments has been deleted.,Un total de %1 comentariu(i) au fost șterse.
+Total Posts,Total articole
+Translation Group ID,ID grup traduceri
+Twitter,Twitter
+Twitter Link,Link Twitter
+Twitter URL,URL Twitter
+Type comments here...,Tipați comentariile aici...
+Type of Comment,Tip comentariu
+Unable to generate url key. Please check the setting and try again.,Nu se poate genera cheia url. Vă rugăm să verificați setarea și încercați din nou.
+Unknown,Necunoscut
+Upload a CSV file to import categories. Existing categories matched by name will be updated. New entries will be created. The category_id column will be ignored.,Încărcați un fișier CSV pentru a importa categorii. Categoriile existente potrivite după nume vor fi actualizate. Vor fi create intrări noi. Coloana category_id va fi ignorată.
+Upload a CSV file to import tags. Existing tags matched by name will be updated. New entries will be created. The tag_id column will be ignored.,Încărcați un fișier CSV pentru a importa etichete. Etihetele existente potrivite după nume vor fi actualizate. Vor fi create intrări noi. Coloana tag_id va fi ignorată.
+Upload a CSV file to import topics. Existing topics matched by name will be updated. New entries will be created. The topic_id column will be ignored.,Încărcați un fișier CSV pentru a importa subiecte. Subiectele existente potrivite după nume vor fi actualizate. Vor fi create intrări noi. Coloana topic_id va fi ignorată.
+URL Key,Cheie URL
+URL Suffix,Sufix URL
+Use the same ID to correlate this category with versions in other languages.,Utilizați același ID pentru a corecta această categorie cu versiuni în alte limbi.
+Use the same ID to correlate this post with versions in other languages.,Utilizați același ID pentru a corecta acest articol cu versiuni în alte limbi.
+Use the same ID to correlate this tag with versions in other languages.,Utilizați același ID pentru a corecta această etichetă cu versiuni în alte limbi.
+Use the same ID to correlate this topic with versions in other languages.,Utilizați același ID pentru a corecta acest subiect cu versiuni în alte limbi.
+View:,Vizualizare:
+View Compare,Vizualizare comparare
+View Compare Button Text,Text butonului Vizualizare comparare
+View On Front End,Vizualizare pe frontend
+View Wishlist,Vizualizare listă de dorințe
+View Wishlist Button Text,Text butonului Vizualizare listă de dorințe
+Warning message,Mesaj de avertisment
+Warning: this will overwrite the current post data.,Avertisment: aceasta va suprascrie datele articolului curent.
+Wishlist,Wishlist
+Wishlist is empty,Lista de dorințe este goală
+Wordpress,Wordpress
+XML,XML
+Yes,Da
+You can not delete this author.,You can not delete this author.
+You duplicated the post.,Ați duplicat articolul.
+You moved the Blog category,Ați mutat categoria de blog
+Your account must be licensed in order to perform the Post creation and management function,Contul dvs. trebuie să fie licențiat pentru a efectua funcția de creare și gestionare a articolelor
+Your display name,Numele dvs. de afișare
+Your email,E-mailul dvs.
+Your SQL database Hostname,Numele de gazdă al bazei de date SQL
+Your SQL database name,Numele bazei de date SQL
+Your SQL database Password,Parola bazei de date SQL
+Your SQL database User name,Numele de utilizator al bazei de date SQL
+Your table prefix name,Numele prefixului tabelului
+You saved the Blog Category.,Ați salvat categoria de blog.
+You saved the category.,Ați salvat categoria.
+You saved the tag.,Ați salvat eticheta.
+You saved the topic.,Ați salvat subiectul.
+"Show RSS Icon","Arată iconă RSS"
+Generate New Key,Generează cheie nouă
+REST API Key,Cheie API REST
+Restrict API Key to Blog Resources,Restrânge cheia API la resursele blogului
+"When enabled, the API key only authorizes SMCstylus_Blog ACL resources instead of full admin access.","Când este activată, cheia API autorizează doar resursele ACL SMCstylus_Blog în loc de acces complet de administrator."
+"%1 articles since %2","%1 articole din %2"
+"Recent Articles","Articole recente"
+"Popular Articles","Articole populare"
+articles,articole
+"Show Article Count","Arată numărul de articole"
+"Show or hide the article count and first publication date in the post-list filter.","Arată sau ascunde numărul de articole și data primei publicări în filtrul listei."
+Original,Original
+The post is back to this revision.,Articolul a revenit la această revizie.
+Please write the comment.,Vă rugăm să scrieți comentariul.
+"This email address belongs to a customer account. Please <a href=""%1"">log in</a>.","Această adresă de e-mail aparține unui cont de client. Vă rugăm să vă <a href=""%1"">autentificați</a>."
+"Please <a href=""%1"">log in</a> or <a href=""%2"">create an account</a> to like or reply.","Vă rugăm să vă <a href=""%1"">autentificați</a> sau să vă <a href=""%2"">creați un cont</a> pentru a aprecia sau a răspunde."
+Thank you. Your comment will appear once it is approved.,Mulțumim. Comentariul va apărea după ce este aprobat.
+Use the Theme's Owl Carousel,Folosește Owl Carousel din temă
+"When the theme already loads Owl Carousel (Porto does), the blog's carousels use that copy instead of loading their own, so the page fetches the library once. The blog's carousel styles load either way. Leave it off if the theme has no Owl Carousel.","Când tema încarcă deja Owl Carousel (Porto o face), caruselele blogului folosesc acea copie în loc să o încarce pe a lor, astfel pagina descarcă biblioteca o singură dată. Stilurile caruselelor blogului se încarcă oricum. Lăsați dezactivat dacă tema nu are Owl Carousel."
+Theme's Owl Carousel Module,Modulul Owl Carousel al temei
+The RequireJS name under which the theme loads Owl Carousel. Porto: owl.carousel/owl.carousel.min.,Numele RequireJS sub care tema încarcă Owl Carousel. Porto: owl.carousel/owl.carousel.min.
+Enable Blog,Activează blogul
+"Turns the whole blog on or off for this store view. When off, blog pages are not found and the blog links disappear.","Pornește sau oprește tot blogul pentru acest store view. Oprit, paginile blogului nu se mai găsesc, iar linkurile spre blog dispar."
+Let Customers Become Authors,Permite clienților să devină autori
+Adds an author sign-up option to customer registration and to My Account.,Adaugă o opțiune de înscriere ca autor la înregistrarea clientului și în Contul meu.
+Auto-Approve Author Applications,Aprobă automat cererile de autor
+Yes: a customer who applies becomes an author at once. No: an admin approves each application.,Da: clientul care aplică devine autor imediat. Nu: un administrator aprobă fiecare cerere.
+Auto-Publish Customer Authors' Posts,Publică automat articolele autorilor-clienți
+No: every post a customer author creates or edits stays hidden until an admin enables it.,Nu: orice articol creat sau modificat de un autor-client rămâne ascuns până când un administrator îl activează.
+Show the blog name as the heading of the blog home page.,Afișează numele blogului ca titlu pe prima pagină a blogului.
+Blog URL Key,Cheia URL a blogului
+"The part of the address that leads to the blog: ""blog"" gives example.com/blog/. Letters and digits only.",Partea din adresă care duce la blog: „blog” dă exemplu.ro/blog/. Doar litere și cifre.
+"Added to the end of blog addresses: ""html"" gives /blog/post/my-post.html. Enter it without the dot; leave it empty for none.",Se adaugă la finalul adreselor blogului: „html” dă /blog/post/articolul-meu.html. Scrie-l fără punct; lasă gol pentru niciunul.
+"Link only, or link with a drop-down of blog categories. Has no effect when the theme's own mega menu draws the menu.",Doar link sau link cu meniu derulant cu categoriile blogului. Nu are efect când meniul este desenat de mega meniul temei.
+Accent Colour,Culoare de accent
+"Colour of links, buttons and highlights on blog pages.","Culoarea linkurilor, butoanelor și evidențierilor de pe paginile blogului."
+"Font for the blog's content and sidebar; the store's header, menu and footer keep their own. Every font listed supports diacritics.","Fontul pentru conținutul și bara laterală a blogului; antetul, meniul și subsolul magazinului își păstrează fontul lor. Toate fonturile din listă au diacritice."
+Posts per Page Options,Opțiuni pentru articole pe pagină
+"Choices for how many posts a list page shows, comma-separated, e.g. 10,20,50.","Variantele pentru câte articole arată o pagină de listă, separate prin virgulă, de ex. 10,20,50."
+Post List Layout,Aspectul listei de articole
+"List or grid, for pages that list posts.","Listă sau grilă, pentru paginile care listează articole."
+Show the RSS feed icon on post lists and post pages.,Afișează iconița de flux RSS pe listele de articole și pe paginile articolelor.
+Recent/Popular sorting and the posts-per-page selector above the posts on the blog home page.,Sortarea Recente/Populare și selectorul de articole pe pagină deasupra articolelor de pe prima pagină a blogului.
+Order of Blocks Under the Post,Ordinea blocurilor de sub articol
+"Order of the Recent and Popular Posts, Related Posts and Products blocks under the post, above the comments.","Ordinea blocurilor Articole recente și populare, Articole asemănătoare și Produse de sub articol, deasupra comentariilor."
+Show Date,Afișează data
+Show the publish date in the post's info line.,Afișează data publicării în rândul de informații al articolului.
+Blog Date Format,Formatul datei în blog
+"Used for every date in the blog: post pages, post lists, sidebar and comments.","Folosit pentru toate datele din blog: paginile articolelor, listele de articole, bara laterală și comentariile."
+Show Views,Afișează vizualizările
+Show the view count in the post's info line.,Afișează numărul de vizualizări în rândul de informații al articolului.
+Views Label,Eticheta vizualizărilor
+"Text before the view count, e.g. ""Views:"".","Textul dinaintea numărului de vizualizări, de ex. „Vizualizări:”."
+Show Categories,Afișează categoriile
+Show the post's categories in its info line.,Afișează categoriile articolului în rândul lui de informații.
+Categories Label,Eticheta categoriilor
+"Text before the post's categories, e.g. ""Categories:"".","Textul dinaintea categoriilor articolului, de ex. „Categorii:”."
+Show Tags,Afișează etichetele
+Show the post's tags in its info line.,Afișează etichetele articolului în rândul lui de informații.
+Tags Label,Eticheta etichetelor
+Show Author,Afișează autorul
+"Shows the author's name on posts and post lists, and the About the Author box under each post.","Afișează numele autorului pe articole și în listele de articole, plus caseta Despre autor sub fiecare articol."
+Author Label,Eticheta autorului
+Show Last Editor,Afișează ultimul editor
+"Shows who last edited the post, when it is not the author. Needs Show Author.","Arată cine a modificat ultima dată articolul, când nu este autorul. Necesită Afișează autorul."
+Last Editor Label,Eticheta ultimului editor
+"Text before the last editor's name, e.g. ""Edited by:"".","Textul dinaintea numelui ultimului editor, de ex. „Modificat de:”."
+"Shows ""Was this helpful?"" buttons under each post.",Afișează butoanele „Ți-a fost util?” sub fiecare articol.
+Helpful Vote Question,Întrebarea pentru vot
+"The question shown with the vote buttons, e.g. ""Was this post helpful?"".","Întrebarea afișată lângă butoanele de vot, de ex. „Ți-a fost util acest articol?”."
+Customer Groups Who Can Vote,Grupurile de clienți care pot vota
+Only these groups can vote; select NOT LOGGED IN for guests. Select none and everyone can vote.,"Doar aceste grupuri pot vota; alege NOT LOGGED IN pentru vizitatori. Dacă nu alegi niciunul, poate vota oricine."
+About the Author Heading,Titlul secțiunii Despre autor
+Show Related Posts,Afișează articolele asemănătoare
+"Show posts related to the one being read, under the post.",Afișează sub articol alte articole asemănătoare cu cel citit.
+Number of Related Posts,Numărul de articole asemănătoare
+How many related posts to show under the post.,Câte articole asemănătoare să apară sub articol.
+Find Related Posts By,Găsește articole asemănătoare după
+"Related posts share at least one topic, category or product with the post being read.","Articolele asemănătoare au în comun cu articolul citit cel puțin un topic, o categorie sau un produs."
+Related Posts Layout,Aspectul articolelor asemănătoare
+Slider or grid.,Carusel sau grilă.
+Related Posts Heading,Titlul articolelor asemănătoare
+Heading above the related posts under the post.,Titlul de deasupra articolelor asemănătoare de sub articol.
+Show Recent Posts,Afișează articolele recente
+Show the latest posts under each post.,Afișează cele mai noi articole sub fiecare articol.
+How many recent posts to show.,Câte articole recente să apară.
+Recent Posts Layout,Aspectul articolelor recente
+Recent Posts Heading,Titlul articolelor recente
+Heading above the recent posts under the post.,Titlul de deasupra articolelor recente de sub articol.
+Show Popular Posts,Afișează articolele populare
+"Show the most-read posts under each post, after the recent ones.","Afișează cele mai citite articole sub fiecare articol, după cele recente."
+How many popular posts to show.,Câte articole populare să apară.
+Popular Posts Layout,Aspectul articolelor populare
+Popular Posts Heading,Titlul articolelor populare
+Heading above the popular posts under the post.,Titlul de deasupra articolelor populare de sub articol.
+Show Products Linked to the Post,Afișează produsele legate de articol
+"Show the products picked in the post's Products tab, under the post.",Afișează sub articol produsele alese în tabul Products al articolului.
+Number of Products,Numărul de produse
+How many of those products to show.,Câte dintre aceste produse să apară.
+Products Layout,Aspectul produselor
+Products Heading,Titlul produselor
+Heading above the products under the post.,Titlul de deasupra produselor de sub articol.
+Which side of blog pages the sidebar is on. A post with its own layout keeps it.,În ce parte a paginilor blogului stă bara laterală. Un articol cu aspect propriu și-l păstrează.
+Show Search Box,Afișează căutarea
+A search box in the blog sidebar. It suggests posts by title as the visitor types; Enter or the search button opens the first match.,O casetă de căutare în bara laterală a blogului. Sugerează articole după titlu pe măsură ce vizitatorul scrie; Enter sau butonul de căutare deschide primul rezultat.
+Max Suggestions,Numărul maxim de sugestii
+How many posts are suggested under the search box.,Câte articole sunt sugerate sub caseta de căutare.
+Search Button Tooltip,Indiciul butonului de căutare
+Shown when the visitor points at the search button.,Apare când vizitatorul ține mouse-ul pe butonul de căutare.
+Shown under the search box when no post title matches.,Apare sub caseta de căutare când niciun titlu de articol nu se potrivește.
+Show Post Image in Suggestions,Afișează imaginea articolului în sugestii
+Summary Length (characters),Lungimea rezumatului (caractere)
+How many characters of the post summary appear under each suggestion; 0 hides it.,Câte caractere din rezumatul articolului apar sub fiecare sugestie; 0 îl ascunde.
+Minimum Characters,Număr minim de caractere
+How many characters the visitor types before suggestions appear.,Câte caractere scrie vizitatorul înainte să apară sugestiile.
+Show Monthly Archive in Sidebar,Afișează arhiva lunară în bara laterală
+Lists recent months with their post counts. Month pages stay reachable either way.,Listează lunile recente cu numărul lor de articole. Paginile lunilor rămân accesibile oricum.
+Months to Show,Câte luni să apară
+How many of the most recent months are listed.,Câte dintre cele mai recente luni sunt listate.
+Month Label Format,Formatul lunii
+How each month is written in the archive list.,Cum este scrisă fiecare lună în lista arhivei.
+A to Z keeps subcategories under their parent; every other order shows a flat list. Date is when the category was created; Post Count counts published posts.,De la A la Z păstrează subcategoriile sub părintele lor; orice altă ordine arată o listă simplă. Data este când a fost creată categoria; Numărul de articole numără articolele publicate.
+"On a post's page, list only that post's categories. Other pages always list them all.","Pe pagina unui articol, listează doar categoriile acelui articol. Celelalte pagini le listează mereu pe toate."
+Date is when the topic was created; Post Count counts published posts.,Data este când a fost creat topicul; Numărul de articole numără articolele publicate.
+"On a post's page, list only that post's topics. Other pages always list them all.","Pe pagina unui articol, listează doar topicurile acelui articol. Celelalte pagini le listează mereu pe toate."
+Date is when the tag was created; Post Count counts published posts.,Data este când a fost creată eticheta; Numărul de articole numără articolele publicate.
+"On a post's page, list only that post's tags. Other pages always list them all.","Pe pagina unui articol, listează doar etichetele acelui articol. Celelalte pagini le listează mereu pe toate."
+Show Compare Box,Afișează caseta de comparare
+"Lists the products the shopper is comparing, with a link to the comparison page.","Listează produsele pe care cumpărătorul le compară, cu un link spre pagina de comparare."
+Shown when the shopper is comparing no products.,Apare când cumpărătorul nu compară niciun produs.
+Show Wishlist Box,Afișează caseta Wishlist
+"Lists the products in the shopper's wishlist, with a link to it.","Listează produsele din wishlist-ul cumpărătorului, cu un link spre el."
+Shown when the wishlist is empty.,Apare când wishlist-ul este gol.
+Word before the posts-per-page selector. On the blog home it is used only when the post list filter is off.,Cuvântul dinaintea selectorului de articole pe pagină. Pe prima pagină a blogului se folosește doar când filtrul listei de articole este oprit.
+Text after the posts-per-page selector. On the blog home it is used only when the post list filter is off.,Textul de după selectorul de articole pe pagină. Pe prima pagină a blogului se folosește doar când filtrul listei de articole este oprit.
+"Pagination: ""Page"" (screen readers)",Paginare: „Pagina” (cititoare de ecran)
+Read aloud by screen readers; not shown on screen.,Citit cu voce tare de cititoarele de ecran; nu apare pe ecran.
+Used in the count line when the list has a single post.,Folosit în rândul de numărare când lista are un singur articol.
+Used in the count line when all posts fit on one page.,Folosit în rândul de numărare când toate articolele încap pe o pagină.
+Pagination: Current Page (screen readers),Paginare: pagina curentă (cititoare de ecran)
+Read aloud by screen readers before the current page number; not shown on screen.,Citit cu voce tare de cititoarele de ecran înaintea numărului paginii curente; nu apare pe ecran.
+Shows or hides the Import link in the blog menu. The import page itself stays open to admins allowed to import.,Afișează sau ascunde linkul Import din meniul blogului. Pagina de import rămâne deschisă administratorilor care au voie să importe.
+Comment System,Sistemul de comentarii
+"Which comments appear under each post: the blog's own, or Disqus. Comments must also be allowed on the post itself (""Allow Comment"" in the post editor).",Ce comentarii apar sub fiecare articol: cele ale blogului sau Disqus. Comentariile trebuie permise și pe articol („Allow Comment” în editorul articolului).
+Hold Comments for Approval,Reține comentariile pentru aprobare
+The blog's own comments: new ones stay hidden until approved under Manage Comments.,Comentariile blogului: cele noi rămân ascunse până sunt aprobate în Manage Comments.
+Disqus Shortname,Shortname Disqus
+Share Buttons Label,Eticheta butoanelor de distribuire
+Text before the share buttons on the post page. Default: Share this post.,Textul dinaintea butoanelor de distribuire de pe pagina articolului. Implicit: Distribuie acest articol.
+Enable Blog REST API,Activează API-ul REST al blogului
+"Turns the blog's REST API on or off. When off, its routes answer ""not found"" and API keys sign in nowhere.","Pornește sau oprește API-ul REST al blogului. Oprit, rutele lui răspund „nu există”, iar cheile API nu mai autentifică nicăieri."
+Custom JavaScript,JavaScript personalizat
+"JavaScript added to every blog page: the code only, without script tags.","JavaScript adăugat pe fiecare pagină a blogului: doar codul, fără etichete script."
+"Download all saved Blog settings (every website and store view) as a JSON file, or upload such a file to replace them. Settings still at their defaults are not included.","Descarcă toate setările salvate ale blogului (toate website-urile și store view-urile) ca fișier JSON, sau încarcă un astfel de fișier ca să le înlocuiești. Setările lăsate la valoarea implicită nu sunt incluse."
+"Your Disqus site's shortname (Disqus admin > Settings > General); <a href=""https://disqus.com/admin/create/"" target=""_blank"">create one</a>. Without it no Disqus comments load.","Shortname-ul site-ului tău Disqus (Disqus admin > Settings > General); <a href=""https://disqus.com/admin/create/"" target=""_blank"">creează unul</a>. Fără el nu se încarcă niciun comentariu Disqus."
+Post Page,Pagina articolului
+Post Details,Detaliile articolului
+Recent and Popular Posts,Articole recente și populare
+Products in the Post,Produse în articol
+Social Sharing,Distribuire pe rețele sociale
+X,X
+Articles about a product,Articole despre un produs
+"The **Articles About This Product** widget shows, on a product page, the published posts that have that product in their **Products** tab. Anywhere else, or when no post has the product, it shows nothing, not even its title.","Widget-ul **Articles About This Product** arată, pe pagina unui produs, articolele publicate care au acel produs în tabul lor **Products**. Oriunde altundeva, sau când niciun articol nu are produsul, nu arată nimic, nici măcar titlul."
+"Open a post, go to its **Products** tab, tick the products the post talks about and save.","Deschide un articol, mergi la tabul **Products**, bifează produsele despre care vorbește articolul și salvează."
+"Put the widget where it should appear. In a product tab: in **Tab Manager**, add a tab of type **Text / WYSIWYG** and paste the directive below as its content. Or in **Content > Widgets > Add Widget**, choose **SMCstylus Blog: Articles About This Product**, display it on **All Product Types** in the container you want, and set its title and number of posts.","Pune widget-ul unde vrei să apară. Într-un tab de produs: în **Tab Manager**, adaugă un tab de tip **Text / WYSIWYG** și lipește directiva de mai jos ca și conținut. Sau în **Content > Widgets > Add Widget**, alege **SMCstylus Blog: Articles About This Product**, afișează-l pe **All Product Types** în containerul dorit și setează-i titlul și numărul de articole."
+Open the product on the storefront: the posts that have it are listed there.,Deschide produsul pe site: articolele care îl au sunt listate acolo.
+"A Tab Manager tab is shown even when the widget inside it has nothing to list. If most products have no posts, a widget placed under the product information is the tidier choice, since it disappears on its own.","Un tab din Tab Manager apare chiar dacă widget-ul din el nu are nimic de listat. Dacă majoritatea produselor nu au articole, un widget pus sub informațiile produsului e varianta mai curată, pentru că dispare singur."
+"The **Compare** and **Wishlist** boxes in the sidebar list the products the shopper is comparing or has saved to their wishlist, with a link to the comparison page or the wishlist. They bring a reader who browsed the shop back to the products they were weighing up. Both are off by default.","Casetele **Compare** și **Wishlist** din bara laterală listează produsele pe care cumpărătorul le compară sau le-a salvat în wishlist, cu un link spre pagina de comparare sau spre wishlist. Îl readuc pe cititorul care a răsfoit magazinul la produsele pe care le cântărea. Ambele sunt oprite implicit."
+Share Button (Phone Share Menu),Buton de distribuire (meniul telefonului)
+"A Share button first: on phones and tablets it opens the visitor's own share menu, with every app they have - TikTok, WhatsApp, Messenger, Instagram and more. On a computer without one it copies the post's link.","Un buton Distribuie la început: pe telefoane și tablete deschide meniul de distribuire al vizitatorului, cu toate aplicațiile lui - TikTok, WhatsApp, Messenger, Instagram și altele. Pe un calculator fără acest meniu copiază linkul articolului."
+Share on WhatsApp,Distribuie pe WhatsApp
+Sends the post's title and link in a WhatsApp message.,Trimite titlul și linkul articolului într-un mesaj WhatsApp.
+Share on Pinterest,Distribuie pe Pinterest
+Pins the post's image with its title and link.,"Salvează pe Pinterest imaginea articolului, cu titlul și linkul lui."
+Share on LinkedIn,Distribuie pe LinkedIn
+Shares the post's link on LinkedIn.,Distribuie linkul articolului pe LinkedIn.
+Share on Telegram,Distribuie pe Telegram
+Sends the post's title and link in a Telegram message.,Trimite titlul și linkul articolului într-un mesaj Telegram.
+Share by Email,Trimite pe e-mail
+Opens the visitor's email app with the post's title and link.,Deschide aplicația de e-mail a vizitatorului cu titlul și linkul articolului.
+Share on Facebook,Distribuie pe Facebook
+Share on X,Distribuie pe X
+Share,Distribuie
+Link copied,Link copiat
+Don't Count My Views,Nu-mi număra vizualizările
+"Open the link for each store view once, in each browser you use: from then on your visits from that browser do not count as post views. Blog authors signed in on the store are never counted.","Deschide linkul fiecărui store view o dată, în fiecare browser pe care îl folosești: de atunci vizitele tale din acel browser nu mai sunt numărate ca vizualizări. Autorii blogului autentificați pe site nu sunt niciodată numărați."
+Don't count my views,Nu-mi număra vizualizările
+Count them again,Numără-le din nou
+This browser counts post views again.,Acest browser numără din nou vizualizările articolelor.
+Your visits from this browser no longer count as post views.,Vizitele tale din acest browser nu mai sunt numărate ca vizualizări.
+Articles about %1,Articole despre %1
+Articles About a Product,Articole despre un produs
+"Texts of the Articles About This Product widget, which lists on a product page the posts that have the product in their Products tab. Which of them show is chosen in the widget itself.","Textele widgetului Articole despre acest produs, care afișează pe pagina produsului articolele ce au produsul în tabul Produse. Care dintre ele apar se alege în widget."
+No Articles Text,Text când nu există articole
+Number of Articles Text,Text număr de articole
+See All Link Text,Text link Vezi toate
+"Shown when no post is about the product, if the widget's ""no_article_text"" is on.","Apare când niciun articol nu este despre produs, dacă opțiunea „no_article_text” a widgetului e pornită."
+"%1 stands for the number. Shown when more than one post is about the product, if the widget's ""articles_count"" is on.","%1 înseamnă numărul. Apare când mai mult de un articol este despre produs, dacă opțiunea „articles_count” a widgetului e pornită."
+"The link to the page with every post about the product. Shown when more than one post is about it, if the widget's ""show_all"" is on.","Linkul către pagina cu toate articolele despre produs. Apare când mai mult de un articol este despre el, dacă opțiunea „show_all” a widgetului e pornită."
+No articles about this product yet.,Nici un articol momentan despre acest produs.
+%1 articles about this product,%1 articole despre acest produs
+See all articles about this product,Vezi toate articolele despre acest produs
+Show Number of Articles,Arată numărul de articole
+"Show ""See All"" Link",Arată linkul „Vezi toate”
+Show Text When There Are None,Arată text când nu există articole
+When more than one post is about the product. The text is set under Blog > Articles About a Product.,Când mai mult de un articol este despre produs. Textul se setează la Blog > Articole despre un produs.
+"A link to the page with every post about the product, when more than one is about it.","Un link către pagina cu toate articolele despre produs, când mai mult de unul este despre el."
+Instead of showing nothing when no post is about the product.,În loc să nu arate nimic când niciun articol nu este despre produs.
+Under Similar Products (Blog),Sub produse similare (Blog)
+"1 or yes: a link to the page with every post about the product, `/blog/product/<product url key>`.","1 sau yes: un link către pagina cu toate articolele despre produs, `/blog/product/<cheia URL a produsului>`."
+"1 or yes: a text when no post is about the product, instead of nothing.","1 sau yes: un text când niciun articol nu este despre produs, în loc de nimic."
+"1 or yes: the number of posts about the product, e.g. ""6 articles about this product"".","1 sau yes: numărul articolelor despre produs, de ex. „6 articole despre acest produs”."
+"A Tab Manager tab is shown even when the widget inside it has nothing to list. If most products have no posts, the widget under the similar products is the tidier choice, since it disappears on its own.","Un tab din Tab Manager apare chiar și când widgetul din el nu are nimic de afișat. Dacă majoritatea produselor nu au articole, widgetul sub produsele similare e alegerea mai curată, fiindcă dispare singur."
+"A widget lists on each product page the posts about it, with their number, a page with all of them and a text when there are none, under the similar products or in a product tab.","Un widget afișează pe fiecare pagină de produs articolele despre el, cu numărul lor, o pagină cu toate și un text când nu există, sub produsele similare sau într-un tab al produsului."
+"Blog authors and the browsers staff mark are not counted, so Popular Posts reflect real readers.","Autorii blogului și browserele marcate de echipă nu sunt numărate, așa că Articolele populare reflectă cititori reali."
+Helpful votes,Voturi de utilitate
+Honest view counts,Vizualizări reale
+How many posts to list.,Câte articole să afișeze.
+"One vote per reader, which a second click takes back or changes, limited to chosen customer groups if needed.","Un vot per cititor, pe care un al doilea clic îl retrage sau îl schimbă, limitat la anumite grupuri de clienți dacă e nevoie."
+"Put the widget where it should appear. Under the similar products: in **Content > Widgets > Add Widget**, choose **SMCstylus Blog: Articles About This Product** and the theme, display it on **All Product Types** in the container **Under Similar Products (Blog)**, and set its options. Or in a product tab: in **Tab Manager**, add a tab of type **Text / WYSIWYG** and paste the directive below as its content.","Puneți widgetul unde trebuie să apară. Sub produsele similare: în **Content > Widgets > Add Widget**, alegeți **SMCstylus Blog: Articles About This Product** și tema, afișați-l pe **All Product Types** în containerul **Sub produse similare (Blog)** și setați opțiunile. Sau într-un tab al produsului: în **Tab Manager**, adăugați un tab de tip **Text / WYSIWYG** și lipiți directiva de mai jos drept conținut."
+Readers and products,Cititori și produse
+"Readers mark a post helpful or not. One vote each: clicking the same button again takes it back, the other one changes it. No customer group chosen means everyone may vote.","Cititorii marchează un articol ca util sau nu. Câte un vot fiecare: un nou clic pe același buton îl retrage, celălalt buton îl schimbă. Fără niciun grup de clienți ales, oricine poate vota."
+Share buttons,Butoane de share
+Sharing,Distribuire
+"Signed-in blog authors are never counted. For staff, open the link for each store view in the browser you work in; it marks that browser so its visits stop counting, and the other link counts it again.","Autorii blogului autentificați nu sunt numărați niciodată. Pentru echipă, deschideți linkul fiecărui store view în browserul în care lucrați; acesta marchează browserul ca vizitele lui să nu mai fie numărate, iar celălalt link îl numără din nou."
+"The most-viewed posts beside the recent ones, by real view counts. Off by default.","Cele mai vizualizate articole lângă cele recente, după vizualizările reale. Oprit implicit."
+"The texts of the Articles About This Product widget, per store view: none yet, the number, and the ""see all"" link. See **Storefront placement**.","Textele widgetului Articole despre acest produs, per store view: niciun articol, numărul și linkul „vezi toate”. Vezi **Plasare în magazin**."
+"One Yes/No per button, one under another, each with its own Use Default/Use Website box, so every store view chooses its own. The Share button opens the phone's own share menu (TikTok, Messenger, Instagram and the rest); on a computer it copies the link.","Câte un Da/Nu pentru fiecare buton, unul sub altul, fiecare cu propria bifă Use Default/Use Website, ca fiecare store view să-și aleagă singur. Butonul Share deschide meniul de share al telefonului (TikTok, Messenger, Instagram și celelalte); pe calculator copiază linkul."
+Parameter,Parametru
+What it does,Ce face
+List with Thumbnails,Listă cu imagini
+Carousel,Carusel
+"List: the titles, one under another. List with Thumbnails: each title beside a 120x120 image. Carousel: image and title, like the similar products.","Listă: titlurile, unul sub altul. Listă cu imagini: fiecare titlu lângă o imagine de 120x120. Carusel: imagine și titlu, ca la produsele similare."
+"Yes when the theme already loads Owl Carousel (Porto does): the blog then loads none of its own Owl files, on any page, and its carousels run on the theme's.","Da când tema încarcă deja Owl Carousel (Porto o face): blogul nu mai încarcă atunci niciun fișier Owl propriu, pe nicio pagină, iar caruselele lui rulează pe cel al temei."
+"`list`: the titles, one under another. `thumbs`: each title and its description beside a 120x120 image. `carousel`: image and title, like the similar products, the full title on hover.","`list`: titlurile, unul sub altul. `thumbs`: fiecare titlu și descrierea lui lângă o imagine de 120x120. `carousel`: imagine și titlu, ca la produsele similare, cu titlul complet la hover."
+"The number and the link show only when more than one post is about the product, on one line under the posts, the number first. Their texts, and the one for none, are set per store view under **Articles About a Product**; left at the default they read in the store's language.","Numărul și linkul apar doar când mai mult de un articol este despre produs, pe un rând sub articole, întâi numărul. Textele lor, și cel pentru niciun articol, se setează per store view la **Articole despre un produs**; lăsate implicite, apar în limba magazinului."
+"The block under the similar products, step by step","Blocul de sub produsele similare, pas cu pas"
+Go to `Content > Widgets` and choose **Add Widget**.,Mergeți la `Content > Widgets` și alegeți **Add Widget**.
+**Type**: SMCstylus Blog: Articles About This Product. **Design Theme**: the store's theme. Press **Continue**.,**Type**: SMCstylus Blog: Articles About This Product. **Design Theme**: tema magazinului. Apăsați **Continue**.
+"**Widget Title** is only its name in the admin. Under **Assign to Store Views**, pick the store views it is for; a store view needs its own widget when its title should read in its own language.","**Widget Title** e doar numele lui în admin. La **Assign to Store Views**, alegeți store view-urile pentru care e; un store view are nevoie de propriul widget când titlul trebuie să apară în limba lui."
+"Under **Layout Updates**, **Add Layout Update**: **Display on** All Product Types, **Products** All, **Container** Under Similar Products (Blog).","La **Layout Updates**, **Add Layout Update**: **Display on** All Product Types, **Products** All, **Container** Sub produse similare (Blog)."
+"Under **Widget Options**: the heading in **Title** (empty for none), how many posts, **Display** (List, List with Thumbnails or Carousel), and whether to show the number, the ""see all"" link and the text when there are none.","La **Widget Options**: titlul în **Title** (gol pentru niciunul), câte articole, **Display** (Listă, Listă cu imagini sau Carusel) și dacă să apară numărul, linkul „vezi toate” și textul când nu există articole."
+"Save, then refresh the Page Cache in `System > Cache Management`, and open a product that a post lists.","Salvați, apoi reîmprospătați Page Cache în `System > Cache Management` și deschideți un produs pe care îl listează un articol."
+"The carousel runs on the theme's Owl Carousel when **Use the Theme's Owl Carousel** is Yes in **Display**, on the Blog's own otherwise, so it works without Porto too.","Caruselul rulează pe Owl Carousel din temă când **Folosește Owl Carousel din temă** e Da în **Afișare**, altfel pe cel al Blogului, deci merge și fără Porto."
+Getting started,Primii pași
+"The Blog is managed from `Content > Blog on Steroids`; its configuration is at `Stores > Configuration > SMCstylus > Blog on Steroids`. Select the intended configuration scope before changing a value: Default, Website or one Store View.","Blogul se administrează din `Content > Blog on Steroids`; configurarea se află la `Stores > Configuration > SMCstylus > Blog on Steroids`. Selectați domeniul de configurare dorit înainte de a modifica o valoare: Default, Website sau un singur Store View."
+Open **General** and enable the Blog for the intended scope.,Deschideți **General** și activați Blogul pentru domeniul dorit.
+"In **Display**, set the route, optional URL suffix, blog name and storefront links.","În **Display**, setați ruta, sufixul URL opțional, numele blogului și linkurile din storefront."
+"Create categories, then create a post and assign its categories, tags, topics, author and store views.","Creați categorii, apoi creați un articol și atribuiți-i categoriile, etichetele, subiectele, autorul și store view-urile."
+Leave **URL Suffix** empty unless the published URLs are meant to end in `.html`. Changing it changes the public URL of every Blog page for that scope.,"Lăsați **Sufix URL** gol, cu excepția cazului în care URL-urile publicate trebuie să se termine cu `.html`. Modificarea lui schimbă URL-ul public al fiecărei pagini a Blogului pentru acel domeniu."
+Settings reference,Referință setări
+"Most Blog settings are scope-aware. A Store View value overrides its Website or Default value, which lets each language or market use a different route, name, sidebar and storefront behaviour.","Majoritatea setărilor Blogului depind de domeniu. O valoare de la nivel de Store View o suprascrie pe cea de la nivel de Website sau Default, ceea ce permite fiecărei limbi sau piețe să folosească o altă rută, un alt nume, un alt sidebar și un alt comportament în storefront."
+Setting,Setare
+What it controls,Ce controlează
+Turns Blog storefront routes and links on or off for the selected scope.,Activează sau dezactivează rutele și linkurile Blogului din storefront pentru domeniul selectat.
+Blog URL Key and URL Suffix,Cheia URL a blogului și sufixul URL
+The public Blog path and optional ending. Empty suffix means no ending.,Calea publică a Blogului și terminația opțională. Un sufix gol înseamnă fără terminație.
+Blog Name and menu links,Numele blogului și linkurile din meniu
+The configured name used by the breadcrumb and optional top/footer navigation links.,"Numele configurat, folosit de breadcrumb și de linkurile opționale din navigarea de sus/subsol."
+Blog title and list controls,Titlul blogului și controalele listei
+"Show the Blog heading, the complete article-list filter, and its count/first-publication date independently. The filter provides Recent/Popular sorting and the page-size selector.","Afișați independent titlul Blogului, filtrul complet al listei de articole și numărul de articole/data primei publicări. Filtrul oferă sortare Recente/Populare și selectorul pentru numărul de articole pe pagină."
+RSS icon,Pictograma RSS
+Optional feed icon on the post list. It is disabled by default.,Pictogramă opțională de feed în lista de articole. Este dezactivată implicit.
+Optional native or Disqus comments. New posts and the feature are disabled by default.,"Comentarii native sau Disqus, opționale. Articolele noi și funcția sunt dezactivate implicit."
+Sidebar cards,Carduri sidebar
+"Enable each widget and choose whether Categories, Topics and Tags use compact scrolling plus the visible-row limit.","Activați fiecare widget și alegeți dacă Categoriile, Subiectele și Etichetele folosesc derulare compactă, plus limita de rânduri vizibile."
+Settings transfer,Transfer de setări
+Export all saved `smcblog` settings or import a JSON snapshot that replaces them at every scope.,Exportați toate setările `smcblog` salvate sau importați un instantaneu JSON care le înlocuiește la toate domeniile.
+"Opens the Blog REST routes. While it is off they answer 404, so a closed API does not announce itself. See **API / REST**.","Deschide rutele REST ale Blogului. Cât timp este dezactivat, acestea răspund cu 404, astfel încât un API închis să nu se anunțe singur. Consultați **API / REST**."
+REST API Keys,Chei API REST
+"A way through to `Content > Blog on Steroids > REST API Keys`, where keys are generated, given an expiry and revoked. Keys are no longer a configuration value.","Un acces către `Content > Blog on Steroids > REST API Keys`, unde cheile sunt generate, li se atribuie o expirare și sunt revocate. Cheile nu mai sunt o valoare de configurare."
+"Keep this on. With it off the key authorises every admin REST resource on the installation, not only the Blog.","Păstrați această opțiune activată. Dacă este dezactivată, cheia autorizează fiecare resursă REST de administrare a instalării, nu doar Blogul."
+"Export a settings snapshot before a broad configuration change. Import is intentionally global: it replaces saved Blog values at Default, Website and Store View scopes in one operation.","Exportați un instantaneu al setărilor înainte de o modificare amplă a configurării. Importul este global în mod intenționat: înlocuiește într-o singură operațiune valorile salvate ale Blogului la nivelurile Default, Website și Store View."
+"Categories, tags, topics and URL keys","Categorii, etichete, subiecte și chei URL"
+"Use categories for the primary structure, tags for keywords and topics for editorial collections. Categories form a tree; tags and topics are flat lists. The **Posts (n)** tab on any of these records shows its related posts.","Folosiți categoriile pentru structura principală, etichetele pentru cuvinte-cheie și subiectele pentru colecții editoriale. Categoriile formează un arbore; etichetele și subiectele sunt liste simple. Fila **Articole (n)** de la oricare dintre aceste înregistrări afișează articolele asociate."
+"Use **Add Bulk Categories**, **Add Bulk Tags** or **Add Bulk Topics** above the relevant grid to create up to 100 terms per operation. Comma is the default separator; new lines are also supported. The Original, UPPERCASE, LOWERCASE and title-capitalization buttons always convert the unchanged pasted text. Empty entries are ignored, surrounding spaces are removed, and existing names are skipped only when the same term exists in the current taxonomy and overlaps a selected Store View.","Folosiți **Adăugare categorii în masă**, **Adăugare etichete în masă** sau **Adăugare subiecte în masă** deasupra grilei respective pentru a crea până la 100 de termeni într-o singură operațiune. Virgula este separatorul implicit; sunt acceptate și rândurile noi. Butoanele Original, UPPERCASE, LOWERCASE și de scriere cu majusculă la începutul cuvintelor convertesc întotdeauna textul lipit, nemodificat. Intrările goale sunt ignorate, spațiile din jur sunt eliminate, iar numele existente sunt omise numai atunci când același termen există în taxonomia curentă și se suprapune cu un Store View selectat."
+"Terms are store-aware. The same URL key may be used on different Store Views, for example `royal` in FR and RO. In a given store, an exact store-specific record wins; a Global record is only the fallback when no store-specific record exists.","Termenii depind de store. Aceeași cheie URL poate fi folosită pe Store View-uri diferite, de exemplu `royal` în FR și RO. Într-un anumit store, o înregistrare exactă specifică store-ului are prioritate; o înregistrare Global este doar varianta de rezervă atunci când nu există nicio înregistrare specifică store-ului."
+"A URL key must still be unique among records that overlap in the same store scope. When a key conflicts there, correct the duplicate rather than relying on a numeric suffix.","O cheie URL trebuie totuși să fie unică printre înregistrările care se suprapun în același domeniu de store. Când o cheie intră în conflict acolo, corectați duplicatul în loc să vă bazați pe un sufix numeric."
+"Writing, publishing and restoring posts","Scrierea, publicarea și restaurarea articolelor"
+Open `Content > Blog on Steroids > Manage Posts` and choose **Add New**.,Deschideți `Content > Blog on Steroids > Manage Posts` și alegeți **Add New**.
+Write the body with TinyMCE. Use the separate **Style** field above Content for post-specific CSS; it is rendered after the article content styles.,Scrieți conținutul cu TinyMCE. Folosiți câmpul separat **Stil** de deasupra Conținutului pentru CSS specific articolului; acesta este randat după stilurile conținutului articolului.
+"Set the title, URL key, featured image, SEO fields, status, date, author, terms and store views.","Setați titlul, cheia URL, imaginea reprezentativă, câmpurile SEO, starea, data, autorul, termenii și store view-urile."
+Set **Translation Group ID** when translated posts must be linked as one editorial group.,Setați **ID grup traduceri** atunci când articolele traduse trebuie legate ca un singur grup editorial.
+Each save records a revision up to the configured history limit. Open the History tab to inspect or restore an earlier revision. Use **Bin** for recoverable removal; restore a post there or empty the Bin only when it is no longer needed.,"Fiecare salvare înregistrează o revizie, până la limita de istoric configurată. Deschideți fila History pentru a inspecta sau restaura o revizie anterioară. Folosiți **Coș de gunoi** pentru eliminări recuperabile; restaurați un articol de acolo sau goliți Coșul de gunoi doar când nu mai este necesar."
+"A featured image is optional. If it or a local WYSIWYG image is unavailable, the storefront preserves the intended image frame with the Blog fallback instead of breaking the article layout.","O imagine reprezentativă este opțională. Dacă aceasta sau o imagine WYSIWYG locală nu este disponibilă, storefront-ul păstrează cadrul imaginii prevăzut, cu imaginea de rezervă a Blogului, în loc să strice aspectul articolului."
+Storefront placement and sidebar,Plasare în storefront și sidebar
+"The main post list can show a compact header with the article count and first publication date, Recent/Popular controls and a page-size selector. The Blog title, complete header and count/date text each have an independent Display setting.","Lista principală de articole poate afișa un antet compact cu numărul de articole și data primei publicări, controale Recente/Populare și un selector pentru numărul de articole pe pagină. Titlul Blogului, antetul complet și textul cu număr/dată au fiecare o setare Display independentă."
+"Use the Blog widget in a CMS page, CMS block or layout position. Insert it from the editor widget picker, or use the directive:","Folosiți widgetul Blog într-o pagină CMS, un bloc CMS sau o poziție de layout. Inserați-l din selectorul de widgeturi al editorului sau folosiți directiva:"
+Heading above the list. Leave empty for no heading.,Titlu deasupra listei. Lăsați gol pentru a nu afișa titlu.
+How many posts to show.,Câte articole se afișează.
+"Recent, most viewed or a specific list.","Recente, cele mai vizualizate sau o listă specifică."
+Restrict to one category. Omit for all categories.,Restrânge la o singură categorie. Omiteți pentru toate categoriile.
+Frontend template. `widget/posts.phtml` is supplied by the module.,Șablon frontend. `widget/posts.phtml` este furnizat de modul.
+"Sidebar widgets are enabled individually in **Sidebar**. Categories, Topics and Tags can use a fixed-height native-scroll card; frontend terms with no published post for the current store are hidden.","Widgeturile din sidebar se activează individual în **Sidebar**. Categoriile, Subiectele și Etichetele pot folosi un card cu înălțime fixă și derulare nativă; termenii din frontend fără niciun articol publicat pentru store-ul curent sunt ascunși."
+RSS and comments,RSS și comentarii
+RSS and comments are opt-in. Enable the RSS icon in **Display** and enable comments in **Comments** only when the store needs them.,RSS și comentariile sunt opționale. Activați pictograma RSS în **Display** și activați comentariile în **Comentarii** numai când store-ul are nevoie de ele.
+Comment system,Sistem de comentarii
+What it needs,De ce are nevoie
+Moderation,Moderare
+Native,Nativ
+No external service.,Niciun serviciu extern.
+`Content > Blog on Steroids > Manage Comments`.,`Content > Blog on Steroids > Manage Comments`.
+The Disqus unique forum name.,Numele unic al forumului Disqus.
+The Disqus dashboard.,Tabloul de bord Disqus.
+"Import, export and backups","Import, export și copii de siguranță"
+"There are three separate things here, and they are easy to confuse. **Exporting and re-importing your own content** moves posts between environments. **Importing another blog** reads WordPress, AheadWorks, MageFan or Mageplaza directly out of its database. **Transferring settings** moves the configuration and no content at all.","Aici sunt trei lucruri distincte, ușor de confundat. **Exportul și reimportul propriului conținut** mută articole între medii. **Importul altui blog** citește WordPress, AheadWorks, MageFan sau Mageplaza direct din baza sa de date. **Transferul setărilor** mută configurația și deloc conținut."
+"Your own content, out and back","Propriul conținut, la export și la reimport"
+"Every grid - Posts, Categories, Tags, Topics - has its own **Export CSV** button, and the Posts grid also offers **Export All** as CSV or JSON. Each of these writes a file the matching Import button reads back, so an export is also a backup you can restore.","Fiecare grilă - Articole, Categorii, Etichete, Subiecte - are propriul buton **Export CSV**, iar grila Articole oferă și **Export All** ca CSV sau JSON. Fiecare dintre acestea scrie un fișier pe care îl citește înapoi butonul Import corespunzător, deci un export este și o copie de siguranță pe care o puteți restaura."
+Format,Format
+What it holds,Ce conține
+Use it for,Folosiți-l pentru
+CSV per entity,CSV per entitate
+"Every column the table has, one record per row.","Fiecare coloană a tabelului, o înregistrare pe rând."
+"Editing in a spreadsheet, or moving one kind of record.",Editare într-o foaie de calcul sau mutarea unui singur tip de înregistrări.
+All posts as JSON,Toate articolele ca JSON
+"Everything CSV holds, plus the post body and the links to tags, topics, categories and products.","Tot ce conține CSV, plus corpul articolului și legăturile către etichete, subiecte, categorii și produse."
+"A real backup, or moving posts between installations.",O copie de siguranță reală sau mutarea articolelor între instalări.
+"Use JSON when you want a post to arrive complete. CSV carries the columns of the post table, so what it cannot carry is the relations - which tags, topics, categories and products a post is attached to. Those live in their own tables and only the JSON export writes them.","Folosiți JSON când doriți ca un articol să ajungă complet. CSV conține coloanele tabelului de articole, deci ceea ce nu poate conține sunt relațiile - cărei etichete, subiecte, categorii și produse este atașat un articol. Acestea se află în propriile tabele și doar exportul JSON le scrie."
+"An empty cell in a CSV means ""no value"", and is stored as such rather than as zero. Importing a file you exported changes nothing about the records already there: that is checked, not assumed.","O celulă goală într-un CSV înseamnă „fără valoare” și este stocată ca atare, nu ca zero. Importul unui fișier exportat de dumneavoastră nu schimbă nimic la înregistrările deja existente: acest lucru este verificat, nu presupus."
+Importing another blog,Importul altui blog
+"`Content > Blog on Steroids > Import` reads another blog straight out of its database. The menu entry is hidden unless **Show ""Import"" menu item** is set to Yes in `Advanced Settings`.","`Content > Blog on Steroids > Import` citește un alt blog direct din baza sa de date. Intrarea de meniu este ascunsă, cu excepția cazului în care **Afișare element meniu ""Import""** este setat pe Yes în `Advanced Settings`."
+Source,Sursă
+What it copies,Ce copiază
+Connection,Conexiune
+WordPress,WordPress
+"Posts, tags, categories, authors, comments, and the links between them.","Articole, etichete, categorii, autori, comentarii și legăturile dintre ele."
+Its own database.,Propria bază de date.
+"Posts, tags, categories, authors, comments, and the category-to-post links.","Articole, etichete, categorii, autori, comentarii și legăturile categorie-articol."
+"Posts, tags, categories, authors, comments.","Articole, etichete, categorii, autori, comentarii."
+"Authors, posts, tags, **topics**, categories, comments.","Autori, articole, etichete, **subiecte**, categorii, comentarii."
+This installation's own database. No connection details needed - use **Autodetect**.,Baza de date proprie a acestei instalări. Nu sunt necesare detalii de conexiune - folosiți **Detectare automată**.
+"For the first three, fill in **Database Host**, **Database Name**, **Database User Name**, **Database Password** and the **Table Prefix** the other blog uses. The database user needs read access only. If the other site is on another machine, its MySQL has to accept a connection from this one, which is usually what fails first.","Pentru primele trei, completați **Gazdă bază de date**, **Nume bază de date**, **Nume utilizator bază de date**, **Parolă bază de date** și **Prefix tabel** folosit de celălalt blog. Utilizatorul bazei de date are nevoie doar de acces de citire. Dacă celălalt site se află pe altă mașină, MySQL-ul acestuia trebuie să accepte o conexiune de la aceasta, ceea ce este de obicei primul lucru care eșuează."
+Take a database backup of **this** installation. Not of the one you are importing from - of this one.,Faceți o copie de siguranță a bazei de date a **acestei** instalări. Nu a celei din care importați - a acesteia.
+"Choose the source and fill in the connection. For Mageplaza, press **Autodetect** instead and let it find the tables.","Alegeți sursa și completați conexiunea. Pentru Mageplaza, apăsați în schimb **Detectare automată** și lăsați-l să găsească tabelele."
+Choose **Import Behaviour**. See the table below; this is the field that can remove content.,Alegeți **Comportament import**. Consultați tabelul de mai jos; acesta este câmpul care poate elimina conținut.
+Set **Allow update content on existing URL-key**. Yes overwrites a post that already has that URL key; No creates a second post instead.,Setați **Permiteți actualizarea conținutului pentru URL-key existent**. Yes suprascrie un articol care are deja acea cheie URL; No creează în schimb un al doilea articol.
+"Run it, and read the result. It reports how many records of each kind it added, and names any record whose content is worth looking at before the page goes live.",Rulați importul și citiți rezultatul. Acesta raportează câte înregistrări de fiecare tip a adăugat și numește orice înregistrare al cărei conținut merită verificat înainte ca pagina să devină publică.
+Open a handful of the imported posts on the storefront. Images and links are the parts that need attention.,Deschideți în storefront câteva dintre articolele importate. Imaginile și linkurile sunt părțile care necesită atenție.
+"Adds what is new and leaves everything else alone. The safe one, and the one to use unless you know you want another.","Adaugă ce este nou și lasă restul neschimbat. Varianta sigură și cea de folosit, cu excepția cazului în care știți că vreți alta."
+"Removes what a previous import from this same kind of source brought in, then imports again. Posts you wrote here are not touched - only records carrying an import stamp from that source type.","Elimină ceea ce a adus un import anterior din acest același tip de sursă, apoi importă din nou. Articolele scrise de dumneavoastră aici nu sunt atinse - doar înregistrările care poartă o ștampilă de import din acel tip de sursă."
+"Removes what a previous import from this kind of source brought in, and imports nothing. This is how you undo an import that went wrong.",Elimină ceea ce a adus un import anterior din acest tip de sursă și nu importă nimic. Așa anulați un import care a mers prost.
+"**Replace** and **Delete** match on the kind of source, not on the particular database. If you have imported from two different WordPress sites, running either against one of them removes the records from both. Add / Update is the only behaviour that cannot remove anything.","**Înlocuire** și **Șterge** se potrivesc după tipul sursei, nu după baza de date anume. Dacă ați importat din două site-uri WordPress diferite, rularea oricăreia dintre ele pe unul dintre site-uri elimină înregistrările de la ambele. Adăugare / Actualizare este singurul comportament care nu poate elimina nimic."
+"Run an external import on staging before you run it anywhere that matters. Old posts routinely carry the previous theme's markup and absolute links back to the site they came from; WordPress image URLs are rewritten to this installation's media folder, but the files themselves still have to be copied across.","Rulați un import extern mai întâi pe staging, înainte de a-l rula oriunde contează. Articolele vechi poartă frecvent marcajul temei anterioare și linkuri absolute către site-ul din care provin; URL-urile imaginilor WordPress sunt rescrise către folderul media al acestei instalări, dar fișierele în sine trebuie totuși copiate."
+What an import tells you about the content,Ce vă spune un import despre conținut
+"Every import - a file you uploaded or another blog's database - reads each record before storing it and reports anything in it that can run in a reader's browser: a script or iframe loaded from another host, named by host; `eval()`, `atob()`, `new Function()`, `document.cookie`; inline `onerror=`-style handlers; `javascript:` links; a `<base>` tag; a PHP open tag; a long base64 blob; a link hidden inside invisible text.","Fiecare import - un fișier încărcat de dumneavoastră sau baza de date a altui blog - citește fiecare înregistrare înainte de a o stoca și raportează tot ce se poate executa în browserul unui cititor: un script sau iframe încărcat de pe altă gazdă, indicat prin gazdă; `eval()`, `atob()`, `new Function()`, `document.cookie`; handlere inline de tip `onerror=`; linkuri `javascript:`; un tag `<base>`; un tag de deschidere PHP; un blob base64 lung; un link ascuns în text invizibil."
+"**Nothing is removed or rewritten.** JavaScript you put in a post yourself is legitimate, and a post exported with a script in it imports back exactly as it left. The report exists because an import is the one moment content arrives from a system nobody here administers - a database compromised years ago hands over its payload looking like any other post. The message tells you which records to look at; the judgement is yours.","**Nimic nu este eliminat sau rescris.** JavaScript-ul pe care îl puneți chiar dumneavoastră într-un articol este legitim, iar un articol exportat cu un script în el se importă înapoi exact așa cum a plecat. Raportul există pentru că un import este singurul moment în care conținutul sosește dintr-un sistem pe care nimeni de aici nu îl administrează - o bază de date compromisă acum ani își predă conținutul periculos arătând ca orice alt articol. Mesajul vă spune ce înregistrări să verificați; judecata vă aparține."
+"Content cannot cause an SQL injection here. Injection comes from how a query is built, not from what is stored in it, and every query the Blog builds binds its parameters.","Conținutul nu poate cauza aici o injecție SQL. Injecția provine din modul în care este construită o interogare, nu din ceea ce este stocat în ea, iar fiecare interogare construită de Blog își leagă parametrii."
+"Settings, separately","Setările, separat"
+"`Advanced Settings > Import / Export Settings` downloads every explicitly saved Blog setting, at the default, website and store scopes, as one JSON file. Importing that file **replaces all of them** - it is a migration tool, not a merge. Export before a migration; import only into an environment whose Blog configuration you mean to overwrite.","`Advanced Settings > Import / Export Settings` descarcă ca un singur fișier JSON fiecare setare a Blogului salvată explicit, la nivelurile default, website și store. Importul acelui fișier **le înlocuiește pe toate** - este un instrument de migrare, nu o îmbinare. Exportați înainte de o migrare; importați numai într-un mediu a cărui configurație de Blog intenționați să o suprascrieți."
+"REST API keys are deliberately **not** in the settings export. Only a digest of a key is stored, so an exported key could never be used again - and if it could, stage and live would be accepting the same credential. Generate separate keys in each environment.","Cheile API REST **nu** sunt în mod deliberat în exportul de setări. Se stochează doar un digest al cheii, deci o cheie exportată nu ar mai putea fi folosită niciodată - iar dacă ar putea, staging și live ar accepta aceeași credențială. Generați chei separate în fiecare mediu."
+API / REST,API / REST
+"The Blog publishes 46 REST routes under `/rest/V1/smcstylus_blog/`. They are closed until you open them, they authenticate with a key of their own rather than an administrator account, and by default that key reaches the Blog and nothing else.","Blogul publică 46 de rute REST sub `/rest/V1/smcstylus_blog/`. Sunt închise până le deschideți, se autentifică cu o cheie proprie, nu cu un cont de administrator, iar implicit acea cheie ajunge la Blog și la nimic altceva."
+Switching it on,Activarea
+Open `Stores > Configuration > SMCstylus > Blog on Steroids > Advanced Settings`.,Deschideți `Stores > Configuration > SMCstylus > Blog on Steroids > Advanced Settings`.
+"Set **Enable Blog REST API** to Yes. Until you do, every route answers `404` - not `401` - so a closed API does not announce that it exists.","Setați **Activează API-ul REST al blogului** pe Yes. Până atunci, fiecare rută răspunde cu `404` - nu cu `401` - astfel încât un API închis să nu anunțe că există."
+Leave **Restrict API Key to Blog Resources** set to Yes unless you have a reason not to.,"Lăsați **Restrânge cheia API la resursele blogului** setat pe Yes, cu excepția cazului în care aveți un motiv să nu o faceți."
+Flush the configuration cache.,Goliți cache-ul de configurare.
+"Go to `Content > Blog on Steroids > REST API Keys` and generate a key. Name it after whatever will use it, and choose how long it should last.",Mergeți la `Content > Blog on Steroids > REST API Keys` și generați o cheie. Denumiți-o după ceea ce o va folosi și alegeți cât timp să dureze.
+"Copy the key from the panel that appears and store it with your other credentials. **It is shown once.** Only a digest of it is kept, so there is nothing left to show you afterwards - the screen can only ever show its first and last few characters, enough to recognise which key is which.","Copiați cheia din panoul care apare și păstrați-o împreună cu celelalte credențiale. **Este afișată o singură dată.** Se păstrează doar un digest al ei, deci ulterior nu mai rămâne nimic de afișat - ecranul poate arăta doar primele și ultimele câteva caractere, suficiente pentru a recunoaște care cheie este care."
+"The key is a credential, not an identifier. Anyone holding it can create, change and delete Blog content. Send it only over HTTPS, keep it out of URLs and front-end code, and treat it the way you would treat an administrator password.","Cheia este o credențială, nu un identificator. Oricine o deține poate crea, modifica și șterge conținutul Blogului. Trimiteți-o numai prin HTTPS, nu o puneți în URL-uri sau în codul front-end și tratați-o așa cum ați trata parola unui administrator."
+"Generate one key per thing that calls the API. Then a single integration can be cut off without stopping the others, and the **Last used** column tells you which keys are still in service and which can be retired.","Generați câte o cheie pentru fiecare element care apelează API-ul. Astfel, o singură integrare poate fi oprită fără a le opri pe celelalte, iar coloana **Ultima utilizare** vă arată ce chei sunt încă în uz și care pot fi retrase."
+"**Restrict API Key to Blog Resources** should stay on. With it off, the key authorises every admin REST resource on the installation - customers and orders included - which is what the setting's own description means by ""full admin access"".","**Restrânge cheia API la resursele blogului** trebuie să rămână activată. Dacă este dezactivată, cheia autorizează fiecare resursă REST de administrare a instalării - inclusiv clienții și comenzile - ceea ce înseamnă „acces administrativ complet” în descrierea proprie a setării."
+Authenticating a request,Autentificarea unei cereri
+"Send the key in an `X-Api-Key` header. No token call, no administrator account and no OAuth handshake is involved.","Trimiteți cheia într-un antet `X-Api-Key`. Nu este implicat niciun apel de token, niciun cont de administrator și niciun handshake OAuth."
+Response,Răspuns
+What it means,Ce înseamnă
+"`404` with ""no route matches""",`404` cu „no route matches”
+"**Enable Blog REST API** is off, or the path is wrong. Check the setting first.",**Activează API-ul REST al blogului** este dezactivat sau calea este greșită. Verificați mai întâi setarea.
+"`401` ""The consumer isn't authorized""",`401` „The consumer isn't authorized”
+"No key, a wrong key, or a Blog key asking for something outside the Blog while the restrict setting is on.","Nicio cheie, o cheie greșită sau o cheie de Blog care solicită ceva din afara Blogului cât timp setarea de restricționare este activă."
+`400` with a message,`400` cu un mesaj
+"The request was understood and refused - a post without a name or author, or one naming a category that does not exist. The message says which.",Cererea a fost înțeleasă și refuzată - un articol fără nume sau autor ori unul care indică o categorie inexistentă. Mesajul spune care.
+`200` with `false`,`200` cu `false`
+"A delete for an id that does not exist. It is not an error, and nothing was deleted.",O ștergere pentru un id care nu există. Nu este o eroare și nu s-a șters nimic.
+Reading,Citirea
+"Each entity has a plain route that returns everything, a `/view/:id` route for one record, and a `/list` route that takes Magento's standard `searchCriteria` and returns the usual `items` / `search_criteria` / `total_count` envelope.","Fiecare entitate are o rută simplă care returnează totul, o rută `/view/:id` pentru o singură înregistrare și o rută `/list` care primește `searchCriteria` standard Magento și returnează învelișul obișnuit `items` / `search_criteria` / `total_count`."
+"Creating, changing and removing","Crearea, modificarea și eliminarea"
+"Writing uses `/create`, `/update/:id` and `/delete/:id` rather than the bare path. A create returns the stored record, an update returns it as it now stands, and a delete returns `true` or `false`.","Scrierea folosește `/create`, `/update/:id` și `/delete/:id`, nu calea simplă. O creare returnează înregistrarea stocată, o actualizare o returnează așa cum este acum, iar o ștergere returnează `true` sau `false`."
+"Name a post's categories, tags and topics with `category_ids`, `tag_ids` and `topic_ids` - an array of ids, or a comma separated string. Those are the names the API exposes. When you read a post back, the same fields tell you what it is actually attached to.","Indicați categoriile, etichetele și subiectele unui articol cu `category_ids`, `tag_ids` și `topic_ids` - un array de id-uri sau un șir separat prin virgulă. Acestea sunt numele pe care le expune API-ul. Când citiți un articol înapoi, aceleași câmpuri vă spun de ce este atașat de fapt."
+"A post is refused unless it has a name and an `author_id` that exists, and every category, tag and topic it names exists too. An author id is the author's own id, which is the same number as the administrator's user id for authors created from the admin panel.","Un articol este refuzat dacă nu are un nume și un `author_id` existent, iar fiecare categorie, etichetă și subiect indicat trebuie de asemenea să existe. Un id de autor este id-ul propriu al autorului, același număr cu id-ul de utilizator al administratorului pentru autorii creați din panoul de administrare."
+"A created post is disabled unless you say `""enabled"": 1`, is visible to every store unless you give `store_ids`, gets `INDEX,FOLLOW` for robots and `empty` for its layout, and is stamped with the current time as its publish date if you do not supply one. A created tag, topic or category is enabled by default; a category with no `parent_id` hangs under the root.","Un articol creat este dezactivat dacă nu specificați `""enabled"": 1`, este vizibil pentru toate store-urile dacă nu furnizați `store_ids`, primește `INDEX,FOLLOW` pentru roboți și `empty` pentru layout și este ștampilat cu ora curentă ca dată de publicare dacă nu furnizați una. O etichetă, un subiect sau o categorie creată este activată implicit; o categorie fără `parent_id` se agață sub rădăcină."
+Every route,Toate rutele
+Method,Metodă
+Route under `/rest/V1/smcstylus_blog`,Rută sub `/rest/V1/smcstylus_blog`
+What it answers,La ce răspunde
+Every published post.,Toate articolele publicate.
+"Posts, by `searchCriteria`.","Articole, după `searchCriteria`."
+One post.,Un articol.
+The posts related to one post.,Articolele asociate unui articol.
+The products attached to one post.,Produsele atașate unui articol.
+The categories one post belongs to.,Categoriile cărora le aparține un articol.
+The comments on one post.,Comentariile unui articol.
+The likes on one post.,Aprecierile unui articol.
+"Posts by one author, by id.","Articolele unui autor, după id."
+"Posts by one author, by name.","Articolele unui autor, după nume."
+"Posts carrying one tag, by name.","Articolele care au o etichetă, după nume."
+Creates a post.,Creează un articol.
+Changes a post.,Modifică un articol.
+Removes a post.,Elimină un articol.
+Adds a comment to a post.,Adaugă un comentariu la un articol.
+Every comment.,Toate comentariile.
+"Comments, by `searchCriteria`.","Comentarii, după `searchCriteria`."
+One comment.,Un comentariu.
+Every category.,Toate categoriile.
+"Categories, by `searchCriteria`.","Categorii, după `searchCriteria`."
+One category.,O categorie.
+"Posts in one category, by id.","Articolele dintr-o categorie, după id."
+"Posts in one category, by url key.","Articolele dintr-o categorie, după cheia url."
+Creates a category.,Creează o categorie.
+Changes a category.,Modifică o categorie.
+Removes a category and everything below it.,Elimină o categorie și tot ce se află sub ea.
+Every tag.,Toate etichetele.
+"Tags, by `searchCriteria`.","Etichete, după `searchCriteria`."
+One tag.,O etichetă.
+Creates a tag.,Creează o etichetă.
+Changes a tag.,Modifică o etichetă.
+Removes a tag.,Elimină o etichetă.
+Every topic.,Toate subiectele.
+"Topics, by `searchCriteria`.","Subiecte, după `searchCriteria`."
+One topic.,Un subiect.
+Posts under one topic.,Articolele dintr-un subiect.
+Creates a topic.,Creează un subiect.
+Changes a topic.,Modifică un subiect.
+Removes a topic.,Elimină un subiect.
+Every author.,Toți autorii.
+Creates an author. A customer may be an author only once.,Creează un autor. Un client poate fi autor o singură dată.
+Changes an author.,Modifică un autor.
+Removes an author.,Elimină un autor.
+The months that have posts.,Lunile care au articole.
+The posts published in one month.,Articolele publicate într-o lună.
+The storefront configuration the Blog is running with.,Configurația storefront cu care rulează Blogul.
+Looking after the keys,Administrarea cheilor
+Everything below is on `Content > Blog on Steroids > REST API Keys`.,Tot ce urmează se află la `Content > Blog on Steroids > REST API Keys`.
+Column,Coloană
+What it tells you,Ce vă spune
+"What the key is for. Yours to choose, and the only way to tell keys apart.",Pentru ce este cheia. La alegerea dumneavoastră și singura modalitate de a deosebi cheile între ele.
+Key,Cheie
+"Its first and last characters, which is all that can be shown. Enough to match a key you hold against a row here.","Primele și ultimele ei caractere, adică tot ce poate fi afișat. Suficient pentru a potrivi o cheie pe care o dețineți cu un rând de aici."
+"Active, Expired or Revoked. Only an Active key authenticates anything.","Active, Expired sau Revoked. Doar o cheie Active autentifică ceva."
+Expires,Expiră
+"When it stops working by itself, or Never.","Când încetează să funcționeze de la sine, sau Never."
+Last used,Ultima utilizare
+When a request last arrived with it. Empty means it has never been used - which is worth asking about.,Când a sosit ultima dată o cerere cu ea. Gol înseamnă că nu a fost folosită niciodată - ceea ce merită investigat.
+Generated,Generată
+"When it was made, and by which administrator.",Când a fost creată și de ce administrator.
+"**New key** keeps the name and replaces the key. The old one stops working immediately, so change the client in the same maintenance window. The replacement is shown once, like the first one.","**Cheie nouă** păstrează numele și înlocuiește cheia. Cea veche încetează să funcționeze imediat, deci schimbați clientul în aceeași fereastră de mentenanță. Înlocuitoarea este afișată o singură dată, ca prima."
+"**Revoke** stops one key at once and leaves everything else working. The row stays, so you keep the record of what existed and when it was last used.","**Revocare** oprește imediat o cheie și lasă restul să funcționeze. Rândul rămâne, astfel încât păstrați evidența a ceea ce a existat și a ultimei utilizări."
+**Remove record** is only offered for a key that is already revoked. Removing an active key would stop it working with nothing left to say why.,**Eliminare înregistrare** este oferită doar pentru o cheie deja revocată. Eliminarea unei chei active ar opri-o din funcționare fără să rămână nimic care să spună de ce.
+"**Expiry** is set when the key is generated: 7, 30, 60, 90 days, a year, a date of your choosing, or never. A key that never expires is a credential that outlives whoever knew about it.","**Expirare** se setează la generarea cheii: 7, 30, 60, 90 de zile, un an, o dată la alegerea dumneavoastră sau niciodată. O cheie care nu expiră este o credențială care îi supraviețuiește celui care o cunoștea."
+"**To close the API entirely**, set **Enable Blog REST API** to No. Every route goes back to `404` at once, whatever key is sent.","**Pentru a închide complet API-ul**, setați **Activează API-ul REST al blogului** pe No. Fiecare rută revine imediat la `404`, indiferent ce cheie este trimisă."
+"What is stored is a SHA-256 digest of the key and its first and last few characters - never the key. A copy of the database yields nothing a caller could use. A key is read from a header rather than a query string, so it does not reach web-server access logs either.","Ceea ce se stochează este un digest SHA-256 al cheii și primele și ultimele ei câteva caractere - niciodată cheia. O copie a bazei de date nu oferă nimic ce ar putea folosi un apelant. O cheie este citită dintr-un antet, nu dintr-un query string, deci nu ajunge nici în logurile de acces ale serverului web."
+"Do not put the key in a browser, a mobile app or anything else you hand to a user: a credential shipped to a client is a published credential. Call the Blog API from your own server and let your own front end talk to that.","Nu puneți cheia într-un browser, într-o aplicație mobilă sau în orice altceva pe care îl dați unui utilizator: o credențială livrată unui client este o credențială publicată. Apelați API-ul Blogului de pe propriul server și lăsați propriul front end să comunice cu acesta."
+Troubleshooting,Depanare
+Symptom,Simptom
+Cause and fix,Cauză și remediere
+`/blog` returns 404,`/blog` returnează 404
+"Check Blog Enable, Blog URL Key and URL Suffix for the active store scope, then clean configuration and page cache.","Verificați Blog Enable, Blog URL Key și URL Suffix pentru domeniul de store activ, apoi curățați cache-ul de configurare și de pagini."
+A post is missing,Lipsește un articol
+"Check status, publish date and store assignment. It may be scheduled, in Bin, disabled or assigned to another store.","Verificați starea, data publicării și atribuirea la store. Poate fi programat, în Coșul de gunoi, dezactivat sau atribuit altui store."
+A term opens the wrong page,Un termen deschide pagina greșită
+Check URL key and store assignment. A matching store-specific term takes precedence over the Global fallback.,"Verificați cheia URL și atribuirea la store. Un termen specific store-ului, care se potrivește, are prioritate față de varianta Global de rezervă."
+A sidebar term is hidden,Un termen din sidebar este ascuns
+"The frontend hides categories, topics and tags with zero published posts in the current store.","Frontend-ul ascunde categoriile, subiectele și etichetele fără articole publicate în store-ul curent."
+A just-saved post is not visible,Un articol tocmai salvat nu este vizibil
+"A post save invalidates the Blog full-page cache tag. If another cache or CDN is in front of Magento, purge that layer as well.","Salvarea unui articol invalidează tagul de full-page cache al Blogului. Dacă în fața Magento se află un alt cache sau un CDN, purjați și acel nivel."
+Import or Export is missing,Lipsește Import sau Export
+Check **Admin Menu Visibility** and the administrator ACL role.,Verificați **Vizibilitatea meniului de administrare** și rolul ACL al administratorului.
+Posts and revisions,Articole și revizii
+"TinyMCE writing, post-specific CSS, translation groups, scheduling, featured images, revision history and a recoverable Bin.","Scriere cu TinyMCE, CSS specific articolului, grupuri de traduceri, programare, imagini reprezentative, istoric de revizii și un Coș de gunoi recuperabil."
+"Categories, tags and topics","Categorii, etichete și subiecte"
+"Store-aware editorial terms with trimmed validation, capitalization tools and duplicate-safe bulk creation limited to 100 entries.","Termeni editoriali dependenți de store, cu validare după eliminarea spațiilor, instrumente de scriere cu majuscule și creare în masă fără dubluri, limitată la 100 de intrări."
+Customer-linked authors with profiles and their own post archives.,"Autori legați de clienți, cu profiluri și propriile arhive de articole."
+Store-aware URLs,URL-uri dependente de store
+The same URL key can be used on separate stores; store records override the global fallback.,Aceeași cheie URL poate fi folosită pe store-uri separate; înregistrările store-ului au prioritate față de varianta globală de rezervă.
+Storefront,Storefront
+SEO and routing,SEO și rutare
+"Editable URL keys, meta fields, canonical URLs, route and suffix settings per scope.","Chei URL editabile, câmpuri meta, URL-uri canonice, setări de rută și de sufix per domeniu."
+"Post list, sidebar and widgets","Lista de articole, sidebar și widgeturi"
+"A configurable Recent/Popular list header and page size, plus taxonomy and archive widgets with compact native scrolling.","Un antet configurabil al listei Recente/Populare și numărul de articole pe pagină, plus widgeturi de taxonomie și arhivă cu derulare nativă compactă."
+Optional RSS plus native or Disqus comments; both are disabled by default.,RSS opțional plus comentarii native sau Disqus; ambele sunt dezactivate implicit.
+Resilient media,Media rezilientă
+Missing post or WYSIWYG images fall back safely without breaking the article layout.,"Imaginile lipsă ale articolelor sau din WYSIWYG revin în siguranță la varianta de rezervă, fără a strica aspectul articolului."
+"The phone's own share menu, then WhatsApp, Facebook, X, Pinterest, LinkedIn, Telegram and email, each switched on or off per store view.","Meniul de partajare propriu al telefonului, apoi WhatsApp, Facebook, X, Pinterest, LinkedIn, Telegram și e-mail, fiecare activat sau dezactivat per store view."
+Operations,Operațiuni
+Content import and export,Import și export de conținut
+"Import supported blog platforms and export filtered post, category, tag and topic data.","Importați din platformele de bloguri acceptate și exportați date filtrate de articole, categorii, etichete și subiecte."
+"Export or atomically restore every Blog setting across Default, Website and Store View scopes.","Exportați sau restaurați atomic toate setările Blogului la nivelurile Default, Website și Store View."
+Safe deletion,Ștergere sigură
+"Move posts to Bin, restore them when needed, or empty the Bin deliberately.","Mutați articolele în Coșul de gunoi, restaurați-le când este nevoie sau goliți deliberat Coșul de gunoi."
+Fresh pages,Pagini proaspete
+"Saving a post invalidates its Blog cache tags, so listings refresh without a manual Magento cache flush.","Salvarea unui articol invalidează tagurile de cache ale Blogului, astfel încât listările se reîmprospătează fără golirea manuală a cache-ului Magento."
+Configure the store scope,Configurați domeniul store-ului
+"Choose the scope, enable the Blog, then set its route, URL suffix, name and sidebar behaviour.","Alegeți domeniul, activați Blogul, apoi setați ruta, sufixul URL, numele și comportamentul sidebar-ului."
+Open settings,Deschide setările
+Build the taxonomy,Construiți taxonomia
+"Create categories first, then use tags and topics for cross-cutting editorial groups.","Creați mai întâi categoriile, apoi folosiți etichetele și subiectele pentru grupuri editoriale transversale."
+Manage categories,Administrare categorii
+Add taxonomy in bulk,Adăugați taxonomia în masă
+"Paste up to 100 comma- or line-separated names, optionally normalize capitalization, then review the per-Store View duplicate report.","Lipiți până la 100 de nume separate prin virgulă sau pe rânduri, normalizați opțional majusculele, apoi examinați raportul de dubluri pe Store View."
+Open taxonomy,Deschide taxonomia
+Add authors,Adăugați autori
+Link an author to a customer account before assigning that author to posts.,Legați un autor de un cont de client înainte de a-l atribui articolelor.
+Manage authors,Administrare autori
+Write and publish,Scrieți și publicați
+"Use the editor, assign store-aware terms, review SEO fields and publish or schedule the post.","Folosiți editorul, atribuiți termeni dependenți de store, verificați câmpurile SEO și publicați sau programați articolul."
+Manage posts,Administrare articole
+My Blog,Blogul meu
+"Yes: customers can ask to become authors, and ""My Blog"" in My Account lets approved authors write and manage their posts. No: none of it for any customer, approved authors included; the posts they published stay.","Da: clienții pot cere să devină autori, iar „Blogul meu” din contul lor le permite autorilor aprobați să scrie și să-și gestioneze articolele. Nu: nimic din toate acestea pentru niciun client, inclusiv autorii aprobați; articolele publicate de ei rămân."
+"Yes: an author sign-up option in customer registration, and ""My Blog"" in My Account, where authors write and manage their posts. No: none of it, for any customer, approved authors included; their published posts stay.","Da: o opțiune de înscriere ca autor la înregistrarea clientului și „Blogul meu” în contul clientului, unde autorii își scriu și gestionează articolele. Nu: nimic din toate acestea, pentru niciun client, inclusiv autorii aprobați; articolele lor publicate rămân."
+Become an Author,Deveniți autor
+Built with %1 from %2,Realizat cu %1 de la %2
+"The container comes with the Blog, not with the theme, so it exists on any theme. It sits right after the theme's similar-products block when that block is named `pattern.related`, and at the end of the product page otherwise.","Containerul vine cu Blogul, nu cu tema, deci există pe orice temă. Stă imediat după blocul de produse similare al temei când acesta se numește `pattern.related`, iar altfel la finalul paginii de produs."
+"Scheduled Posts","Articole programate"
+"Show Scheduled Posts On Time","Afișează la timp articolele programate"
+"A post with a future publish date stays hidden until then. Blog pages are cached, so without this it shows up in the lists only when the page cache expires or is cleared. <strong>Yes</strong> runs a cron job every 5 minutes that clears the cache of posts whose time has come. Leave <strong>No</strong> if you do not schedule posts: the job is then not run at all. Needs Magento's cron.","Un articol cu dată de publicare în viitor rămâne ascuns până atunci. Paginile blogului sunt în cache, așa că fără această opțiune apare în liste abia când expiră sau se golește cache-ul paginilor. <strong>Da</strong> rulează la fiecare 5 minute un job cron care golește cache-ul articolelor a căror oră a venit. Lasă <strong>Nu</strong> dacă nu programezi articole: atunci job-ul nu rulează deloc. Necesită cron-ul Magento."
+"XML Sitemap","Sitemap XML"
+"Add the Blog to the XML Sitemap","Adaugă blogul în sitemap-ul XML"
+"The blog's home page, its published posts and its categories go into the sitemap Magento generates (<strong>Marketing &gt; Site Map</strong>). A scheduled post is added once its publish date has come.","Pagina principală a blogului, articolele publicate și categoriile intră în sitemap-ul generat de Magento (<strong>Marketing &gt; Site Map</strong>). Un articol programat este adăugat după ce i-a venit data de publicare."
+"Priority","Prioritate"
+"Frequency","Frecvență"
+"Valid values range from 0.0 to 1.0.","Valori valide: între 0.0 și 1.0."
+"Publish immediately or schedule a future date. A scheduled post stays hidden until its publish time, its own address included. With **Scheduled Posts > Show Scheduled Posts On Time** on, it appears in the lists within five minutes of that time; otherwise when the page cache next expires.","Publică imediat sau programează o dată viitoare. Un articol programat rămâne ascuns până la ora publicării, inclusiv la propria adresă. Cu **Articole programate > Afișează la timp articolele programate** pornit, apare în liste în cel mult cinci minute de la acea oră; altfel, când expiră următoarea dată cache-ul paginilor."
+"A post with a future publish date stays hidden, its own address included. Yes: a cron job every 5 minutes clears the cache when its time comes, so it appears in the lists right away. No: the job does not run at all.","Un articol cu dată de publicare în viitor rămâne ascuns, inclusiv la propria adresă. Da: un job cron la fiecare 5 minute golește cache-ul când îi vine ora, așa că apare imediat în liste. Nu: job-ul nu rulează deloc."
+"The blog's home page, published posts and categories in Magento's XML sitemap, with their own priority and frequency. On by default.","Pagina principală a blogului, articolele publicate și categoriile în sitemap-ul XML al Magento, cu prioritate și frecvență proprii. Pornit implicit."
+"Blog on Steroids","Blog on Steroids"

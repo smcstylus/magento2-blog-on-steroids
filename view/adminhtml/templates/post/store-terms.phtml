@@ -1,0 +1,26 @@
+<?php
+/**
+ * SMCstylus_Blog – Starts the store aware term pickers.
+ *
+ * @var \Magento\Backend\Block\Template $block
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+?>
+<script type="text/x-magento-init">
+{
+    "*": {
+        "SMCstylus_Blog/js/post-store-terms": {
+            "storeSelector": "#post_store_ids",
+            "components": {
+                "category": "blog_select_category",
+                "topic": "blog_select_topic",
+                "tag": "blog_select_tag"
+            }
+        }
+    }
+}
+</script>

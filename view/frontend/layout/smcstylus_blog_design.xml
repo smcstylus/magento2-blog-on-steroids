@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog – Frontend Layout.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="SMCstylus_MainCore::css/grid-smcstylus.css"/>
+        <css src="SMCstylus_MainCore::css/remixicon.css"/>
+        <css src="SMCstylus_Blog::css/posts.css"/>
+    </head>
+    <body>
+        <!-- The blog's Owl Carousel styles, only while the theme's Owl Carousel is not the one in use. -->
+        <referenceContainer name="head.additional">
+            <block class="Magento\Framework\View\Element\Template" name="smcstylus_blog.owl.css" template="SMCstylus_Blog::html/owl_css.phtml">
+                <arguments>
+                    <argument name="owl_carousel" xsi:type="object">SMCstylus\Blog\ViewModel\OwlCarousel</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+        <referenceContainer name="columns">
+            <container name="div.sidebar.main" htmlTag="div" htmlClass="sidebar sidebar-main" after="main">
+                <container name="blog.sidebar.main" as="sidebar_main" label="Sidebar Main">
+                    <block class="SMCstylus\Blog\Block\Sidebar\Search" name="smcstylus_blog.sidebar.search" template="SMCstylus_Blog::sidebar/search.phtml" ifconfig="smcblog/sidebar/search/enable_search"/>
+                    <block class="SMCstylus\Blog\Block\Sidebar\MostView" name="smcstylus_blog.sidebar.mostview" template="SMCstylus_Blog::sidebar/mostview.phtml" ifconfig="smcblog/sidebar/recent_post/enable_widget"/>
+                    <block class="SMCstylus\Blog\Block\Category\Widget" name="smcstylus_blog.sidebar.category" template="SMCstylus_Blog::category/widget.phtml"/>
+                    <block class="SMCstylus\Blog\Block\MonthlyArchive\Widget" name="smcstylus_blog.sidebar.monthly" template="SMCstylus_Blog::monthly/widget.phtml"/>
+                    <block class="SMCstylus\Blog\Block\Topic\Widget" name="smcstylus_blog.sidebar.topic" template="SMCstylus_Blog::topic/widget.phtml"/>
+                    <block class="SMCstylus\Blog\Block\Tag\Widget" name="smcstylus_blog.sidebar.tag" template="SMCstylus_Blog::tag/widget.phtml"/>
+                    <block class="SMCstylus\Blog\Block\Sidebar\Compare" name="smcstylus_blog.sidebar.compare" template="SMCstylus_Blog::sidebar/compare.phtml"/>
+                    <block class="SMCstylus\Blog\Block\Sidebar\Wishlist" name="smcstylus_blog.sidebar.wishlist" template="SMCstylus_Blog::sidebar/wishlist.phtml"/>
+                </container>
+            </container>
+        </referenceContainer>
+        <referenceBlock name="head.additional">
+            <block class="SMCstylus\Blog\Block\Design" name="smcstylus_blog.design" template="SMCstylus_Blog::design.phtml"/>
+        </referenceBlock>
+        <referenceContainer name="sidebar.additional" remove="true"/>
+    </body>
+</page>

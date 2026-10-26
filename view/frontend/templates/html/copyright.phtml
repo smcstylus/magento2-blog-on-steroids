@@ -1,0 +1,24 @@
+<?php
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$link = static fn (string $url, string $text): string =>
+    '<a href="' . $escaper->escapeUrl($url) . '" target="_blank" rel="noopener">' . $escaper->escapeHtml($text) . '</a>';
+?>
+<div class="smcstylus-footer">
+    <?php // The links are built from escaped parts above; the sentence comes from the module's translations. ?>
+    <p class="smcstylus-footer-credit"><?= /* @noEscape */ __(
+        'Built with %1 from %2',
+        $link('https://github.com/smcstylus/magento2-blog-on-steroids', 'Magento 2 - Blog on Steroids'),
+        $link('https://www.smcstylus.com/', 'SMCstylus.com')
+    ) ?></p>
+</div>

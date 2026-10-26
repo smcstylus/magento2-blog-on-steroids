@@ -1,0 +1,49 @@
+<?php
+/**
+ * SMCstylus_Blog – Frontend Topic Widget Template.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+
+use SMCstylus\Blog\Block\Topic\Widget;
+use Magento\Framework\Escaper;
+
+/** @var Widget $block */
+/** @var Escaper $escaper */
+
+$topics = $block->getSortedFilteredTopicList();
+$counts = $topics ? $block->getTopicPostCounts($topics) : [];
+$visibleTopics = $topics ? array_filter(iterator_to_array($topics), static fn ($topic) => ($counts[$topic->getId()] ?? 0) > 0) : [];
+$useScrollableCard = $block->usesSidebarScrollableCard('topic_sidebar');
+$visibleRows = $block->getSidebarScrollableCardRows('topic_sidebar');
+?>
+<?php if ($visibleTopics) : ?>
+    <div class="smcstylus-sidebar smcstylus_css">
+        <div class="row">
+            <div class="block-title col-xs-12 sidebar-categories">
+                <p class="block-smcstylus-sidebar-heading" role="heading" aria-level="2"><?= $escaper->escapeHtml($block->helperData->getBlogConfig('sidebar/topic_sidebar/title') ?: __('Topics')) ?></p>
+            </div>
+            <div class="col-xs-12">
+                <?php if ($useScrollableCard) : ?>
+                <div class="smcblog-taxonomy-scroll" tabindex="0" aria-label="<?= $escaper->escapeHtmlAttr(__('Topics')) ?>" style="--smcblog-visible-rows: <?= (int)$visibleRows ?>">
+                <?php endif; ?>
+                    <ul class="block-content menu-categories">
+                        <?php foreach ($visibleTopics as $topic) : ?>
+                            <li class="category-item">
+                                <a class="list-categories" href="<?= $escaper->escapeUrl($block->getTopicUrl($topic)) ?>">
+                                    <i class="ri-folder-line" aria-hidden="true">&nbsp;</i>
+                                    <?= $escaper->escapeHtml(ucfirst($topic->getName())) ?> (<?= (int)$counts[$topic->getId()] ?>)
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php if ($useScrollableCard) : ?>
+                </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
