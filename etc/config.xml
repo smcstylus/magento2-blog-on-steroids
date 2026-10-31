@@ -33,6 +33,7 @@
                 <font_color>#1abc9c</font_color>
                 <pagination>10,20,50</pagination>
                 <display_style>1</display_style>
+                <staff_auto_exclude>1</staff_auto_exclude>
                 <show_rss>0</show_rss>
                 <show_post_filter>1</show_post_filter>
                 <show_post_count>1</show_post_count>

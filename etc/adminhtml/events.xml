@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Blog
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-blog-on-steroids
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="backend_auth_user_login_success">
+        <observer name="smcstylus_blog_mark_staff_login" instance="SMCstylus\Blog\Observer\MarkStaffBrowser"/>
+    </event>
+    <event name="controller_action_predispatch">
+        <observer name="smcstylus_blog_mark_staff_page" instance="SMCstylus\Blog\Observer\MarkStaffBrowser"/>
+    </event>
+</config>

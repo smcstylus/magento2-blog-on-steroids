@@ -176,6 +176,11 @@
                         <frontend_model>SMCstylus\Blog\Block\Adminhtml\System\Config\ExcludeViews</frontend_model>
                         <comment>Open the link for each store view once, in each browser you use: from then on your visits from that browser do not count as post views. Blog authors signed in on the store are never counted.</comment>
                     </field>
+                    <field id="staff_auto_exclude" translate="label comment" type="select" sortOrder="23" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                        <label>Don't count views from staff browsers automatically</label>
+                        <comment>When someone signs in to the admin, that browser stops counting as a reader on every store view, with no click. Same-domain stores are marked straight away; stores on other domains through a small hidden image. Signing out does not undo it; the links above do.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    </field>
                     <field id="title_views" translate="label comment" type="text" sortOrder="21" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                         <label>Views Label</label>
                         <comment>Text before the view count, e.g. "Views:".</comment>

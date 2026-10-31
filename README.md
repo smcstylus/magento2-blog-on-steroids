@@ -54,7 +54,7 @@ thumbnails or a carousel.
 
 ### 💬 Readers
 Native or Disqus comments with replies, "was it helpful?" votes, share buttons, view counts that
-leave staff out.
+leave staff out (an admin sign-in marks the browser by itself, on every store domain).
 
 </td>
 <td valign="top">

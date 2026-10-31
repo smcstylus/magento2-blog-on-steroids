@@ -39,4 +39,11 @@
     <type name="Magento\Catalog\Model\ResourceModel\Product\Collection">
         <plugin name="blog-post-product-sort" type="SMCstylus\Blog\Plugin\Catalog\AttributeSort"/>
     </type>
+    <type name="Magento\Csp\Model\CompositePolicyCollector">
+        <arguments>
+            <argument name="collectors" xsi:type="array">
+                <item name="smcstylus_blog_staff_beacons" xsi:type="object" sortOrder="5">SMCstylus\Blog\Model\StaffBeaconCsp</item>
+            </argument>
+        </arguments>
+    </type>
 </config>

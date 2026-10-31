@@ -17,7 +17,8 @@ use Magento\Framework\Stdlib\CookieManagerInterface;
 
 /**
  * Whether a view of a post counts. Not the blog's own people: a browser the
- * store's staff marked as theirs (Post Details > Don't Count My Views), or a
+ * store's staff marked as theirs (automatically at admin sign-in, or by the
+ * Don't Count My Views links), or a
  * signed-in customer who writes for the blog.
  */
 class ViewCounting
