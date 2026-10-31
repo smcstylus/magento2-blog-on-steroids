@@ -173,9 +173,9 @@ The admin **Help** page documents every setting and feature in detail; this file
 
 ## Links
 
-- [Repository](https://github.com/smcstylus/magento2-blog-on-steroids)
-- [Documentation](https://github.com/smcstylus/magento2-blog-on-steroids#readme)
-- [Changelog](https://github.com/smcstylus/magento2-blog-on-steroids/blob/main/CHANGELOG.md)
+- Repository: <https://github.com/smcstylus/magento2-blog-on-steroids>
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Issues: <https://github.com/smcstylus/magento2-blog-on-steroids/issues>
 
 ## License
 
