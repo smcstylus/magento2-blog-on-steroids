@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.51.1] - 2026-11-02
+
+### Fixed
+- Admin Content Security Policy: the staff-mark policy collector is declared globally, so the admin keeps Magento's own collectors and only gains the image hosts it needs.
+
 ## [3.51.0] - 2026-10-31
 
 ### Added

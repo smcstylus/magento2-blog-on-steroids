@@ -179,4 +179,12 @@
             </argument>
         </arguments>
     </type>
+    <!-- Global on purpose: an area di.xml that sets these collectors replaces Magento's whole list in that area. The collector only adds hosts the admin page rendered. -->
+    <type name="Magento\Csp\Model\CompositePolicyCollector">
+        <arguments>
+            <argument name="collectors" xsi:type="array">
+                <item name="smcstylus_blog_staff_beacons" xsi:type="object" sortOrder="5">SMCstylus\Blog\Model\StaffBeaconCsp</item>
+            </argument>
+        </arguments>
+    </type>
 </config>
