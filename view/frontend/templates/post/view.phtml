@@ -189,9 +189,16 @@ $color        = $helper->getDisplayConfig('font_color');
             <?php $recentMode = (int)$helper->getBlogConfig('post_view_content/recent_posts/recent_mode'); ?>
             <?php if ($recentPosts && count($recentPosts)) : ?>
                 <div class="block-blog-related recent-list smcstylus_css">
-                    <h2><?= $escaper->escapeHtml($recentTitle) ?></h2>
+                    <?php $slider = $recentMode === 1 && $block->getData('owl_carousel') ? $block->getData('owl_carousel')->slider('blog_carousels') : null; ?>
+                    <?php if (!$slider) : // with SMCstylus Slider the title sits in the carousel's title row ?>
+                        <h2><?= $escaper->escapeHtml($recentTitle) ?></h2>
+                    <?php endif; ?>
                     <?php if ($recentMode === 1) : ?>
+                        <?php if ($slider) : ?>
+                        <?= /* @noEscape */ $slider->carouselStart('blog_carousels', (string)$recentTitle, 'smc-posts-carousel', 'h2') ?>
+                        <?php else : ?>
                         <div class="smcstylus_blog-owl-carousel owl-carousel owl-theme smc-posts-carousel">
+                        <?php endif; ?>
                             <?php foreach ($recentPosts as $post) : ?>
                                 <div class="item post-list-item col-mp post-item-list smcstylus-4">
                                     <div class="post-item-wraper">
@@ -213,6 +220,9 @@ $color        = $helper->getDisplayConfig('font_color');
                                     </div>
                                 </div>
                             <?php endforeach; ?>
+                        <?php if ($slider) : ?>
+                        <?= /* @noEscape */ $slider->carouselEnd() ?>
+                        <?php else : ?>
                         </div>
                         <script>
                             require(['jquery', <?= /* @noEscape */ $block->getData('owl_carousel') ? $block->getData('owl_carousel')->getModuleNameJson() : "'owlCarousel'" ?>], function ($) {
@@ -238,6 +248,7 @@ $color        = $helper->getDisplayConfig('font_color');
                                 });
                             });
                         </script>
+                        <?php endif; ?>
                     <?php else : ?>
                         <div class="smc-posts-grid">
                             <?php foreach ($recentPosts as $post) : ?>
@@ -274,9 +285,16 @@ $color        = $helper->getDisplayConfig('font_color');
             <?php $popularMode = (int)$helper->getBlogConfig('post_view_content/recent_posts/popular_mode'); ?>
             <?php if ($popularPosts && count($popularPosts)) : ?>
                 <div class="block-blog-related popular-list smcstylus_css">
-                    <h2><?= $escaper->escapeHtml($popularTitle) ?></h2>
+                    <?php $slider = $popularMode === 1 && $block->getData('owl_carousel') ? $block->getData('owl_carousel')->slider('blog_carousels') : null; ?>
+                    <?php if (!$slider) : // with SMCstylus Slider the title sits in the carousel's title row ?>
+                        <h2><?= $escaper->escapeHtml($popularTitle) ?></h2>
+                    <?php endif; ?>
                     <?php if ($popularMode === 1) : ?>
+                        <?php if ($slider) : ?>
+                        <?= /* @noEscape */ $slider->carouselStart('blog_carousels', (string)$popularTitle, 'smc-posts-carousel', 'h2') ?>
+                        <?php else : ?>
                         <div class="smcstylus_blog-owl-carousel owl-carousel owl-theme smc-posts-carousel">
+                        <?php endif; ?>
                             <?php foreach ($popularPosts as $post) : ?>
                                 <div class="item post-list-item col-mp post-item-list smcstylus-4">
                                     <div class="post-item-wraper">
@@ -298,6 +316,9 @@ $color        = $helper->getDisplayConfig('font_color');
                                     </div>
                                 </div>
                             <?php endforeach; ?>
+                        <?php if ($slider) : ?>
+                        <?= /* @noEscape */ $slider->carouselEnd() ?>
+                        <?php else : ?>
                         </div>
                         <script>
                             require(['jquery', <?= /* @noEscape */ $block->getData('owl_carousel') ? $block->getData('owl_carousel')->getModuleNameJson() : "'owlCarousel'" ?>], function ($) {
@@ -323,6 +344,7 @@ $color        = $helper->getDisplayConfig('font_color');
                                 });
                             });
                         </script>
+                        <?php endif; ?>
                     <?php else : ?>
                         <div class="smc-posts-grid">
                             <?php foreach ($popularPosts as $post) : ?>
@@ -359,9 +381,16 @@ $color        = $helper->getDisplayConfig('font_color');
             <?php if ($relatedPosts && count($relatedPosts)) : ?>
                 <?php $relatedMode = (int)$helper->getPostViewPageConfig('related_mode'); ?>
                 <div class="block-blog-related topic-list smcstylus_css">
-                    <h2><?= $escaper->escapeHtml($helper->getPostViewPageConfig('title') ?: __('Related Posts')) ?></h2>
+                    <?php $slider = $relatedMode === 1 && $block->getData('owl_carousel') ? $block->getData('owl_carousel')->slider('blog_carousels') : null; ?>
+                    <?php if (!$slider) : // with SMCstylus Slider the title sits in the carousel's title row ?>
+                        <h2><?= $escaper->escapeHtml($helper->getPostViewPageConfig('title') ?: __('Related Posts')) ?></h2>
+                    <?php endif; ?>
                     <?php if ($relatedMode === 1) : ?>
+                        <?php if ($slider) : ?>
+                        <?= /* @noEscape */ $slider->carouselStart('blog_carousels', (string)($helper->getPostViewPageConfig('title') ?: __('Related Posts')), 'smc-posts-carousel', 'h2') ?>
+                        <?php else : ?>
                         <div class="smcstylus_blog-owl-carousel owl-carousel owl-theme smc-posts-carousel">
+                        <?php endif; ?>
                             <?php foreach ($relatedPosts as $post) : ?>
                                 <div class="item post-list-item post-item-list smcstylus-4">
                                     <div class="post-item-wraper">
@@ -383,6 +412,9 @@ $color        = $helper->getDisplayConfig('font_color');
                                     </div>
                                 </div>
                             <?php endforeach; ?>
+                        <?php if ($slider) : ?>
+                        <?= /* @noEscape */ $slider->carouselEnd() ?>
+                        <?php else : ?>
                         </div>
                         <script>
                             require(['jquery', <?= /* @noEscape */ $block->getData('owl_carousel') ? $block->getData('owl_carousel')->getModuleNameJson() : "'owlCarousel'" ?>], function ($) {
@@ -408,6 +440,7 @@ $color        = $helper->getDisplayConfig('font_color');
                                 });
                             });
                         </script>
+                        <?php endif; ?>
                     <?php else : ?>
                         <div class="smc-posts-grid">
                             <?php foreach ($relatedPosts as $post) : ?>
@@ -442,8 +475,16 @@ $color        = $helper->getDisplayConfig('font_color');
                 <?php $relatedBlock = $block->getChildBlock('related_products'); ?>
                 <?php if ($relatedBlock && $relatedBlock->hasProduct()) : ?>
                     <?php $productMode = (int)$helper->getProductPostConfig('related_mode'); ?>
+                    <?php
+                    $productsTitle = (string)($helper->getProductPostConfig('title') ?: __('Related Products'));
+                    $slider = $productMode === 1 && $block->getData('owl_carousel') ? $block->getData('owl_carousel')->slider('blog_carousels') : null;
+                    // with SMCstylus Slider the title sits in the carousel's title row (product/list.phtml)
+                    $relatedBlock->setData('smc_slider_title', $slider ? $productsTitle : null);
+                    ?>
                     <div class="block-blog-related products-same-post page-products smcstylus_css">
+                        <?php if (!$slider) : ?>
                         <h2><?= $helper->getProductPostConfig('title') ?: $escaper->escapeHtml(__('Related Products')) ?></h2>
+                        <?php endif; ?>
                         <?php if ($productMode === 1) : ?>
                             <div class="related-content-container">
                                 <?= $relatedBlock->toHtml(); ?>

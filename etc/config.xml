@@ -37,6 +37,7 @@
                 <show_rss>0</show_rss>
                 <show_post_filter>1</show_post_filter>
                 <show_post_count>1</show_post_count>
+                <carousel_library>owl</carousel_library>
                 <use_theme_owl_carousel>0</use_theme_owl_carousel>
                 <theme_owl_carousel_module>owl.carousel/owl.carousel.min</theme_owl_carousel_module>
             </display>

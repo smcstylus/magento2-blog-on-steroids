@@ -13,6 +13,8 @@ declare(strict_types=1);
 namespace SMCstylus\Blog\ViewModel;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\Module\Manager as ModuleManager;
+use Magento\Framework\ObjectManagerInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;
 
@@ -24,15 +26,40 @@ use Magento\Store\Model\ScopeInterface;
  * `owl.carousel/owl.carousel.min` - can lend its copy instead, so the page
  * does not fetch the same library twice. Only the script changes: the blog's
  * carousel styles load either way.
+ *
+ * When SMCstylus_Slider is installed and enabled, slider() hands a template that module's view model for a use
+ * that is switched on, and the template prints that carousel instead of Owl. The Slider classes are named as a
+ * string and fetched only after the ModuleManager check, so the blog compiles and runs without the module.
  */
 class OwlCarousel implements ArgumentInterface
 {
     public const XML_USE_THEME = 'smcblog/display/use_theme_owl_carousel';
     public const XML_THEME_MODULE = 'smcblog/display/theme_owl_carousel_module';
     public const OWN_MODULE = 'owlCarousel';
+    public const SLIDER_MODULE = 'SMCstylus_Slider';
+    public const SLIDER_VIEW_MODEL = 'SMCstylus\\Slider\\ViewModel\\Slider';
 
-    public function __construct(private readonly ScopeConfigInterface $scopeConfig)
+    public function __construct(
+        private readonly ScopeConfigInterface $scopeConfig,
+        private readonly ModuleManager $moduleManager,
+        private readonly ObjectManagerInterface $objectManager
+    ) {
+    }
+
+    /**
+     * SMCstylus Slider's view model when it runs this use on this store view, null for Owl Carousel.
+     * Uses: 'blog_carousels' (the Carousel Library setting above), 'blog_product_posts' (the Slider's own switch).
+     *
+     * @return \SMCstylus\Slider\ViewModel\Slider|null
+     */
+    public function slider(string $use): ?object
     {
+        if (!$this->moduleManager->isEnabled(self::SLIDER_MODULE) || !class_exists(self::SLIDER_VIEW_MODEL)) {
+            return null;
+        }
+        $slider = $this->objectManager->get(self::SLIDER_VIEW_MODEL);
+
+        return $slider->isOn($use) ? $slider : null;
     }
 
     /**

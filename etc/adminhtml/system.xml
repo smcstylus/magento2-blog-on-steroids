@@ -127,6 +127,11 @@
                         <field id="show_post_filter">1</field>
                     </depends>
                 </field>
+                <field id="carousel_library" translate="label comment" type="select" sortOrder="58" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Carousel Library</label>
+                    <source_model>SMCstylus\Blog\Model\Config\Source\CarouselLibrary</source_model>
+                    <comment>Runs the recent, popular and related posts and the products of a post when they are shown as a carousel. SMCstylus Slider shows as many cards as fit the width, with the title on the left and the dots and arrows on its right; it needs the SMCstylus Slider module installed and enabled, otherwise Owl Carousel stays. Its motion settings are in Stores > Configuration > SMCstylus > Slider > Blog Carousels. The "Articles about this product" widget follows the Slider module's own switch.</comment>
+                </field>
                 <field id="use_theme_owl_carousel" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Use the Theme's Owl Carousel</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>

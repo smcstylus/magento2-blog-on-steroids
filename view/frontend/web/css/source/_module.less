@@ -792,6 +792,7 @@ a.interactions__btn-actions.action {
     // width of the product content above it, edge to edge with it.
     .smcstylus-product-posts-list,
     .owl-carousel,
+    .smc-ss,
     .smcstylus-product-posts-none,
     .smcstylus-product-posts-footer {
         max-width: 1100px;
@@ -864,6 +865,13 @@ a.interactions__btn-actions.action {
     &--carousel .smcstylus-product-posts-footer {
         margin-top: 90px;
         text-align: center;
+    }
+    // SMCstylus Slider: its arrows and dots are in the flow under the cards, and fewer cards than fit sit in the middle.
+    &--carousel .smc-ss ~ .smcstylus-product-posts-footer {
+        margin-top: 15px;
+    }
+    .smc-ss .ss-static > .ss-viewport > .ss-track {
+        justify-content: center;
     }
     .smcstylus-product-posts-sep {
         margin: 0 8px;

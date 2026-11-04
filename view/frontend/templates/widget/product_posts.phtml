@@ -38,11 +38,24 @@ $carouselId = 'smcstylus-product-posts-' . $block->getProductId() . '-' . substr
 ?>
 <?php // similar_products: the theme's own section look, so the heading matches "Similar products". ?>
 <div class="similar_products smcstylus-product-posts smcstylus-product-posts--<?= /* @noEscape */ $display ?><?= $title === '' ? ' smcstylus-product-posts--untitled' : '' ?>">
-    <?php if ($title !== '') : ?>
+    <?php $slider = $total && $display === 'carousel' ? $block->getOwlCarousel()->slider('blog_product_posts') : null; ?>
+    <?php if ($title !== '' && !$slider) : // with SMCstylus Slider the title sits in the carousel's title row ?>
         <h3><?= $escaper->escapeHtml($title) ?></h3>
     <?php endif; ?>
     <?php if (!$total) : ?>
         <p class="smcstylus-product-posts-none"><?= $escaper->escapeHtml($block->getText('no_posts_text', 'No articles about this product yet.')) ?></p>
+    <?php elseif ($slider) : ?>
+        <?php // SMCstylus Slider: its styles come from that module, the arrows and dots sit under the cards. ?>
+        <?= /* @noEscape */ $slider->carouselStart('blog_product_posts', $title, 'smcstylus-product-posts-carousel') ?>
+            <?php foreach ($posts as $post) : ?>
+                <?= /* @noEscape */ $slider->card(
+                    (string)$post->getUrl(),
+                    '<img src="' . $escaper->escapeUrl($block->resizeImage($post->getImage(), '400x')) . '" alt="'
+                        . $escaper->escapeHtmlAttr($post->getName()) . '" loading="lazy" width="400" height="400">',
+                    (string)$post->getName()
+                ) ?>
+            <?php endforeach; ?>
+        <?= /* @noEscape */ $slider->carouselEnd() ?>
     <?php elseif ($display === 'carousel') : ?>
         <?php $owl = $block->getOwlCarousel(); $themeOwl = $owl->getModuleName() !== $owl::OWN_MODULE; ?>
         <?= $block->getLayout()->createBlock(\Magento\Framework\View\Element\Template::class)

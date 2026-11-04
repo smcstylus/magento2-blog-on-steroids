@@ -110,7 +110,12 @@ if ($products && $products->count()) :
         }
     </style>
     <?php if ($isSliderMode) : ?>
+        <?php $slider = $block->getData('owl_carousel') ? $block->getData('owl_carousel')->slider('blog_carousels') : null; ?>
+        <?php if ($slider) : ?>
+        <?= /* @noEscape */ $slider->carouselStart('blog_carousels', (string)($block->getData('smc_slider_title') ?? __('Related Products')), 'smc-products-carousel', 'h2') ?>
+        <?php else : ?>
         <div class="smcstylus_blog-owl-carousel owl-carousel owl-theme smc-products-carousel">
+        <?php endif; ?>
             <?php foreach ($products as $product) : ?>
                 <div class="item post-list-item post-item-list smcstylus-4">
                     <div class="post-item-wraper">
@@ -135,6 +140,9 @@ if ($products && $products->count()) :
                     </div>
                 </div>
             <?php endforeach; ?>
+        <?php if ($slider) : ?>
+        <?= /* @noEscape */ $slider->carouselEnd() ?>
+        <?php else : ?>
         </div>
         <script>
             require(['jquery', <?= /* @noEscape */ $block->getData('owl_carousel') ? $block->getData('owl_carousel')->getModuleNameJson() : "'owlCarousel'" ?>], function ($) {
@@ -160,6 +168,7 @@ if ($products && $products->count()) :
                 });
             });
         </script>
+        <?php endif; ?>
     <?php else : ?>
         <?php foreach ($products as $product) : ?>
             <div class="smc-post-grid-item">
