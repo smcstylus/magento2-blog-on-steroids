@@ -22,7 +22,6 @@ use Magento\Framework\App\ProductMetadataInterface;
 use Magento\Framework\DataObject;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
-use Magento\Framework\Filter\TranslitUrl;
 use Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection;
 use Magento\Framework\ObjectManagerInterface;
 use Magento\Framework\Stdlib\DateTime\DateTime;
@@ -49,6 +48,7 @@ use SMCstylus\Blog\Model\Topic;
 use SMCstylus\Blog\Model\TopicFactory;
 use SMCstylus\MainCore\Helper\AbstractData as CoreHelper;
 use SMCstylus\MainCore\Logger\ModuleLoggerTrait;
+use SMCstylus\MainCore\Helper\UrlKeyGenerator;
 use SMCstylus\MainCore\Logger\LoggerManager;
 
 /**
@@ -93,9 +93,9 @@ class Data extends CoreHelper
     public $authorFactory;
 
     /**
-     * @var TranslitUrl
+     * @var UrlKeyGenerator
      */
-    public $translitUrl;
+    private $urlKeys;
 
     /**
      * @var DateTime
@@ -144,7 +144,7 @@ class Data extends CoreHelper
      * @param TopicFactory $topicFactory
      * @param AuthorFactory $authorFactory
      * @param PostHistoryFactory $postHistoryFactory
-     * @param TranslitUrl $translitUrl
+     * @param UrlKeyGenerator $urlKeys
      * @param ProductMetadataInterface $productMetadata
      * @param Session $customerSession
      * @param TimezoneInterface $timezone
@@ -160,7 +160,7 @@ class Data extends CoreHelper
         TopicFactory $topicFactory,
         AuthorFactory $authorFactory,
         PostHistoryFactory $postHistoryFactory,
-        TranslitUrl $translitUrl,
+        UrlKeyGenerator $urlKeys,
         ProductMetadataInterface $productMetadata,
         Session $customerSession,
         HttpContext $httpContext,
@@ -175,7 +175,7 @@ class Data extends CoreHelper
         $this->topicFactory       = $topicFactory;
         $this->authorFactory      = $authorFactory;
         $this->postHistoryFactory = $postHistoryFactory;
-        $this->translitUrl        = $translitUrl;
+        $this->urlKeys            = $urlKeys;
         $this->dateTime           = $dateTime;
         $this->customerSession    = $customerSession;
         $this->_httpContext       = $httpContext;
@@ -703,7 +703,9 @@ class Data extends CoreHelper
     }
 
     /**
-     * Generate url_key for post, tag, topic, category, author
+     * Generate url_key for post, tag, topic, category, author: Main Core's generator (every special letter
+     * transliterated, as in the other SMCstylus modules), then -1, -2… while the key is taken in the same
+     * store views.
      *
      * @param $resource
      * @param $object
@@ -714,49 +716,15 @@ class Data extends CoreHelper
      */
     public function generateUrlKey($resource, $object, $name)
     {
-        $attempt = -1;
-        do {
-            if ($attempt++ >= 10) {
-                throw new LocalizedException(__('Unable to generate url key. Please check the setting and try again.'));
+        $base = $this->urlKeys->format((string)$name);
+        for ($attempt = 0; $base !== '' && $attempt <= 10; $attempt++) {
+            $urlKey = $attempt === 0 ? $base : $base . '-' . $attempt;
+            if (!$this->checkUrlKey($resource, $object, $urlKey)) {
+                return $urlKey;
             }
+        }
 
-            $urlKey = $this->transliterate($name);
-            $urlKey = $this->translitUrl->filter($urlKey);
-            
-            if ($urlKey) {
-                $urlKey .= ($attempt ?: '');
-            }
-        } while ($this->checkUrlKey($resource, $object, $urlKey));
-
-        return $urlKey;
-    }
-
-    /**
-     * Transliterate accented characters to ASCII equivalents
-     *
-     * @param string $string
-     * @return string
-     */
-    public function transliterate($string)
-    {
-        $map = [
-            'ș' => 's', 'ț' => 't', 'ă' => 'a', 'î' => 'i', 'â' => 'a',
-            'Ș' => 's', 'Ț' => 't', 'Ă' => 'a', 'Î' => 'i', 'Â' => 'a',
-            'à' => 'a', 'á' => 'a', 'â' => 'a', 'ã' => 'a', 'ä' => 'a', 'å' => 'a', 'æ' => 'ae',
-            'ç' => 'c', 'è' => 'e', 'é' => 'e', 'ê' => 'e', 'ë' => 'e', 'ì' => 'i', 'í' => 'i',
-            'î' => 'i', 'ï' => 'i', 'ð' => 'd', 'ñ' => 'n', 'ò' => 'o', 'ó' => 'o', 'ô' => 'o',
-            'õ' => 'o', 'ö' => 'o', 'ø' => 'o', 'ù' => 'u', 'ú' => 'u', 'û' => 'u', 'ü' => 'u',
-            'ý' => 'y', 'þ' => 'th', 'ÿ' => 'y', 'ā' => 'a', 'ē' => 'e', 'ī' => 'i', 'ō' => 'o',
-            'ū' => 'u', 'œ' => 'oe', 'ß' => 'ss', 'ǵ' => 'g', 'ķ' => 'k', 'ĺ' => 'l', 'ļ' => 'l',
-            'ń' => 'n', 'ņ' => 'n', 'ő' => 'o', 'ŕ' => 'r', 'ŗ' => 'r', 'ś' => 's', 'ť' => 't',
-            'ų' => 'u', 'ű' => 'u', 'ź' => 'z', 'ż' => 'z', 'č' => 'c', 'ď' => 'd', 'ě' => 'e',
-            'ľ' => 'l', 'ň' => 'n', 'ř' => 'r', 'š' => 's', 'ž' => 'z', 'đ' => 'd', 'ƒ' => 'f',
-            'ğ' => 'g', 'ı' => 'i', 'İ' => 'i', 'ł' => 'l', 'ń' => 'n', 'ň' => 'n', 'ő' => 'o',
-            'œ' => 'oe', 'ŕ' => 'r', 'ř' => 'r', 'ś' => 's', 'ş' => 's', 'š' => 's', 'ţ' => 't',
-            'ť' => 't', 'ů' => 'u', 'ű' => 'u', 'Ÿ' => 'y', 'ź' => 'z', 'ż' => 'z', 'ž' => 'z',
-        ];
-
-        return strtr($string, $map);
+        throw new LocalizedException(__('Unable to generate url key. Please check the setting and try again.'));
     }
 
     /**

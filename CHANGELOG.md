@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.53.0] - 2026-11-11
+
+### Changed
+
+- URL keys of posts, categories, tags, topics and authors come from SMCstylus Main Core's URL key generator, the same as the other SMCstylus modules: every special letter is transliterated (ș → s, Vietnamese, Cyrillic…) where the module's own list used to stop, and no letter becomes a dash.
+- A key already used in the same store views now gets `-1`, `-2` (was `1`, `2` without a dash). Existing keys do not change.
+- A name without any letter or digit gives a clear error instead of a key.
+- Requires SMCstylus Main Core 1.27.0 or later.
+
+### Removed
+
+- The module's own transliteration list (`Helper\Data::transliterate()`) and the `TranslitUrl` dependency of `Helper\Data`.
+
 ## [3.52.0] - 2026-11-04
 
 ### Added
