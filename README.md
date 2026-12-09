@@ -141,18 +141,32 @@ Click any screenshot to view it at full size. The storefront shots show a Romani
 
 ## Install
 
-Into `app/code`:
-
 ```bash
-mkdir -p app/code/SMCstylus
-git clone https://github.com/smcstylus/magento2-main-core.git app/code/SMCstylus/MainCore
-git clone https://github.com/smcstylus/magento2-blog-on-steroids.git app/code/SMCstylus/Blog
+composer require smcstylus/module-blog-on-steroids
 bin/magento module:enable SMCstylus_MainCore SMCstylus_Blog
 bin/magento setup:upgrade
 bin/magento setup:di:compile            # production mode
 bin/magento setup:static-content:deploy # production mode
 bin/magento cache:flush
 ```
+
+Composer also installs SMCstylus Main Core, which the module needs.
+
+<details>
+<summary>Without Composer</summary>
+
+Into `app/code`, then run the `bin/magento` commands above from `module:enable` on:
+
+```bash
+mkdir -p app/code/SMCstylus
+git clone https://github.com/smcstylus/magento2-main-core.git app/code/SMCstylus/MainCore
+git clone https://github.com/smcstylus/magento2-blog-on-steroids.git app/code/SMCstylus/Blog
+```
+
+</details>
+
+**Update:** `composer update smcstylus/module-blog-on-steroids`, then `setup:upgrade`, `setup:di:compile` and
+`setup:static-content:deploy` (production mode) and `cache:flush`.
 
 ## Where things are
 
@@ -176,6 +190,7 @@ The admin **Help** page documents every setting and feature in detail; this file
 - Repository: <https://github.com/smcstylus/magento2-blog-on-steroids>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-blog-on-steroids/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-blog-on-steroids>
 
 ## License
 
