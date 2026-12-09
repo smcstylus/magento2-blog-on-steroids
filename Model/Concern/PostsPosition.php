@@ -7,8 +7,8 @@
  * truthiness, so a tag linked to no posts - whose answer is an empty array -
  * went back to the database on every call. Kept once, here.
  *
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
- * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @author    Mihai-Călin SIMION <smcstylus@gmail.com> | https://www.smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai-Călin SIMION
  * @license   MIT, see the LICENSE file
  * @link      https://github.com/smcstylus/magento2-blog-on-steroids
  */

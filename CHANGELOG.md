@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.53.1] - 2026-12-09
+
+### Changed
+
+- Author identity and contact details (name Mihai-Călin SIMION, smcstylus@gmail.com, www.smcstylus.com); single author.
+
 ## [3.53.0] - 2026-11-11
 
 ### Changed
